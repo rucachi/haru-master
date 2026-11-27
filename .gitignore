@@ -1,29 +1,16 @@
-# Python
+# Local raw full-page scans and original PDFs/MDs (not needed on GitHub Pages)
+/raw_pages/
+/DB/
+*.pdf
+
+# Firebase and local environment configuration
+/js/firebase-config.local.js
+.firebase/
+firebase-debug.log
+firestore-debug.log
+storage-debug.log
+
+# Local tooling
+node_modules/
 __pycache__/
 *.py[cod]
-*$py.class
-*.env
-.venv/
-env/
-venv/
-
-# Firebase & Sensitive credentials
-serviceAccountKey.json
-*.key
-google-services.json
-notification_secrets.json
-test_email.py
-
-# IDE & OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# Android
-.gradle/
-build/
-app/build/
-*.apk
-*.aab
-local.properties

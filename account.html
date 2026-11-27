@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>가족 계정 연결 | 하루마스터</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">H</span> 하루마스터</a>
+    <a class="back-link" href="index.html">학습 화면</a>
+  </header>
+  <main class="page-shell account-shell">
+    <section class="account-intro">
+      <p class="eyebrow">FAMILY ACCOUNT</p>
+      <h1>가족 계정 연결</h1>
+      <p class="muted">로그인하면 학습 기록을 Firebase에 동기화해 다른 기기에서도 확인할 수 있어요.</p>
+    </section>
+
+    <section class="account-grid">
+      <article class="card account-card">
+        <h2>로그인</h2>
+        <form id="login-form" class="account-form">
+          <label>이메일<input name="email" type="email" autocomplete="username" required></label>
+          <label>비밀번호<input name="password" type="password" autocomplete="current-password" minlength="6" required></label>
+          <button class="button button-primary" type="submit">로그인</button>
+        </form>
+        <div class="account-divider"><span>처음 이용하나요?</span></div>
+        <form id="signup-form" class="account-form">
+          <label>이메일<input name="email" type="email" autocomplete="email" required></label>
+          <label>비밀번호<input name="password" type="password" autocomplete="new-password" minlength="6" required></label>
+          <button class="button button-quiet" type="submit">가족 계정 만들기</button>
+        </form>
+        <p id="account-error" class="error-message" role="alert" hidden></p>
+      </article>
+
+      <article class="card account-card account-status-card">
+        <div class="card-heading"><h2>계정 연결 상태</h2><span id="account-state" class="pill">확인 중</span></div>
+        <p id="account-email" class="muted">Firebase 로그인 상태를 확인하고 있어요.</p>
+        <div id="profile-details" class="profile-details"></div>
+        <button id="signout-button" class="button button-quiet" type="button" hidden>로그아웃</button>
+        <div id="profile-help" class="profile-help" hidden>
+          <h3>가족 권한 연결</h3>
+          <p>계정 생성만으로는 학습 기록 권한이 부여되지 않습니다. Firebase Console → Firestore Database에서 아래 정보를 참고해 <code>users</code> 컬렉션에 문서를 추가해 주세요.</p>
+          <ol>
+            <li>문서 ID는 위에 표시된 Firebase 사용자 UID로 지정</li>
+            <li>아빠 계정 필드: <code>role</code> = <code>parent</code></li>
+            <li>아빠 계정 필드: <code>studentIds</code> = 문자열 배열 <code>["chahye", "nakyeong"]</code></li>
+            <li>학생 계정은 <code>role</code> = <code>student</code>, <code>studentId</code> = <code>chahye</code> 또는 <code>nakyeong</code></li>
+          </ol>
+          <p>이 문서는 관리자가 Console에서 만들며, 브라우저에서 권한을 스스로 부여할 수 없습니다. 완료 후 이 페이지를 새로고침하세요.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script type="module" src="js/account.js"></script>
+</body>
+</html>

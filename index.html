@@ -1,334 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>하루마스터 (HaruMaster) - 아빠용 학습 모니터링 관제 대시보드</title>
-  <meta name="description" content="나경이(중3)와 차혜(중1)의 일일 학습 현황, 과목별 정답률/오답률 그래프, AI 취약점 진단 및 에빙하우스 SRS 망각곡선 모니터링">
-  <meta name="theme-color" content="#0a0f1d">
-
-  <!-- Google Web Fonts & Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Pretendard:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <!-- KaTeX (수학 수식 렌더링) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-
-  <!-- Chart.js (인터랙티브 그래프 라이브러리) -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-  <!-- Dashboard Styling -->
-  <link rel="stylesheet" href="css/dashboard.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>하루마스터 | 오늘의 학습</title>
+  <link rel="stylesheet" href="css/common.css">
 </head>
 <body>
-
-  <!-- App Header -->
-  <header class="app-header">
-    <div class="brand-wrapper">
-      <div class="brand-icon">🧠</div>
-      <div class="brand-title-wrap">
-        <h1>하루마스터 <span class="brand-badge">Dad Monitoring</span></h1>
-        <div class="brand-subtitle">자녀 학습 상태 & 과목별 정답률 AI 분석 관제 센터</div>
-      </div>
-    </div>
-
-    <div class="header-actions">
-      <!-- 11월 1일 중간고사 D-Day 배지 -->
-      <div class="dday-badge" id="exam-dday-badge">
-        <span class="dday-fire">🔥</span>
-        <span class="dday-text">11월 1일 중간고사 <strong id="dday-count">D-19</strong></span>
-      </div>
-
-      <!-- 자녀 선택기 (나경이 / 차혜) -->
-      <div class="student-selector-badge" id="student-selector">
-        <button type="button" class="student-btn active" data-student="nakyung" id="btn-select-nakyung">
-          <span>👧</span> 나경이 (중3)
-        </button>
-        <button type="button" class="student-btn" data-student="chahye" id="btn-select-chahye">
-          <span>👦</span> 차혜 (중1)
-        </button>
-      </div>
-
-      <!-- 자녀 전용 태블릿 웹앱 바로가기 -->
-      <div class="child-links-wrap">
-        <a href="nakyung.html" target="_blank" class="child-room-btn nakyung" title="나경이 태블릿 방 열기">
-          👧 나경이 방 ↗
-        </a>
-        <a href="chahye.html" target="_blank" class="child-room-btn chahye" title="차혜 태블릿 방 열기">
-          👦 차혜 방 ↗
-        </a>
-      </div>
-
-      <!-- DB 상태 -->
-      <div class="db-status-pill" id="db-status-pill">
-        <span class="status-dot"></span>
-        <span id="db-status-text">Cloud Firestore</span>
-      </div>
-    </div>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">H</span> 하루마스터</a>
+    <nav class="topbar-links"><a href="practice.html">문제은행 풀기</a><a href="account.html">가족 계정</a><a href="dashboard.html">아빠 대시보드</a></nav>
   </header>
-
-  <!-- 메인 모니터링 레이아웃 -->
-  <main class="monitor-container">
-
-    <!-- 상단 컨트롤 행: 기간 필터 (일일 / 주간 / 월간) + 새로고침 -->
-    <div class="monitor-control-row">
-      <div class="time-filter-group" id="time-filter-group">
-        <button type="button" class="time-tab active" data-horizon="daily">
-          <span>📅</span> 일일 현황 (Today)
-        </button>
-        <button type="button" class="time-tab" data-horizon="weekly">
-          <span>📊</span> 주간 분석 (Weekly)
-        </button>
-        <button type="button" class="time-tab" data-horizon="monthly">
-          <span>📈</span> 월간 진도 (Monthly)
-        </button>
+  <main class="page-shell">
+    <section class="welcome-row">
+      <div>
+        <p class="eyebrow">오늘도 한 걸음씩</p>
+        <h1>오늘의 학습</h1>
+        <p class="muted">시험일까지 필요한 공부를 하루 90분 학습지로 나눠요.</p>
       </div>
-
-      <div class="control-actions">
-        <span class="last-sync-time" id="last-sync-text">동기화 완료</span>
-        <button type="button" class="btn-refresh" id="btn-refresh-stats" title="데이터 새로고침">
-          🔄 실시간 갱신
-        </button>
-      </div>
-    </div>
-
-    <!-- 1. 핵심 KPI 카드 4종 -->
-    <section class="kpi-grid">
-      <!-- KPI 1: 학습 문항 수 & 완수율 -->
-      <div class="kpi-card">
-        <div class="kpi-header">
-          <span class="kpi-title" id="kpi-title-solved">오늘 완료 문항</span>
-          <span class="kpi-icon-wrap icon-blue">📝</span>
-        </div>
-        <div class="kpi-main-val">
-          <span id="kpi-solved-val">20</span>
-          <span class="kpi-sub-unit" id="kpi-target-val">/ 20 문항</span>
-        </div>
-        <div class="kpi-footer">
-          <div class="kpi-progress-bar">
-            <div class="kpi-progress-fill" id="kpi-progress-fill" style="width: 100%;"></div>
-          </div>
-          <span class="kpi-badge pass" id="kpi-status-badge">✓ 일일 목표 달성</span>
-        </div>
-      </div>
-
-      <!-- KPI 2: 평균 정답률 & 오답률 -->
-      <div class="kpi-card">
-        <div class="kpi-header">
-          <span class="kpi-title">평균 정답률</span>
-          <span class="kpi-icon-wrap icon-emerald">🎯</span>
-        </div>
-        <div class="kpi-main-val">
-          <span id="kpi-accuracy-val">90</span><span class="kpi-sub-unit">%</span>
-        </div>
-        <div class="kpi-footer">
-          <span class="kpi-desc">
-            정답 <strong id="kpi-correct-cnt" class="text-emerald">18</strong>개 · 
-            오답 <strong id="kpi-wrong-cnt" class="text-rose">2</strong>개
-          </span>
-          <span class="kpi-badge rate-badge" id="kpi-rate-badge">우수 (A등급)</span>
-        </div>
-      </div>
-
-      <!-- KPI 3: 연속 학습 스트릭 -->
-      <div class="kpi-card">
-        <div class="kpi-header">
-          <span class="kpi-title">연속 학습 기록</span>
-          <span class="kpi-icon-wrap icon-amber">🔥</span>
-        </div>
-        <div class="kpi-main-val">
-          <span id="kpi-streak-val">5</span><span class="kpi-sub-unit">일 연속</span>
-        </div>
-        <div class="kpi-footer">
-          <span class="kpi-desc">꾸준한 학습 습관 유지 중!</span>
-          <span class="kpi-badge flame">🔥 습관 마스터</span>
-        </div>
-      </div>
-
-      <!-- KPI 4: 에빙하우스 장기기억 마스터 -->
-      <div class="kpi-card">
-        <div class="kpi-header">
-          <span class="kpi-title">장기기억 마스터 (14일+)</span>
-          <span class="kpi-icon-wrap icon-purple">🏆</span>
-        </div>
-        <div class="kpi-main-val">
-          <span id="kpi-mastered-val">38</span><span class="kpi-sub-unit">문항</span>
-        </div>
-        <div class="kpi-footer">
-          <span class="kpi-desc">망각곡선 주기 완전 극복</span>
-          <span class="kpi-badge purple">SRS 완전 정착</span>
-        </div>
+      <div class="welcome-actions">
+        <a id="sync-state" class="sync-badge" href="account.html">기기 저장</a>
+        <label class="date-control">날짜 <input id="study-date" type="date"></label>
       </div>
     </section>
 
-    <!-- 2. 시각적 그래프 분석 영역 (과목별 정답/오답 비교 + 기간별 학습 추이) -->
-    <section class="charts-grid">
-      <!-- 차트 1: 과목별 정답률 & 오답률 분석 -->
-      <div class="chart-card">
-        <div class="chart-card-header">
-          <div>
-            <h2 class="chart-card-title">📊 과목별 정답률 vs 오답률 비교</h2>
-            <div class="chart-card-sub" id="chart-sub-accuracy">과목별 성취도 및 오답 비중을 비교합니다</div>
-          </div>
-          <div class="chart-legend-custom">
-            <span class="legend-item"><span class="dot-correct"></span> 정답률</span>
-            <span class="legend-item"><span class="dot-wrong"></span> 오답률</span>
-          </div>
-        </div>
-        <div class="chart-canvas-wrap">
-          <canvas id="chart-subject-accuracy"></canvas>
-        </div>
-      </div>
-
-      <!-- 차트 2: 기간별 학습량 및 진도 추이 -->
-      <div class="chart-card">
-        <div class="chart-card-header">
-          <div>
-            <h2 class="chart-card-title" id="chart-trend-title">📈 주간 요일별 학습 추이</h2>
-            <div class="chart-card-sub" id="chart-trend-sub">최근 7일간의 학습량 달성도를 보여줍니다</div>
-          </div>
-          <span class="chart-badge-goal" id="chart-badge-goal">일일 맞춤 목표 기준</span>
-        </div>
-        <div class="chart-canvas-wrap">
-          <canvas id="chart-learning-trend"></canvas>
-        </div>
-      </div>
+    <section class="student-switcher" aria-label="학생 선택">
+      <button class="student-tab is-active" data-student="chahye" type="button">
+        <span class="avatar avatar-peach">차</span><span><strong>차혜</strong><small>중학교 1학년 기말고사</small></span>
+      </button>
+      <button class="student-tab" data-student="nakyeong" type="button">
+        <span class="avatar avatar-lavender">나</span><span><strong>나경</strong><small>고등학교 진단평가</small></span>
+      </button>
     </section>
 
-    <!-- 3. 🤖 AI 안티그래비티의 학습 진단 리포트 & 아빠 코칭 가이드 (핵심!) -->
-    <section class="ai-insight-section">
-      <div class="ai-insight-card">
-        <div class="ai-insight-header">
-          <div class="ai-bot-avatar">🤖</div>
-          <div class="ai-header-titles">
-            <h2 class="ai-insight-title">
-              AI 안티그래비티의 맞춤 학습 진단 리포트
-              <span class="ai-pulse-tag">실시간 데이터 분석</span>
-            </h2>
-            <div class="ai-insight-sub">
-              <strong id="ai-student-name">나경이</strong>의 최근 풀이 데이터와 오답 패턴을 분석한 코칭 가이드입니다.
-            </div>
-          </div>
-        </div>
-
-        <div class="ai-insight-body-grid">
-          <!-- 강점 분석 -->
-          <div class="ai-block strength-block">
-            <div class="ai-block-label text-emerald">
-              <span>💡</span> 강점 및 우수 영역 (High Mastery)
-            </div>
-            <div class="ai-block-content" id="ai-strength-text">
-              분석 데이터를 불러오는 중입니다...
-            </div>
-          </div>
-
-          <!-- 취약점 분석 -->
-          <div class="ai-block weakness-block">
-            <div class="ai-block-label text-rose">
-              <span>⚠️</span> 취약점 및 집중 보강 단원 (Weakness Alert)
-            </div>
-            <div class="ai-block-content" id="ai-weakness-text">
-              분석 데이터를 불러오는 중입니다...
-            </div>
-          </div>
-
-          <!-- 아빠를 위한 맞춤 코칭 가이드 -->
-          <div class="ai-block coaching-block">
-            <div class="ai-block-label text-amber">
-              <span>👨‍🏫</span> 아빠를 위한 오늘의 코칭 조언 (Dad's Action Tip)
-            </div>
-            <div class="ai-block-content" id="ai-coaching-text">
-              분석 데이터를 불러오는 중입니다...
-            </div>
-          </div>
-        </div>
-
-        <!-- 아빠의 응원 한 줄 보내기 위젯 -->
-        <div class="cheer-widget">
-          <div class="cheer-input-row">
-            <span class="cheer-icon">💌</span>
-            <input type="text" id="input-cheer-message" class="cheer-input" placeholder="나경이 태블릿으로 보낼 따뜻한 응원 메시지를 적어보세요 (예: 오늘 수학 문제 푸느라 수고했어! 최고야 ❤️)">
-            <button type="button" class="btn-send-cheer" id="btn-send-cheer">
-              응원 전송 🚀
-            </button>
-          </div>
-          <div class="cheer-status-hint" id="cheer-status-hint">
-            아이가 태블릿 학습 화면을 열었을 때 상단에 사랑의 팝업으로 표시됩니다.
-          </div>
-        </div>
-
-      </div>
+    <section class="summary-grid">
+      <article class="card exam-card">
+        <div class="card-heading"><span class="eyebrow">목표 시험</span><span id="exam-icon">✦</span></div>
+        <h2 id="exam-title">차혜 · 중학교 1학년 기말고사</h2>
+        <p id="exam-date" class="muted"></p>
+      </article>
+      <article class="card time-card">
+        <span class="eyebrow">오늘 학습 목표</span>
+        <div class="big-stat"><strong>90</strong><span>분</span></div>
+        <p class="muted">쉬는 시간은 제외한 순수 학습 시간</p>
+      </article>
+      <article class="card progress-card">
+        <div class="card-heading"><span class="eyebrow">오늘 진행률</span><strong id="progress-label">0 / 90분</strong></div>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+        <p id="progress-caption" class="muted">학습지를 시작해 보세요.</p>
+      </article>
     </section>
 
-    <!-- 4. 에빙하우스 망각곡선 단계 & 최근 오답 노트 타임라인 -->
-    <section class="review-section">
-      <!-- 좌측: 망각곡선 4단계 게이지 -->
-      <div class="srs-card">
-        <h3 class="section-card-title"><span>🧠</span> 에빙하우스 망각곡선 단계별 문항 현황</h3>
-        <p class="section-card-sub">반복 주기를 거치며 단기 기억이 장기 기억으로 고착화되는 과정입니다.</p>
-
-        <div class="srs-stages-vertical">
-          <div class="srs-stage-row">
-            <div class="srs-dot dot-stage-1"></div>
-            <div class="srs-info">
-              <span class="srs-name">1단계: 1일차 즉시 복습 (오답/신규)</span>
-              <span class="srs-desc">망각이 가장 급격한 시점, 오늘 반드시 복습</span>
-            </div>
-            <div class="srs-count text-rose" id="srs-cnt-1">0개</div>
-          </div>
-
-          <div class="srs-stage-row">
-            <div class="srs-dot dot-stage-3"></div>
-            <div class="srs-info">
-              <span class="srs-name">2단계: 3일차 단기 기억 안착</span>
-              <span class="srs-desc">1회 정답 통과 후 기억 유지 점검</span>
-            </div>
-            <div class="srs-count text-amber" id="srs-cnt-3">0개</div>
-          </div>
-
-          <div class="srs-stage-row">
-            <div class="srs-dot dot-stage-7"></div>
-            <div class="srs-info">
-              <span class="srs-name">3단계: 7일차 기억 정착</span>
-              <span class="srs-desc">2회 연속 정답으로 개념 구조화 단계</span>
-            </div>
-            <div class="srs-count text-cyan" id="srs-cnt-7">0개</div>
-          </div>
-
-          <div class="srs-stage-row">
-            <div class="srs-dot dot-stage-14"></div>
-            <div class="srs-info">
-              <span class="srs-name">4단계: 14일차 장기기억 마스터</span>
-              <span class="srs-desc">완전 학습 도달, 시험 전까지 잊지 않음</span>
-            </div>
-            <div class="srs-count text-emerald" id="srs-cnt-14">0개</div>
-          </div>
-        </div>
+    <section class="worksheet-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">DAILY WORKSHEET</p><h2>오늘의 90분 학습지</h2></div>
+        <span id="question-total" class="pill">불러오는 중</span>
       </div>
-
-      <!-- 우측: 최근 틀린 문제 오답 노트 리스트 -->
-      <div class="wrong-answers-card">
-        <div class="wrong-header-row">
-          <div>
-            <h3 class="section-card-title"><span>❌</span> 실시간 오답 노트 & 취약 개념 리스트</h3>
-            <p class="section-card-sub">최근에 틀린 문제와 아이가 선택한 오답을 상세히 확인합니다.</p>
-          </div>
-          <span class="wrong-badge-count" id="wrong-total-badge">오답 0개</span>
-        </div>
-
-        <div class="wrong-list-scroll" id="wrong-list-container">
-          <!-- 동적 오답 카드 렌더링 -->
-          <div class="empty-state">오답 기록을 불러오는 중입니다...</div>
-        </div>
+      <div id="worksheet-list" class="worksheet-list" aria-live="polite">
+        <div class="card loading-card">오늘의 학습지를 준비하고 있어요…</div>
       </div>
+      <p id="load-error" class="error-message" role="alert" hidden></p>
     </section>
-
   </main>
-
-  <!-- 메인 모니터링 컨트롤러 모듈 -->
-  <script type="module" src="js/app.js?v=f9e05cf"></script>
-
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

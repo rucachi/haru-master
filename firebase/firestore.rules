@@ -1,0 +1,79 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function profilePath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function hasProfile() {
+      return signedIn() && exists(profilePath());
+    }
+
+    function profile() {
+      return get(profilePath()).data;
+    }
+
+    function canAccessStudent(studentId) {
+      return hasProfile() && (
+        (profile().role == 'parent'
+          && profile().studentIds is list
+          && studentId in profile().studentIds)
+        || (profile().role == 'student'
+          && profile().studentId == studentId)
+      );
+    }
+
+    function validStudyRecord() {
+      return request.resource.data.keys().hasOnly([
+          'studentId',
+          'date',
+          'taskId',
+          'questionResults',
+          'elapsedSeconds',
+          'activeSince',
+          'completed',
+          'updatedAt'
+        ])
+        && request.resource.data.studentId is string
+        && request.resource.data.date is string
+        && request.resource.data.taskId is string
+        && request.resource.data.questionResults is map
+        && request.resource.data.elapsedSeconds is int
+        && (request.resource.data.activeSince == null
+          || request.resource.data.activeSince is int)
+        && request.resource.data.completed is bool
+        && request.resource.data.updatedAt is string;
+    }
+
+    function validRecordId(recordId, record) {
+      return recordId == record.studentId + '__' + record.date + '__' + record.taskId;
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow write: if false;
+    }
+
+    match /studyRecords/{recordId} {
+      allow read: if canAccessStudent(resource.data.studentId);
+      allow create: if validStudyRecord()
+        && validRecordId(recordId, request.resource.data)
+        && canAccessStudent(request.resource.data.studentId);
+      allow update: if validStudyRecord()
+        && validRecordId(recordId, request.resource.data)
+        && canAccessStudent(resource.data.studentId)
+        && request.resource.data.studentId == resource.data.studentId
+        && request.resource.data.date == resource.data.date
+        && request.resource.data.taskId == resource.data.taskId;
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

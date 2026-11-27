@@ -1,0 +1,4097 @@
+{
+  "262012-0527": {
+    "book": "chacha_math",
+    "pdf_page": 134,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0527_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0527_fig.jpg"
+  },
+  "262012-0528": {
+    "book": "chacha_math",
+    "pdf_page": 134,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0528_q.jpg",
+    "fig_img": null
+  },
+  "262012-0529": {
+    "book": "chacha_math",
+    "pdf_page": 134,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0529_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0529_fig.jpg"
+  },
+  "262012-0530": {
+    "book": "chacha_math",
+    "pdf_page": 134,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0530_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0530_fig.jpg"
+  },
+  "262012-0531": {
+    "book": "chacha_math",
+    "pdf_page": 135,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0531_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0531_fig.jpg"
+  },
+  "262012-0532": {
+    "book": "chacha_math",
+    "pdf_page": 135,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0532_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0532_fig.jpg"
+  },
+  "262012-0533": {
+    "book": "chacha_math",
+    "pdf_page": 135,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0533_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0533_fig.jpg"
+  },
+  "262012-0534": {
+    "book": "chacha_math",
+    "pdf_page": 136,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0534_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0534_fig.jpg"
+  },
+  "262012-0535": {
+    "book": "chacha_math",
+    "pdf_page": 136,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0535_q.jpg",
+    "fig_img": null
+  },
+  "262012-0536": {
+    "book": "chacha_math",
+    "pdf_page": 136,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0536_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0536_fig.jpg"
+  },
+  "262012-0537": {
+    "book": "chacha_math",
+    "pdf_page": 136,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0537_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0537_fig.jpg"
+  },
+  "262012-0538": {
+    "book": "chacha_math",
+    "pdf_page": 136,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0538_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0538_fig.jpg"
+  },
+  "262012-0539": {
+    "book": "chacha_math",
+    "pdf_page": 136,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0539_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0539_fig.jpg"
+  },
+  "262012-0540": {
+    "book": "chacha_math",
+    "pdf_page": 137,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0540_q.jpg",
+    "fig_img": null
+  },
+  "262012-0541": {
+    "book": "chacha_math",
+    "pdf_page": 137,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0541_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0541_fig.jpg"
+  },
+  "262012-0542": {
+    "book": "chacha_math",
+    "pdf_page": 138,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0542_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0542_fig.jpg"
+  },
+  "262012-0543": {
+    "book": "chacha_math",
+    "pdf_page": 138,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0543_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0543_fig.jpg"
+  },
+  "262012-0544": {
+    "book": "chacha_math",
+    "pdf_page": 138,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0544_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0544_fig.jpg"
+  },
+  "262012-0545": {
+    "book": "chacha_math",
+    "pdf_page": 138,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0545_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0545_fig.jpg"
+  },
+  "262012-0546": {
+    "book": "chacha_math",
+    "pdf_page": 138,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0546_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0546_fig.jpg"
+  },
+  "262012-0547": {
+    "book": "chacha_math",
+    "pdf_page": 138,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0547_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0547_fig.jpg"
+  },
+  "262012-0554": {
+    "book": "chacha_math",
+    "pdf_page": 141,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0554_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0554_fig.jpg"
+  },
+  "262012-0555": {
+    "book": "chacha_math",
+    "pdf_page": 141,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0555_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0555_fig.jpg"
+  },
+  "262012-0556": {
+    "book": "chacha_math",
+    "pdf_page": 142,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0556_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0556_fig.jpg"
+  },
+  "262012-0557": {
+    "book": "chacha_math",
+    "pdf_page": 142,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0557_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0557_fig.jpg"
+  },
+  "262012-0558": {
+    "book": "chacha_math",
+    "pdf_page": 142,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0558_q.jpg",
+    "fig_img": null
+  },
+  "262012-0559": {
+    "book": "chacha_math",
+    "pdf_page": 142,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0559_q.jpg",
+    "fig_img": null
+  },
+  "262012-0560": {
+    "book": "chacha_math",
+    "pdf_page": 142,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0560_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0560_fig.jpg"
+  },
+  "262012-0561": {
+    "book": "chacha_math",
+    "pdf_page": 143,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0561_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0561_fig.jpg"
+  },
+  "262012-0562": {
+    "book": "chacha_math",
+    "pdf_page": 143,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0562_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0562_fig.jpg"
+  },
+  "262012-0563": {
+    "book": "chacha_math",
+    "pdf_page": 143,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0563_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0563_fig.jpg"
+  },
+  "262012-0564": {
+    "book": "chacha_math",
+    "pdf_page": 143,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0564_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0564_fig.jpg"
+  },
+  "262012-0565": {
+    "book": "chacha_math",
+    "pdf_page": 144,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0565_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0565_fig.jpg"
+  },
+  "262012-0566": {
+    "book": "chacha_math",
+    "pdf_page": 144,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0566_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0566_fig.jpg"
+  },
+  "262012-0567": {
+    "book": "chacha_math",
+    "pdf_page": 144,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0567_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0567_fig.jpg"
+  },
+  "262012-0568": {
+    "book": "chacha_math",
+    "pdf_page": 144,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0568_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0568_fig.jpg"
+  },
+  "262012-0569": {
+    "book": "chacha_math",
+    "pdf_page": 144,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0569_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0569_fig.jpg"
+  },
+  "262012-0570": {
+    "book": "chacha_math",
+    "pdf_page": 144,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0570_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0570_fig.jpg"
+  },
+  "262012-0576": {
+    "book": "chacha_math",
+    "pdf_page": 146,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0576_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0576_fig.jpg"
+  },
+  "262012-0577": {
+    "book": "chacha_math",
+    "pdf_page": 146,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0577_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0577_fig.jpg"
+  },
+  "262012-0578": {
+    "book": "chacha_math",
+    "pdf_page": 146,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0578_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0578_fig.jpg"
+  },
+  "262012-0579": {
+    "book": "chacha_math",
+    "pdf_page": 146,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0579_q.jpg",
+    "fig_img": null
+  },
+  "262012-0580": {
+    "book": "chacha_math",
+    "pdf_page": 146,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0580_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0580_fig.jpg"
+  },
+  "262012-0581": {
+    "book": "chacha_math",
+    "pdf_page": 146,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0581_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0581_fig.jpg"
+  },
+  "262012-0582": {
+    "book": "chacha_math",
+    "pdf_page": 146,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0582_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0582_fig.jpg"
+  },
+  "262012-0583": {
+    "book": "chacha_math",
+    "pdf_page": 147,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0583_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0583_fig.jpg"
+  },
+  "262012-0584": {
+    "book": "chacha_math",
+    "pdf_page": 147,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0584_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0584_fig.jpg"
+  },
+  "262012-0585": {
+    "book": "chacha_math",
+    "pdf_page": 147,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0585_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0585_fig.jpg"
+  },
+  "262012-0586": {
+    "book": "chacha_math",
+    "pdf_page": 147,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0586_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0586_fig.jpg"
+  },
+  "262012-0587": {
+    "book": "chacha_math",
+    "pdf_page": 147,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0587_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0587_fig.jpg"
+  },
+  "262012-0593": {
+    "book": "chacha_math",
+    "pdf_page": 149,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0593_q.jpg",
+    "fig_img": null
+  },
+  "262012-0594": {
+    "book": "chacha_math",
+    "pdf_page": 149,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0594_q.jpg",
+    "fig_img": null
+  },
+  "262012-0595": {
+    "book": "chacha_math",
+    "pdf_page": 150,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0595_q.jpg",
+    "fig_img": null
+  },
+  "262012-0596": {
+    "book": "chacha_math",
+    "pdf_page": 150,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0596_q.jpg",
+    "fig_img": null
+  },
+  "262012-0597": {
+    "book": "chacha_math",
+    "pdf_page": 150,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0597_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0597_fig.jpg"
+  },
+  "262012-0598": {
+    "book": "chacha_math",
+    "pdf_page": 150,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0598_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0598_fig.jpg"
+  },
+  "262012-0599": {
+    "book": "chacha_math",
+    "pdf_page": 150,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0599_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0599_fig.jpg"
+  },
+  "262012-0600": {
+    "book": "chacha_math",
+    "pdf_page": 150,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0600_q.jpg",
+    "fig_img": null
+  },
+  "262012-0606": {
+    "book": "chacha_math",
+    "pdf_page": 152,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0606_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0606_fig.jpg"
+  },
+  "262012-0607": {
+    "book": "chacha_math",
+    "pdf_page": 152,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0607_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0607_fig.jpg"
+  },
+  "262012-0608": {
+    "book": "chacha_math",
+    "pdf_page": 152,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0608_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0608_fig.jpg"
+  },
+  "262012-0609": {
+    "book": "chacha_math",
+    "pdf_page": 154,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0609_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0609_fig.jpg"
+  },
+  "262012-0610": {
+    "book": "chacha_math",
+    "pdf_page": 154,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0610_q.jpg",
+    "fig_img": null
+  },
+  "262012-0611": {
+    "book": "chacha_math",
+    "pdf_page": 154,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0611_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0611_fig.jpg"
+  },
+  "262012-0612": {
+    "book": "chacha_math",
+    "pdf_page": 154,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0612_q.jpg",
+    "fig_img": null
+  },
+  "262012-0613": {
+    "book": "chacha_math",
+    "pdf_page": 154,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0613_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0613_fig.jpg"
+  },
+  "262012-0614": {
+    "book": "chacha_math",
+    "pdf_page": 154,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0614_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0614_fig.jpg"
+  },
+  "262012-0615": {
+    "book": "chacha_math",
+    "pdf_page": 154,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0615_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0615_fig.jpg"
+  },
+  "262012-0616": {
+    "book": "chacha_math",
+    "pdf_page": 155,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0616_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0616_fig.jpg"
+  },
+  "262012-0617": {
+    "book": "chacha_math",
+    "pdf_page": 155,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0617_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0617_fig.jpg"
+  },
+  "262012-0618": {
+    "book": "chacha_math",
+    "pdf_page": 155,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0618_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0618_fig.jpg"
+  },
+  "262012-0619": {
+    "book": "chacha_math",
+    "pdf_page": 155,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0619_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0619_fig.jpg"
+  },
+  "262012-0621": {
+    "book": "chacha_math",
+    "pdf_page": 156,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0621_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0621_fig.jpg"
+  },
+  "262012-0622": {
+    "book": "chacha_math",
+    "pdf_page": 156,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0622_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0622_fig.jpg"
+  },
+  "262012-0623": {
+    "book": "chacha_math",
+    "pdf_page": 156,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0623_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0623_fig.jpg"
+  },
+  "262012-0624": {
+    "book": "chacha_math",
+    "pdf_page": 156,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0624_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0624_fig.jpg"
+  },
+  "262012-0625": {
+    "book": "chacha_math",
+    "pdf_page": 156,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0625_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0625_fig.jpg"
+  },
+  "262012-0626": {
+    "book": "chacha_math",
+    "pdf_page": 157,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0626_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0626_fig.jpg"
+  },
+  "262012-0629": {
+    "book": "chacha_math",
+    "pdf_page": 157,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0629_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0629_fig.jpg"
+  },
+  "262012-0627": {
+    "book": "chacha_math",
+    "pdf_page": 157,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0627_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0627_fig.jpg"
+  },
+  "262012-0630": {
+    "book": "chacha_math",
+    "pdf_page": 157,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0630_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0630_fig.jpg"
+  },
+  "262012-0628": {
+    "book": "chacha_math",
+    "pdf_page": 157,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0628_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0628_fig.jpg"
+  },
+  "262012-0631": {
+    "book": "chacha_math",
+    "pdf_page": 157,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0631_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0631_fig.jpg"
+  },
+  "262012-0636": {
+    "book": "chacha_math",
+    "pdf_page": 159,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0636_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0636_fig.jpg"
+  },
+  "262012-0637": {
+    "book": "chacha_math",
+    "pdf_page": 159,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0637_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0637_fig.jpg"
+  },
+  "262012-0638": {
+    "book": "chacha_math",
+    "pdf_page": 159,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0638_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0638_fig.jpg"
+  },
+  "262012-0639": {
+    "book": "chacha_math",
+    "pdf_page": 159,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0639_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0639_fig.jpg"
+  },
+  "262012-0640": {
+    "book": "chacha_math",
+    "pdf_page": 159,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0640_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0640_fig.jpg"
+  },
+  "262012-0641": {
+    "book": "chacha_math",
+    "pdf_page": 160,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0641_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0641_fig.jpg"
+  },
+  "262012-0643": {
+    "book": "chacha_math",
+    "pdf_page": 160,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0643_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0643_fig.jpg"
+  },
+  "262012-0642": {
+    "book": "chacha_math",
+    "pdf_page": 160,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0642_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0642_fig.jpg"
+  },
+  "262012-0644": {
+    "book": "chacha_math",
+    "pdf_page": 160,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0644_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0644_fig.jpg"
+  },
+  "262012-0645": {
+    "book": "chacha_math",
+    "pdf_page": 160,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0645_q.jpg",
+    "fig_img": null
+  },
+  "262012-0651": {
+    "book": "chacha_math",
+    "pdf_page": 162,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0651_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0651_fig.jpg"
+  },
+  "262012-0652": {
+    "book": "chacha_math",
+    "pdf_page": 162,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0652_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0652_fig.jpg"
+  },
+  "262012-0653": {
+    "book": "chacha_math",
+    "pdf_page": 162,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0653_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0653_fig.jpg"
+  },
+  "262012-0654": {
+    "book": "chacha_math",
+    "pdf_page": 162,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0654_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0654_fig.jpg"
+  },
+  "262012-0655": {
+    "book": "chacha_math",
+    "pdf_page": 162,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0655_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0655_fig.jpg"
+  },
+  "262012-0656": {
+    "book": "chacha_math",
+    "pdf_page": 162,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0656_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0656_fig.jpg"
+  },
+  "262012-0662": {
+    "book": "chacha_math",
+    "pdf_page": 164,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0662_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0662_fig.jpg"
+  },
+  "262012-0663": {
+    "book": "chacha_math",
+    "pdf_page": 164,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0663_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0663_fig.jpg"
+  },
+  "262012-0664": {
+    "book": "chacha_math",
+    "pdf_page": 164,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0664_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0664_fig.jpg"
+  },
+  "262012-0674": {
+    "book": "chacha_math",
+    "pdf_page": 167,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0674_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0674_fig.jpg"
+  },
+  "262012-0675": {
+    "book": "chacha_math",
+    "pdf_page": 167,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0675_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0675_fig.jpg"
+  },
+  "262012-0676": {
+    "book": "chacha_math",
+    "pdf_page": 167,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0676_q.jpg",
+    "fig_img": null
+  },
+  "262012-0677": {
+    "book": "chacha_math",
+    "pdf_page": 169,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0677_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0677_fig.jpg"
+  },
+  "262012-0678": {
+    "book": "chacha_math",
+    "pdf_page": 169,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0678_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0678_fig.jpg"
+  },
+  "262012-0679": {
+    "book": "chacha_math",
+    "pdf_page": 170,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0679_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0679_fig.jpg"
+  },
+  "262012-0680": {
+    "book": "chacha_math",
+    "pdf_page": 170,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0680_q.jpg",
+    "fig_img": null
+  },
+  "262012-0681": {
+    "book": "chacha_math",
+    "pdf_page": 171,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0681_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0681_fig.jpg"
+  },
+  "262012-0682": {
+    "book": "chacha_math",
+    "pdf_page": 171,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0682_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0682_fig.jpg"
+  },
+  "262012-0683": {
+    "book": "chacha_math",
+    "pdf_page": 172,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0683_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0683_fig.jpg"
+  },
+  "262012-0684": {
+    "book": "chacha_math",
+    "pdf_page": 172,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0684_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0684_fig.jpg"
+  },
+  "262012-0685": {
+    "book": "chacha_math",
+    "pdf_page": 173,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0685_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0685_fig.jpg"
+  },
+  "262012-0686": {
+    "book": "chacha_math",
+    "pdf_page": 173,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0686_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0686_fig.jpg"
+  },
+  "262012-0687": {
+    "book": "chacha_math",
+    "pdf_page": 174,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0687_q.jpg",
+    "fig_img": null
+  },
+  "262012-0688": {
+    "book": "chacha_math",
+    "pdf_page": 174,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0688_q.jpg",
+    "fig_img": null
+  },
+  "262012-0689": {
+    "book": "chacha_math",
+    "pdf_page": 174,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_math/262012-0689_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0689_fig.jpg"
+  },
+  "262012-0690": {
+    "book": "chacha_math",
+    "pdf_page": 174,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_math/262012-0690_q.jpg",
+    "fig_img": null
+  },
+  "262012-0696": {
+    "book": "chacha_math",
+    "pdf_page": 176,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0696_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0696_fig.jpg"
+  },
+  "262012-0697": {
+    "book": "chacha_math",
+    "pdf_page": 176,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0697_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0697_fig.jpg"
+  },
+  "262012-0698": {
+    "book": "chacha_math",
+    "pdf_page": 177,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0698_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0698_fig.jpg"
+  },
+  "262012-0699": {
+    "book": "chacha_math",
+    "pdf_page": 177,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0699_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0699_fig.jpg"
+  },
+  "262012-0700": {
+    "book": "chacha_math",
+    "pdf_page": 178,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0700_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0700_fig.jpg"
+  },
+  "262012-0701": {
+    "book": "chacha_math",
+    "pdf_page": 178,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0701_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0701_fig.jpg"
+  },
+  "262012-0702": {
+    "book": "chacha_math",
+    "pdf_page": 179,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0702_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0702_fig.jpg"
+  },
+  "262012-0703": {
+    "book": "chacha_math",
+    "pdf_page": 179,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_math/262012-0703_q.jpg",
+    "fig_img": "assets/figures/chacha_math/262012-0703_fig.jpg"
+  },
+  "252005-0501": {
+    "book": "chacha_sci",
+    "pdf_page": 157,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0501_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0501_fig.jpg"
+  },
+  "252005-0502": {
+    "book": "chacha_sci",
+    "pdf_page": 157,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0502_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0502_fig.jpg"
+  },
+  "252005-0503": {
+    "book": "chacha_sci",
+    "pdf_page": 157,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0503_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0503_fig.jpg"
+  },
+  "252005-0504": {
+    "book": "chacha_sci",
+    "pdf_page": 157,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0504_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0504_fig.jpg"
+  },
+  "252005-0519": {
+    "book": "chacha_sci",
+    "pdf_page": 162,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0519_q.jpg",
+    "fig_img": null
+  },
+  "252005-0520": {
+    "book": "chacha_sci",
+    "pdf_page": 162,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0520_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0520_fig.jpg"
+  },
+  "252005-0521": {
+    "book": "chacha_sci",
+    "pdf_page": 162,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0521_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0521_fig.jpg"
+  },
+  "252005-0522": {
+    "book": "chacha_sci",
+    "pdf_page": 162,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0522_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0522_fig.jpg"
+  },
+  "252005-0523": {
+    "book": "chacha_sci",
+    "pdf_page": 162,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0523_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0523_fig.jpg"
+  },
+  "252005-0524": {
+    "book": "chacha_sci",
+    "pdf_page": 162,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0524_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0524_fig.jpg"
+  },
+  "252005-0531": {
+    "book": "chacha_sci",
+    "pdf_page": 164,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0531_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0531_fig.jpg"
+  },
+  "252005-0532": {
+    "book": "chacha_sci",
+    "pdf_page": 164,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0532_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0532_fig.jpg"
+  },
+  "252005-0533": {
+    "book": "chacha_sci",
+    "pdf_page": 164,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0533_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0533_fig.jpg"
+  },
+  "252005-0534": {
+    "book": "chacha_sci",
+    "pdf_page": 164,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0534_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0534_fig.jpg"
+  },
+  "252005-0535": {
+    "book": "chacha_sci",
+    "pdf_page": 165,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0535_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0535_fig.jpg"
+  },
+  "252005-0536": {
+    "book": "chacha_sci",
+    "pdf_page": 165,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0536_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0536_fig.jpg"
+  },
+  "252005-0537": {
+    "book": "chacha_sci",
+    "pdf_page": 165,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0537_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0537_fig.jpg"
+  },
+  "252005-0538": {
+    "book": "chacha_sci",
+    "pdf_page": 165,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0538_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0538_fig.jpg"
+  },
+  "252005-0548": {
+    "book": "chacha_sci",
+    "pdf_page": 172,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0548_q.jpg",
+    "fig_img": null
+  },
+  "252005-0549": {
+    "book": "chacha_sci",
+    "pdf_page": 172,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0549_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0549_fig.jpg"
+  },
+  "252005-0550": {
+    "book": "chacha_sci",
+    "pdf_page": 172,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0550_q.jpg",
+    "fig_img": null
+  },
+  "252005-0551": {
+    "book": "chacha_sci",
+    "pdf_page": 172,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0551_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0551_fig.jpg"
+  },
+  "252005-0552": {
+    "book": "chacha_sci",
+    "pdf_page": 172,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0552_q.jpg",
+    "fig_img": null
+  },
+  "252005-0553": {
+    "book": "chacha_sci",
+    "pdf_page": 172,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0553_q.jpg",
+    "fig_img": null
+  },
+  "252005-0554": {
+    "book": "chacha_sci",
+    "pdf_page": 173,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0554_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0554_fig.jpg"
+  },
+  "252005-0555": {
+    "book": "chacha_sci",
+    "pdf_page": 173,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0555_q.jpg",
+    "fig_img": null
+  },
+  "252005-0556": {
+    "book": "chacha_sci",
+    "pdf_page": 173,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0556_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0556_fig.jpg"
+  },
+  "252005-0557": {
+    "book": "chacha_sci",
+    "pdf_page": 173,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0557_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0557_fig.jpg"
+  },
+  "252005-0558": {
+    "book": "chacha_sci",
+    "pdf_page": 173,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0558_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0558_fig.jpg"
+  },
+  "252005-0559": {
+    "book": "chacha_sci",
+    "pdf_page": 173,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0559_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0559_fig.jpg"
+  },
+  "252005-0560": {
+    "book": "chacha_sci",
+    "pdf_page": 174,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0560_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0560_fig.jpg"
+  },
+  "252005-0561": {
+    "book": "chacha_sci",
+    "pdf_page": 174,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0561_q.jpg",
+    "fig_img": null
+  },
+  "252005-0562": {
+    "book": "chacha_sci",
+    "pdf_page": 174,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0562_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0562_fig.jpg"
+  },
+  "252005-0563": {
+    "book": "chacha_sci",
+    "pdf_page": 174,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0563_q.jpg",
+    "fig_img": null
+  },
+  "252005-0564": {
+    "book": "chacha_sci",
+    "pdf_page": 174,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0564_q.jpg",
+    "fig_img": null
+  },
+  "252005-0565": {
+    "book": "chacha_sci",
+    "pdf_page": 174,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0565_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0565_fig.jpg"
+  },
+  "252005-0580": {
+    "book": "chacha_sci",
+    "pdf_page": 178,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0580_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0580_fig.jpg"
+  },
+  "252005-0581": {
+    "book": "chacha_sci",
+    "pdf_page": 178,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0581_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0581_fig.jpg"
+  },
+  "252005-0582": {
+    "book": "chacha_sci",
+    "pdf_page": 178,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0582_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0582_fig.jpg"
+  },
+  "252005-0583": {
+    "book": "chacha_sci",
+    "pdf_page": 178,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0583_q.jpg",
+    "fig_img": null
+  },
+  "252005-0584": {
+    "book": "chacha_sci",
+    "pdf_page": 178,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0584_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0584_fig.jpg"
+  },
+  "252005-0585": {
+    "book": "chacha_sci",
+    "pdf_page": 178,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0585_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0585_fig.jpg"
+  },
+  "252005-0598": {
+    "book": "chacha_sci",
+    "pdf_page": 181,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0598_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0598_fig.jpg"
+  },
+  "252005-0599": {
+    "book": "chacha_sci",
+    "pdf_page": 181,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0599_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0599_fig.jpg"
+  },
+  "252005-0600": {
+    "book": "chacha_sci",
+    "pdf_page": 181,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0600_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0600_fig.jpg"
+  },
+  "252005-0601": {
+    "book": "chacha_sci",
+    "pdf_page": 181,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0601_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0601_fig.jpg"
+  },
+  "252005-0606": {
+    "book": "chacha_sci",
+    "pdf_page": 187,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0606_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0606_fig.jpg"
+  },
+  "252005-0607": {
+    "book": "chacha_sci",
+    "pdf_page": 187,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0607_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0607_fig.jpg"
+  },
+  "252005-0608": {
+    "book": "chacha_sci",
+    "pdf_page": 187,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0608_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0608_fig.jpg"
+  },
+  "252005-0609": {
+    "book": "chacha_sci",
+    "pdf_page": 187,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0609_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0609_fig.jpg"
+  },
+  "252005-0614": {
+    "book": "chacha_sci",
+    "pdf_page": 190,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0614_q.jpg",
+    "fig_img": null
+  },
+  "252005-0615": {
+    "book": "chacha_sci",
+    "pdf_page": 190,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0615_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0615_fig.jpg"
+  },
+  "252005-0616": {
+    "book": "chacha_sci",
+    "pdf_page": 190,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0616_q.jpg",
+    "fig_img": null
+  },
+  "252005-0617": {
+    "book": "chacha_sci",
+    "pdf_page": 190,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0617_q.jpg",
+    "fig_img": null
+  },
+  "252005-0618": {
+    "book": "chacha_sci",
+    "pdf_page": 190,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0618_q.jpg",
+    "fig_img": null
+  },
+  "252005-0619": {
+    "book": "chacha_sci",
+    "pdf_page": 190,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0619_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0619_fig.jpg"
+  },
+  "252005-0620": {
+    "book": "chacha_sci",
+    "pdf_page": 190,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0620_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0620_fig.jpg"
+  },
+  "252005-0621": {
+    "book": "chacha_sci",
+    "pdf_page": 191,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0621_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0621_fig.jpg"
+  },
+  "252005-0622": {
+    "book": "chacha_sci",
+    "pdf_page": 191,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0622_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0622_fig.jpg"
+  },
+  "252005-0623": {
+    "book": "chacha_sci",
+    "pdf_page": 191,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0623_q.jpg",
+    "fig_img": null
+  },
+  "252005-0624": {
+    "book": "chacha_sci",
+    "pdf_page": 191,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0624_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0624_fig.jpg"
+  },
+  "252005-0625": {
+    "book": "chacha_sci",
+    "pdf_page": 191,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0625_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0625_fig.jpg"
+  },
+  "252005-0626": {
+    "book": "chacha_sci",
+    "pdf_page": 191,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0626_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0626_fig.jpg"
+  },
+  "252005-0627": {
+    "book": "chacha_sci",
+    "pdf_page": 192,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0627_q.jpg",
+    "fig_img": null
+  },
+  "252005-0628": {
+    "book": "chacha_sci",
+    "pdf_page": 192,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0628_q.jpg",
+    "fig_img": null
+  },
+  "252005-0629": {
+    "book": "chacha_sci",
+    "pdf_page": 192,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0629_q.jpg",
+    "fig_img": null
+  },
+  "252005-0630": {
+    "book": "chacha_sci",
+    "pdf_page": 192,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0630_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0630_fig.jpg"
+  },
+  "252005-0631": {
+    "book": "chacha_sci",
+    "pdf_page": 192,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0631_q.jpg",
+    "fig_img": null
+  },
+  "252005-0632": {
+    "book": "chacha_sci",
+    "pdf_page": 192,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0632_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0632_fig.jpg"
+  },
+  "252005-0633": {
+    "book": "chacha_sci",
+    "pdf_page": 193,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0633_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0633_fig.jpg"
+  },
+  "252005-0634": {
+    "book": "chacha_sci",
+    "pdf_page": 193,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0634_q.jpg",
+    "fig_img": null
+  },
+  "252005-0635": {
+    "book": "chacha_sci",
+    "pdf_page": 193,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0635_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0635_fig.jpg"
+  },
+  "252005-0636": {
+    "book": "chacha_sci",
+    "pdf_page": 193,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0636_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0636_fig.jpg"
+  },
+  "252005-0637": {
+    "book": "chacha_sci",
+    "pdf_page": 193,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0637_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0637_fig.jpg"
+  },
+  "252005-0638": {
+    "book": "chacha_sci",
+    "pdf_page": 193,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0638_q.jpg",
+    "fig_img": null
+  },
+  "252005-0639": {
+    "book": "chacha_sci",
+    "pdf_page": 193,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0639_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0639_fig.jpg"
+  },
+  "252005-0640": {
+    "book": "chacha_sci",
+    "pdf_page": 194,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0640_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0640_fig.jpg"
+  },
+  "252005-0641": {
+    "book": "chacha_sci",
+    "pdf_page": 194,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0641_q.jpg",
+    "fig_img": null
+  },
+  "252005-0642": {
+    "book": "chacha_sci",
+    "pdf_page": 194,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0642_q.jpg",
+    "fig_img": null
+  },
+  "252005-0643": {
+    "book": "chacha_sci",
+    "pdf_page": 194,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0643_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0643_fig.jpg"
+  },
+  "252005-0468": {
+    "book": "chacha_sci",
+    "pdf_page": 197,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0468_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0468_fig.jpg"
+  },
+  "252005-0649": {
+    "book": "chacha_sci",
+    "pdf_page": 198,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0649_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0649_fig.jpg"
+  },
+  "252005-0650": {
+    "book": "chacha_sci",
+    "pdf_page": 198,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0650_q.jpg",
+    "fig_img": null
+  },
+  "252005-0651": {
+    "book": "chacha_sci",
+    "pdf_page": 198,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0651_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0651_fig.jpg"
+  },
+  "252005-0648": {
+    "book": "chacha_sci",
+    "pdf_page": 198,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0648_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0648_fig.jpg"
+  },
+  "252005-0652": {
+    "book": "chacha_sci",
+    "pdf_page": 200,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0652_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0652_fig.jpg"
+  },
+  "252005-0653": {
+    "book": "chacha_sci",
+    "pdf_page": 200,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0653_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0653_fig.jpg"
+  },
+  "252005-0654": {
+    "book": "chacha_sci",
+    "pdf_page": 200,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0654_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0654_fig.jpg"
+  },
+  "252005-0655": {
+    "book": "chacha_sci",
+    "pdf_page": 200,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0655_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0655_fig.jpg"
+  },
+  "252005-0656": {
+    "book": "chacha_sci",
+    "pdf_page": 201,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0656_q.jpg",
+    "fig_img": null
+  },
+  "252005-0657": {
+    "book": "chacha_sci",
+    "pdf_page": 201,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0657_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0657_fig.jpg"
+  },
+  "252005-0658": {
+    "book": "chacha_sci",
+    "pdf_page": 201,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0658_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0658_fig.jpg"
+  },
+  "252005-0659": {
+    "book": "chacha_sci",
+    "pdf_page": 202,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0659_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0659_fig.jpg"
+  },
+  "252005-0660": {
+    "book": "chacha_sci",
+    "pdf_page": 202,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0660_q.jpg",
+    "fig_img": null
+  },
+  "252005-0661": {
+    "book": "chacha_sci",
+    "pdf_page": 202,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0661_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0661_fig.jpg"
+  },
+  "252005-0662": {
+    "book": "chacha_sci",
+    "pdf_page": 202,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0662_q.jpg",
+    "fig_img": null
+  },
+  "252005-0663": {
+    "book": "chacha_sci",
+    "pdf_page": 202,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0663_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0663_fig.jpg"
+  },
+  "252005-0664": {
+    "book": "chacha_sci",
+    "pdf_page": 202,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0664_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0664_fig.jpg"
+  },
+  "252005-0684": {
+    "book": "chacha_sci",
+    "pdf_page": 206,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0684_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0684_fig.jpg"
+  },
+  "252005-0685": {
+    "book": "chacha_sci",
+    "pdf_page": 206,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0685_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0685_fig.jpg"
+  },
+  "252005-0686": {
+    "book": "chacha_sci",
+    "pdf_page": 206,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0686_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0686_fig.jpg"
+  },
+  "252005-0687": {
+    "book": "chacha_sci",
+    "pdf_page": 206,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0687_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0687_fig.jpg"
+  },
+  "252005-0688": {
+    "book": "chacha_sci",
+    "pdf_page": 207,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0688_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0688_fig.jpg"
+  },
+  "252005-0689": {
+    "book": "chacha_sci",
+    "pdf_page": 207,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0689_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0689_fig.jpg"
+  },
+  "252005-0690": {
+    "book": "chacha_sci",
+    "pdf_page": 207,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0690_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0690_fig.jpg"
+  },
+  "252005-0691": {
+    "book": "chacha_sci",
+    "pdf_page": 207,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0691_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0691_fig.jpg"
+  },
+  "252005-0692": {
+    "book": "chacha_sci",
+    "pdf_page": 208,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0692_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0692_fig.jpg"
+  },
+  "252005-0693": {
+    "book": "chacha_sci",
+    "pdf_page": 208,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0693_q.jpg",
+    "fig_img": null
+  },
+  "252005-0694": {
+    "book": "chacha_sci",
+    "pdf_page": 208,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0694_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0694_fig.jpg"
+  },
+  "252005-0695": {
+    "book": "chacha_sci",
+    "pdf_page": 208,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0695_q.jpg",
+    "fig_img": null
+  },
+  "252005-0696": {
+    "book": "chacha_sci",
+    "pdf_page": 208,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0696_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0696_fig.jpg"
+  },
+  "252005-0697": {
+    "book": "chacha_sci",
+    "pdf_page": 208,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0697_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0697_fig.jpg"
+  },
+  "252005-0698": {
+    "book": "chacha_sci",
+    "pdf_page": 209,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0698_q.jpg",
+    "fig_img": null
+  },
+  "252005-0699": {
+    "book": "chacha_sci",
+    "pdf_page": 209,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0699_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0699_fig.jpg"
+  },
+  "252005-0700": {
+    "book": "chacha_sci",
+    "pdf_page": 209,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0700_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0700_fig.jpg"
+  },
+  "252005-0701": {
+    "book": "chacha_sci",
+    "pdf_page": 209,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0701_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0701_fig.jpg"
+  },
+  "252005-0702": {
+    "book": "chacha_sci",
+    "pdf_page": 209,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0702_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0702_fig.jpg"
+  },
+  "252005-0703": {
+    "book": "chacha_sci",
+    "pdf_page": 209,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0703_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0703_fig.jpg"
+  },
+  "252005-0704": {
+    "book": "chacha_sci",
+    "pdf_page": 210,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0704_q.jpg",
+    "fig_img": null
+  },
+  "252005-0705": {
+    "book": "chacha_sci",
+    "pdf_page": 210,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0705_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0705_fig.jpg"
+  },
+  "252005-0706": {
+    "book": "chacha_sci",
+    "pdf_page": 210,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0706_q.jpg",
+    "fig_img": null
+  },
+  "252005-0707": {
+    "book": "chacha_sci",
+    "pdf_page": 210,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0707_q.jpg",
+    "fig_img": null
+  },
+  "252005-0708": {
+    "book": "chacha_sci",
+    "pdf_page": 217,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0708_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0708_fig.jpg"
+  },
+  "252005-0709": {
+    "book": "chacha_sci",
+    "pdf_page": 217,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0709_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0709_fig.jpg"
+  },
+  "252005-0710": {
+    "book": "chacha_sci",
+    "pdf_page": 217,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0710_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0710_fig.jpg"
+  },
+  "252005-0711": {
+    "book": "chacha_sci",
+    "pdf_page": 217,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0711_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0711_fig.jpg"
+  },
+  "252005-0712": {
+    "book": "chacha_sci",
+    "pdf_page": 217,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0712_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0712_fig.jpg"
+  },
+  "252005-0713": {
+    "book": "chacha_sci",
+    "pdf_page": 221,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0713_q.jpg",
+    "fig_img": null
+  },
+  "252005-0714": {
+    "book": "chacha_sci",
+    "pdf_page": 221,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0714_q.jpg",
+    "fig_img": null
+  },
+  "252005-0715": {
+    "book": "chacha_sci",
+    "pdf_page": 221,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0715_q.jpg",
+    "fig_img": null
+  },
+  "252005-0716": {
+    "book": "chacha_sci",
+    "pdf_page": 221,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0716_q.jpg",
+    "fig_img": null
+  },
+  "252005-0717": {
+    "book": "chacha_sci",
+    "pdf_page": 221,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0717_q.jpg",
+    "fig_img": null
+  },
+  "252005-0723": {
+    "book": "chacha_sci",
+    "pdf_page": 223,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0723_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0723_fig.jpg"
+  },
+  "252005-0724": {
+    "book": "chacha_sci",
+    "pdf_page": 223,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0724_q.jpg",
+    "fig_img": null
+  },
+  "252005-0725": {
+    "book": "chacha_sci",
+    "pdf_page": 223,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0725_q.jpg",
+    "fig_img": null
+  },
+  "252005-0718": {
+    "book": "chacha_sci",
+    "pdf_page": 222,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0718_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0718_fig.jpg"
+  },
+  "252005-0719": {
+    "book": "chacha_sci",
+    "pdf_page": 222,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0719_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0719_fig.jpg"
+  },
+  "252005-0720": {
+    "book": "chacha_sci",
+    "pdf_page": 222,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0720_q.jpg",
+    "fig_img": null
+  },
+  "252005-0721": {
+    "book": "chacha_sci",
+    "pdf_page": 222,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0721_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0721_fig.jpg"
+  },
+  "252005-0722": {
+    "book": "chacha_sci",
+    "pdf_page": 222,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0722_q.jpg",
+    "fig_img": null
+  },
+  "252005-0731": {
+    "book": "chacha_sci",
+    "pdf_page": 226,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0731_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0731_fig.jpg"
+  },
+  "252005-0732": {
+    "book": "chacha_sci",
+    "pdf_page": 226,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0732_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0732_fig.jpg"
+  },
+  "252005-0733": {
+    "book": "chacha_sci",
+    "pdf_page": 226,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0733_q.jpg",
+    "fig_img": null
+  },
+  "252005-0734": {
+    "book": "chacha_sci",
+    "pdf_page": 226,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0734_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0734_fig.jpg"
+  },
+  "252005-0735": {
+    "book": "chacha_sci",
+    "pdf_page": 226,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0735_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0735_fig.jpg"
+  },
+  "252005-0740": {
+    "book": "chacha_sci",
+    "pdf_page": 228,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0740_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0740_fig.jpg"
+  },
+  "252005-0741": {
+    "book": "chacha_sci",
+    "pdf_page": 228,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0741_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0741_fig.jpg"
+  },
+  "252005-0742": {
+    "book": "chacha_sci",
+    "pdf_page": 228,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0742_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0742_fig.jpg"
+  },
+  "252005-0743": {
+    "book": "chacha_sci",
+    "pdf_page": 232,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0743_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0743_fig.jpg"
+  },
+  "252005-0744": {
+    "book": "chacha_sci",
+    "pdf_page": 232,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0744_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0744_fig.jpg"
+  },
+  "252005-0745": {
+    "book": "chacha_sci",
+    "pdf_page": 232,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0745_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0745_fig.jpg"
+  },
+  "252005-0746": {
+    "book": "chacha_sci",
+    "pdf_page": 232,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0746_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0746_fig.jpg"
+  },
+  "252005-0747": {
+    "book": "chacha_sci",
+    "pdf_page": 232,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0747_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0747_fig.jpg"
+  },
+  "252005-0754": {
+    "book": "chacha_sci",
+    "pdf_page": 234,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0754_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0754_fig.jpg"
+  },
+  "252005-0755": {
+    "book": "chacha_sci",
+    "pdf_page": 234,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0755_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0755_fig.jpg"
+  },
+  "252005-0756": {
+    "book": "chacha_sci",
+    "pdf_page": 234,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0756_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0756_fig.jpg"
+  },
+  "252005-0757": {
+    "book": "chacha_sci",
+    "pdf_page": 234,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0757_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0757_fig.jpg"
+  },
+  "252005-0758": {
+    "book": "chacha_sci",
+    "pdf_page": 234,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0758_q.jpg",
+    "fig_img": null
+  },
+  "252005-0759": {
+    "book": "chacha_sci",
+    "pdf_page": 234,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0759_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0759_fig.jpg"
+  },
+  "252005-0760": {
+    "book": "chacha_sci",
+    "pdf_page": 235,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0760_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0760_fig.jpg"
+  },
+  "252005-0761": {
+    "book": "chacha_sci",
+    "pdf_page": 235,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0761_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0761_fig.jpg"
+  },
+  "252005-0762": {
+    "book": "chacha_sci",
+    "pdf_page": 235,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0762_q.jpg",
+    "fig_img": null
+  },
+  "252005-0763": {
+    "book": "chacha_sci",
+    "pdf_page": 235,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0763_q.jpg",
+    "fig_img": null
+  },
+  "252005-0764": {
+    "book": "chacha_sci",
+    "pdf_page": 235,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0764_q.jpg",
+    "fig_img": null
+  },
+  "252005-0765": {
+    "book": "chacha_sci",
+    "pdf_page": 237,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0765_q.jpg",
+    "fig_img": null
+  },
+  "252005-0766": {
+    "book": "chacha_sci",
+    "pdf_page": 237,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0766_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0766_fig.jpg"
+  },
+  "252005-0767": {
+    "book": "chacha_sci",
+    "pdf_page": 237,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0767_q.jpg",
+    "fig_img": null
+  },
+  "252005-0768": {
+    "book": "chacha_sci",
+    "pdf_page": 237,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0768_q.jpg",
+    "fig_img": null
+  },
+  "252005-0769": {
+    "book": "chacha_sci",
+    "pdf_page": 237,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0769_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0769_fig.jpg"
+  },
+  "252005-0770": {
+    "book": "chacha_sci",
+    "pdf_page": 237,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0770_q.jpg",
+    "fig_img": null
+  },
+  "252005-0784": {
+    "book": "chacha_sci",
+    "pdf_page": 240,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0784_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0784_fig.jpg"
+  },
+  "252005-0785": {
+    "book": "chacha_sci",
+    "pdf_page": 240,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0785_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0785_fig.jpg"
+  },
+  "252005-0786": {
+    "book": "chacha_sci",
+    "pdf_page": 240,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0786_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0786_fig.jpg"
+  },
+  "252005-0787": {
+    "book": "chacha_sci",
+    "pdf_page": 240,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0787_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0787_fig.jpg"
+  },
+  "252005-0803": {
+    "book": "chacha_sci",
+    "pdf_page": 247,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0803_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0803_fig.jpg"
+  },
+  "252005-0804": {
+    "book": "chacha_sci",
+    "pdf_page": 247,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0804_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0804_fig.jpg"
+  },
+  "252005-0805": {
+    "book": "chacha_sci",
+    "pdf_page": 247,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0805_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0805_fig.jpg"
+  },
+  "252005-0820": {
+    "book": "chacha_sci",
+    "pdf_page": 252,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0820_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0820_fig.jpg"
+  },
+  "252005-0821": {
+    "book": "chacha_sci",
+    "pdf_page": 252,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0821_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0821_fig.jpg"
+  },
+  "252005-0822": {
+    "book": "chacha_sci",
+    "pdf_page": 252,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0822_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0822_fig.jpg"
+  },
+  "252005-0861": {
+    "book": "chacha_sci",
+    "pdf_page": 264,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0861_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0861_fig.jpg"
+  },
+  "252005-0863": {
+    "book": "chacha_sci",
+    "pdf_page": 264,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0863_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0863_fig.jpg"
+  },
+  "252005-0862": {
+    "book": "chacha_sci",
+    "pdf_page": 264,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0862_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0862_fig.jpg"
+  },
+  "252005-0880": {
+    "book": "chacha_sci",
+    "pdf_page": 271,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0880_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0880_fig.jpg"
+  },
+  "252005-0881": {
+    "book": "chacha_sci",
+    "pdf_page": 271,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0881_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0881_fig.jpg"
+  },
+  "252005-0882": {
+    "book": "chacha_sci",
+    "pdf_page": 271,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0882_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0882_fig.jpg"
+  },
+  "252005-0883": {
+    "book": "chacha_sci",
+    "pdf_page": 273,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0883_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0883_fig.jpg"
+  },
+  "252005-0884": {
+    "book": "chacha_sci",
+    "pdf_page": 273,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0884_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0884_fig.jpg"
+  },
+  "252005-0885": {
+    "book": "chacha_sci",
+    "pdf_page": 273,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0885_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0885_fig.jpg"
+  },
+  "252005-0886": {
+    "book": "chacha_sci",
+    "pdf_page": 273,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0886_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0886_fig.jpg"
+  },
+  "252005-0887": {
+    "book": "chacha_sci",
+    "pdf_page": 274,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0887_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0887_fig.jpg"
+  },
+  "252005-0888": {
+    "book": "chacha_sci",
+    "pdf_page": 274,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0888_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0888_fig.jpg"
+  },
+  "252005-0889": {
+    "book": "chacha_sci",
+    "pdf_page": 274,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0889_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0889_fig.jpg"
+  },
+  "252005-0890": {
+    "book": "chacha_sci",
+    "pdf_page": 274,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0890_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0890_fig.jpg"
+  },
+  "252005-0895": {
+    "book": "chacha_sci",
+    "pdf_page": 276,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0895_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0895_fig.jpg"
+  },
+  "252005-0896": {
+    "book": "chacha_sci",
+    "pdf_page": 276,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0896_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0896_fig.jpg"
+  },
+  "252005-0897": {
+    "book": "chacha_sci",
+    "pdf_page": 276,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0897_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0897_fig.jpg"
+  },
+  "252005-0898": {
+    "book": "chacha_sci",
+    "pdf_page": 280,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0898_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0898_fig.jpg"
+  },
+  "252005-0899": {
+    "book": "chacha_sci",
+    "pdf_page": 280,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0899_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0899_fig.jpg"
+  },
+  "252005-0900": {
+    "book": "chacha_sci",
+    "pdf_page": 280,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0900_q.jpg",
+    "fig_img": null
+  },
+  "252005-0901": {
+    "book": "chacha_sci",
+    "pdf_page": 280,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0901_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0901_fig.jpg"
+  },
+  "252005-0902": {
+    "book": "chacha_sci",
+    "pdf_page": 280,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0902_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0902_fig.jpg"
+  },
+  "252005-0903": {
+    "book": "chacha_sci",
+    "pdf_page": 280,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0903_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0903_fig.jpg"
+  },
+  "252005-0916": {
+    "book": "chacha_sci",
+    "pdf_page": 283,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0916_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0916_fig.jpg"
+  },
+  "252005-0917": {
+    "book": "chacha_sci",
+    "pdf_page": 283,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0917_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0917_fig.jpg"
+  },
+  "252005-0918": {
+    "book": "chacha_sci",
+    "pdf_page": 283,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0918_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0918_fig.jpg"
+  },
+  "252005-0924": {
+    "book": "chacha_sci",
+    "pdf_page": 286,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0924_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0924_fig.jpg"
+  },
+  "252005-0925": {
+    "book": "chacha_sci",
+    "pdf_page": 286,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0925_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0925_fig.jpg"
+  },
+  "252005-0926": {
+    "book": "chacha_sci",
+    "pdf_page": 286,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0926_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0926_fig.jpg"
+  },
+  "252005-0927": {
+    "book": "chacha_sci",
+    "pdf_page": 286,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0927_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0927_fig.jpg"
+  },
+  "252005-0928": {
+    "book": "chacha_sci",
+    "pdf_page": 286,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0928_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0928_fig.jpg"
+  },
+  "252005-0929": {
+    "book": "chacha_sci",
+    "pdf_page": 286,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0929_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0929_fig.jpg"
+  },
+  "252005-0936": {
+    "book": "chacha_sci",
+    "pdf_page": 288,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0936_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0936_fig.jpg"
+  },
+  "252005-0937": {
+    "book": "chacha_sci",
+    "pdf_page": 288,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0937_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0937_fig.jpg"
+  },
+  "252005-0938": {
+    "book": "chacha_sci",
+    "pdf_page": 288,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0938_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0938_fig.jpg"
+  },
+  "252005-0939": {
+    "book": "chacha_sci",
+    "pdf_page": 292,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0939_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0939_fig.jpg"
+  },
+  "252005-0940": {
+    "book": "chacha_sci",
+    "pdf_page": 292,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0940_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0940_fig.jpg"
+  },
+  "252005-0941": {
+    "book": "chacha_sci",
+    "pdf_page": 292,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0941_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0941_fig.jpg"
+  },
+  "252005-0942": {
+    "book": "chacha_sci",
+    "pdf_page": 292,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0942_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0942_fig.jpg"
+  },
+  "252005-0943": {
+    "book": "chacha_sci",
+    "pdf_page": 292,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0943_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0943_fig.jpg"
+  },
+  "252005-0944": {
+    "book": "chacha_sci",
+    "pdf_page": 292,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0944_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0944_fig.jpg"
+  },
+  "252005-0945": {
+    "book": "chacha_sci",
+    "pdf_page": 292,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0945_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0945_fig.jpg"
+  },
+  "252005-0953": {
+    "book": "chacha_sci",
+    "pdf_page": 294,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0953_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0953_fig.jpg"
+  },
+  "252005-0954": {
+    "book": "chacha_sci",
+    "pdf_page": 294,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0954_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0954_fig.jpg"
+  },
+  "252005-0955": {
+    "book": "chacha_sci",
+    "pdf_page": 294,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0955_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0955_fig.jpg"
+  },
+  "252005-0956": {
+    "book": "chacha_sci",
+    "pdf_page": 294,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0956_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0956_fig.jpg"
+  },
+  "252005-0957": {
+    "book": "chacha_sci",
+    "pdf_page": 294,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0957_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0957_fig.jpg"
+  },
+  "252005-0959": {
+    "book": "chacha_sci",
+    "pdf_page": 295,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0959_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0959_fig.jpg"
+  },
+  "252005-0961": {
+    "book": "chacha_sci",
+    "pdf_page": 295,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0961_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0961_fig.jpg"
+  },
+  "252005-0960": {
+    "book": "chacha_sci",
+    "pdf_page": 295,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0960_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0960_fig.jpg"
+  },
+  "252005-0962": {
+    "book": "chacha_sci",
+    "pdf_page": 297,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0962_q.jpg",
+    "fig_img": null
+  },
+  "252005-0963": {
+    "book": "chacha_sci",
+    "pdf_page": 297,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0963_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0963_fig.jpg"
+  },
+  "252005-0964": {
+    "book": "chacha_sci",
+    "pdf_page": 297,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0964_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0964_fig.jpg"
+  },
+  "252005-0965": {
+    "book": "chacha_sci",
+    "pdf_page": 297,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0965_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0965_fig.jpg"
+  },
+  "252005-0966": {
+    "book": "chacha_sci",
+    "pdf_page": 297,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0966_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0966_fig.jpg"
+  },
+  "252005-0967": {
+    "book": "chacha_sci",
+    "pdf_page": 297,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0967_q.jpg",
+    "fig_img": null
+  },
+  "252005-0977": {
+    "book": "chacha_sci",
+    "pdf_page": 299,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0977_q.jpg",
+    "fig_img": null
+  },
+  "252005-0978": {
+    "book": "chacha_sci",
+    "pdf_page": 299,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0978_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0978_fig.jpg"
+  },
+  "252005-0979": {
+    "book": "chacha_sci",
+    "pdf_page": 299,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_sci/252005-0979_q.jpg",
+    "fig_img": null
+  },
+  "252005-0974": {
+    "book": "chacha_sci",
+    "pdf_page": 299,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0974_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0974_fig.jpg"
+  },
+  "252005-0975": {
+    "book": "chacha_sci",
+    "pdf_page": 299,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0975_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0975_fig.jpg"
+  },
+  "252005-0976": {
+    "book": "chacha_sci",
+    "pdf_page": 299,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0976_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0976_fig.jpg"
+  },
+  "252005-0980": {
+    "book": "chacha_sci",
+    "pdf_page": 300,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0980_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0980_fig.jpg"
+  },
+  "252005-0981": {
+    "book": "chacha_sci",
+    "pdf_page": 300,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_sci/252005-0981_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0981_fig.jpg"
+  },
+  "252005-0982": {
+    "book": "chacha_sci",
+    "pdf_page": 300,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_sci/252005-0982_q.jpg",
+    "fig_img": "assets/figures/chacha_sci/252005-0982_fig.jpg"
+  },
+  "252004-0424": {
+    "book": "chacha_soc",
+    "pdf_page": 167,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0424_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0424_fig.jpg"
+  },
+  "252004-0425": {
+    "book": "chacha_soc",
+    "pdf_page": 167,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_soc/252004-0425_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0425_fig.jpg"
+  },
+  "252004-0426": {
+    "book": "chacha_soc",
+    "pdf_page": 167,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0426_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0426_fig.jpg"
+  },
+  "252004-0427": {
+    "book": "chacha_soc",
+    "pdf_page": 168,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0427_q.jpg",
+    "fig_img": null
+  },
+  "252004-0428": {
+    "book": "chacha_soc",
+    "pdf_page": 168,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0428_q.jpg",
+    "fig_img": null
+  },
+  "252004-0429": {
+    "book": "chacha_soc",
+    "pdf_page": 168,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0429_q.jpg",
+    "fig_img": null
+  },
+  "252004-0430": {
+    "book": "chacha_soc",
+    "pdf_page": 168,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0430_q.jpg",
+    "fig_img": null
+  },
+  "252004-0431": {
+    "book": "chacha_soc",
+    "pdf_page": 168,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0431_q.jpg",
+    "fig_img": null
+  },
+  "252004-0432": {
+    "book": "chacha_soc",
+    "pdf_page": 169,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0432_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0432_fig.jpg"
+  },
+  "252004-0433": {
+    "book": "chacha_soc",
+    "pdf_page": 169,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0433_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0433_fig.jpg"
+  },
+  "252004-0434": {
+    "book": "chacha_soc",
+    "pdf_page": 169,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0434_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0434_fig.jpg"
+  },
+  "252004-0435": {
+    "book": "chacha_soc",
+    "pdf_page": 169,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_soc/252004-0435_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0435_fig.jpg"
+  },
+  "252004-0436": {
+    "book": "chacha_soc",
+    "pdf_page": 169,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0436_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0436_fig.jpg"
+  },
+  "252004-0437": {
+    "book": "chacha_soc",
+    "pdf_page": 172,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0437_q.jpg",
+    "fig_img": null
+  },
+  "252004-0438": {
+    "book": "chacha_soc",
+    "pdf_page": 172,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0438_q.jpg",
+    "fig_img": null
+  },
+  "252004-0439": {
+    "book": "chacha_soc",
+    "pdf_page": 172,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0439_q.jpg",
+    "fig_img": null
+  },
+  "252004-0440": {
+    "book": "chacha_soc",
+    "pdf_page": 173,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0440_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0440_fig.jpg"
+  },
+  "252004-0441": {
+    "book": "chacha_soc",
+    "pdf_page": 173,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0441_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0441_fig.jpg"
+  },
+  "252004-0442": {
+    "book": "chacha_soc",
+    "pdf_page": 173,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0442_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0442_fig.jpg"
+  },
+  "252004-0443": {
+    "book": "chacha_soc",
+    "pdf_page": 173,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0443_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0443_fig.jpg"
+  },
+  "252004-0444": {
+    "book": "chacha_soc",
+    "pdf_page": 173,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0444_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0444_fig.jpg"
+  },
+  "252004-0445": {
+    "book": "chacha_soc",
+    "pdf_page": 173,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0445_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0445_fig.jpg"
+  },
+  "252004-0446": {
+    "book": "chacha_soc",
+    "pdf_page": 174,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0446_q.jpg",
+    "fig_img": null
+  },
+  "252004-0447": {
+    "book": "chacha_soc",
+    "pdf_page": 174,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0447_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0447_fig.jpg"
+  },
+  "252004-0448": {
+    "book": "chacha_soc",
+    "pdf_page": 174,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0448_q.jpg",
+    "fig_img": null
+  },
+  "252004-0449": {
+    "book": "chacha_soc",
+    "pdf_page": 174,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0449_q.jpg",
+    "fig_img": null
+  },
+  "252004-0450": {
+    "book": "chacha_soc",
+    "pdf_page": 174,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0450_q.jpg",
+    "fig_img": null
+  },
+  "252004-0451": {
+    "book": "chacha_soc",
+    "pdf_page": 174,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0451_q.jpg",
+    "fig_img": null
+  },
+  "252004-0459": {
+    "book": "chacha_soc",
+    "pdf_page": 178,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0459_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0459_fig.jpg"
+  },
+  "252004-0460": {
+    "book": "chacha_soc",
+    "pdf_page": 178,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0460_q.jpg",
+    "fig_img": null
+  },
+  "252004-0461": {
+    "book": "chacha_soc",
+    "pdf_page": 178,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0461_q.jpg",
+    "fig_img": null
+  },
+  "252004-0462": {
+    "book": "chacha_soc",
+    "pdf_page": 178,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0462_q.jpg",
+    "fig_img": null
+  },
+  "252004-0463": {
+    "book": "chacha_soc",
+    "pdf_page": 178,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0463_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0463_fig.jpg"
+  },
+  "252004-0464": {
+    "book": "chacha_soc",
+    "pdf_page": 178,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0464_q.jpg",
+    "fig_img": null
+  },
+  "252004-0465": {
+    "book": "chacha_soc",
+    "pdf_page": 179,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0465_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0465_fig.jpg"
+  },
+  "252004-0466": {
+    "book": "chacha_soc",
+    "pdf_page": 179,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0466_q.jpg",
+    "fig_img": null
+  },
+  "252004-0467": {
+    "book": "chacha_soc",
+    "pdf_page": 179,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0467_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0467_fig.jpg"
+  },
+  "252004-0468": {
+    "book": "chacha_soc",
+    "pdf_page": 179,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0468_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0468_fig.jpg"
+  },
+  "252004-0469": {
+    "book": "chacha_soc",
+    "pdf_page": 179,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0469_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0469_fig.jpg"
+  },
+  "252004-0470": {
+    "book": "chacha_soc",
+    "pdf_page": 181,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0470_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0470_fig.jpg"
+  },
+  "252004-0471": {
+    "book": "chacha_soc",
+    "pdf_page": 181,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0471_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0471_fig.jpg"
+  },
+  "252004-0472": {
+    "book": "chacha_soc",
+    "pdf_page": 181,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0472_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0472_fig.jpg"
+  },
+  "252004-0473": {
+    "book": "chacha_soc",
+    "pdf_page": 181,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0473_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0473_fig.jpg"
+  },
+  "252004-0474": {
+    "book": "chacha_soc",
+    "pdf_page": 181,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0474_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0474_fig.jpg"
+  },
+  "252004-0475": {
+    "book": "chacha_soc",
+    "pdf_page": 181,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0475_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0475_fig.jpg"
+  },
+  "252004-0476": {
+    "book": "chacha_soc",
+    "pdf_page": 182,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0476_q.jpg",
+    "fig_img": null
+  },
+  "252004-0477": {
+    "book": "chacha_soc",
+    "pdf_page": 182,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0477_q.jpg",
+    "fig_img": null
+  },
+  "252004-0478": {
+    "book": "chacha_soc",
+    "pdf_page": 182,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0478_q.jpg",
+    "fig_img": null
+  },
+  "252004-0479": {
+    "book": "chacha_soc",
+    "pdf_page": 182,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0479_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0479_fig.jpg"
+  },
+  "252004-0480": {
+    "book": "chacha_soc",
+    "pdf_page": 182,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0480_q.jpg",
+    "fig_img": null
+  },
+  "252004-0481": {
+    "book": "chacha_soc",
+    "pdf_page": 182,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0481_q.jpg",
+    "fig_img": null
+  },
+  "252004-0482": {
+    "book": "chacha_soc",
+    "pdf_page": 183,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0482_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0482_fig.jpg"
+  },
+  "252004-0483": {
+    "book": "chacha_soc",
+    "pdf_page": 183,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0483_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0483_fig.jpg"
+  },
+  "252004-0484": {
+    "book": "chacha_soc",
+    "pdf_page": 183,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0484_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0484_fig.jpg"
+  },
+  "252004-0485": {
+    "book": "chacha_soc",
+    "pdf_page": 183,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0485_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0485_fig.jpg"
+  },
+  "252004-0486": {
+    "book": "chacha_soc",
+    "pdf_page": 183,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0486_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0486_fig.jpg"
+  },
+  "252004-0487": {
+    "book": "chacha_soc",
+    "pdf_page": 187,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0487_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0487_fig.jpg"
+  },
+  "252004-0488": {
+    "book": "chacha_soc",
+    "pdf_page": 187,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0488_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0488_fig.jpg"
+  },
+  "252004-0489": {
+    "book": "chacha_soc",
+    "pdf_page": 187,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0489_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0489_fig.jpg"
+  },
+  "252004-0490": {
+    "book": "chacha_soc",
+    "pdf_page": 188,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0490_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0490_fig.jpg"
+  },
+  "252004-0491": {
+    "book": "chacha_soc",
+    "pdf_page": 188,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0491_q.jpg",
+    "fig_img": null
+  },
+  "252004-0492": {
+    "book": "chacha_soc",
+    "pdf_page": 188,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0492_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0492_fig.jpg"
+  },
+  "252004-0493": {
+    "book": "chacha_soc",
+    "pdf_page": 188,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0493_q.jpg",
+    "fig_img": null
+  },
+  "252004-0494": {
+    "book": "chacha_soc",
+    "pdf_page": 188,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0494_q.jpg",
+    "fig_img": null
+  },
+  "252004-0495": {
+    "book": "chacha_soc",
+    "pdf_page": 188,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0495_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0495_fig.jpg"
+  },
+  "252004-0496": {
+    "book": "chacha_soc",
+    "pdf_page": 189,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0496_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0496_fig.jpg"
+  },
+  "252004-0497": {
+    "book": "chacha_soc",
+    "pdf_page": 189,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0497_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0497_fig.jpg"
+  },
+  "252004-0498": {
+    "book": "chacha_soc",
+    "pdf_page": 189,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0498_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0498_fig.jpg"
+  },
+  "252004-0499": {
+    "book": "chacha_soc",
+    "pdf_page": 189,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0499_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0499_fig.jpg"
+  },
+  "252004-0500": {
+    "book": "chacha_soc",
+    "pdf_page": 189,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0500_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0500_fig.jpg"
+  },
+  "252004-0516": {
+    "book": "chacha_soc",
+    "pdf_page": 195,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_soc/252004-0516_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0516_fig.jpg"
+  },
+  "252004-0517": {
+    "book": "chacha_soc",
+    "pdf_page": 195,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0517_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0517_fig.jpg"
+  },
+  "252004-0518": {
+    "book": "chacha_soc",
+    "pdf_page": 195,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0518_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0518_fig.jpg"
+  },
+  "252004-0519": {
+    "book": "chacha_soc",
+    "pdf_page": 195,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0519_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0519_fig.jpg"
+  },
+  "252004-0520": {
+    "book": "chacha_soc",
+    "pdf_page": 197,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0520_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0520_fig.jpg"
+  },
+  "252004-0521": {
+    "book": "chacha_soc",
+    "pdf_page": 197,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0521_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0521_fig.jpg"
+  },
+  "252004-0522": {
+    "book": "chacha_soc",
+    "pdf_page": 197,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0522_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0522_fig.jpg"
+  },
+  "252004-0523": {
+    "book": "chacha_soc",
+    "pdf_page": 198,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0523_q.jpg",
+    "fig_img": null
+  },
+  "252004-0524": {
+    "book": "chacha_soc",
+    "pdf_page": 198,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0524_q.jpg",
+    "fig_img": null
+  },
+  "252004-0525": {
+    "book": "chacha_soc",
+    "pdf_page": 198,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0525_q.jpg",
+    "fig_img": null
+  },
+  "252004-0526": {
+    "book": "chacha_soc",
+    "pdf_page": 198,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_soc/252004-0526_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0526_fig.jpg"
+  },
+  "252004-0527": {
+    "book": "chacha_soc",
+    "pdf_page": 198,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0527_q.jpg",
+    "fig_img": null
+  },
+  "252004-0528": {
+    "book": "chacha_soc",
+    "pdf_page": 198,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0528_q.jpg",
+    "fig_img": null
+  },
+  "252004-0529": {
+    "book": "chacha_soc",
+    "pdf_page": 199,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0529_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0529_fig.jpg"
+  },
+  "252004-0530": {
+    "book": "chacha_soc",
+    "pdf_page": 199,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0530_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0530_fig.jpg"
+  },
+  "252004-0531": {
+    "book": "chacha_soc",
+    "pdf_page": 199,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0531_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0531_fig.jpg"
+  },
+  "252004-0532": {
+    "book": "chacha_soc",
+    "pdf_page": 199,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0532_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0532_fig.jpg"
+  },
+  "252004-0533": {
+    "book": "chacha_soc",
+    "pdf_page": 199,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0533_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0533_fig.jpg"
+  },
+  "252004-0534": {
+    "book": "chacha_soc",
+    "pdf_page": 201,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0534_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0534_fig.jpg"
+  },
+  "252004-0535": {
+    "book": "chacha_soc",
+    "pdf_page": 201,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0535_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0535_fig.jpg"
+  },
+  "252004-0536": {
+    "book": "chacha_soc",
+    "pdf_page": 201,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0536_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0536_fig.jpg"
+  },
+  "252004-0537": {
+    "book": "chacha_soc",
+    "pdf_page": 201,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_soc/252004-0537_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0537_fig.jpg"
+  },
+  "252004-0538": {
+    "book": "chacha_soc",
+    "pdf_page": 201,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0538_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0538_fig.jpg"
+  },
+  "252004-0545": {
+    "book": "chacha_soc",
+    "pdf_page": 203,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0545_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0545_fig.jpg"
+  },
+  "252004-0546": {
+    "book": "chacha_soc",
+    "pdf_page": 203,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0546_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0546_fig.jpg"
+  },
+  "252004-0547": {
+    "book": "chacha_soc",
+    "pdf_page": 203,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0547_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0547_fig.jpg"
+  },
+  "252004-0548": {
+    "book": "chacha_soc",
+    "pdf_page": 203,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0548_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0548_fig.jpg"
+  },
+  "252004-0549": {
+    "book": "chacha_soc",
+    "pdf_page": 203,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0549_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0549_fig.jpg"
+  },
+  "252004-0550": {
+    "book": "chacha_soc",
+    "pdf_page": 208,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0550_q.jpg",
+    "fig_img": null
+  },
+  "252004-0551": {
+    "book": "chacha_soc",
+    "pdf_page": 208,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0551_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0551_fig.jpg"
+  },
+  "252004-0552": {
+    "book": "chacha_soc",
+    "pdf_page": 208,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0552_q.jpg",
+    "fig_img": null
+  },
+  "252004-0558": {
+    "book": "chacha_soc",
+    "pdf_page": 210,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0558_q.jpg",
+    "fig_img": null
+  },
+  "252004-0559": {
+    "book": "chacha_soc",
+    "pdf_page": 210,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0559_q.jpg",
+    "fig_img": null
+  },
+  "252004-0560": {
+    "book": "chacha_soc",
+    "pdf_page": 210,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0560_q.jpg",
+    "fig_img": null
+  },
+  "252004-0561": {
+    "book": "chacha_soc",
+    "pdf_page": 210,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0561_q.jpg",
+    "fig_img": null
+  },
+  "252004-0562": {
+    "book": "chacha_soc",
+    "pdf_page": 210,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0562_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0562_fig.jpg"
+  },
+  "252004-0563": {
+    "book": "chacha_soc",
+    "pdf_page": 210,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0563_q.jpg",
+    "fig_img": null
+  },
+  "252004-0564": {
+    "book": "chacha_soc",
+    "pdf_page": 211,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_soc/252004-0564_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0564_fig.jpg"
+  },
+  "252004-0565": {
+    "book": "chacha_soc",
+    "pdf_page": 211,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0565_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0565_fig.jpg"
+  },
+  "252004-0566": {
+    "book": "chacha_soc",
+    "pdf_page": 211,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0566_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0566_fig.jpg"
+  },
+  "252004-0567": {
+    "book": "chacha_soc",
+    "pdf_page": 211,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0567_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0567_fig.jpg"
+  },
+  "252004-0568": {
+    "book": "chacha_soc",
+    "pdf_page": 214,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0568_q.jpg",
+    "fig_img": null
+  },
+  "252004-0569": {
+    "book": "chacha_soc",
+    "pdf_page": 214,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0569_q.jpg",
+    "fig_img": null
+  },
+  "252004-0570": {
+    "book": "chacha_soc",
+    "pdf_page": 214,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0570_q.jpg",
+    "fig_img": null
+  },
+  "252004-0577": {
+    "book": "chacha_soc",
+    "pdf_page": 216,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0577_q.jpg",
+    "fig_img": null
+  },
+  "252004-0578": {
+    "book": "chacha_soc",
+    "pdf_page": 216,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0578_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0578_fig.jpg"
+  },
+  "252004-0579": {
+    "book": "chacha_soc",
+    "pdf_page": 216,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0579_q.jpg",
+    "fig_img": null
+  },
+  "252004-0580": {
+    "book": "chacha_soc",
+    "pdf_page": 216,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0580_q.jpg",
+    "fig_img": null
+  },
+  "252004-0581": {
+    "book": "chacha_soc",
+    "pdf_page": 216,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0581_q.jpg",
+    "fig_img": null
+  },
+  "252004-0582": {
+    "book": "chacha_soc",
+    "pdf_page": 216,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0582_q.jpg",
+    "fig_img": null
+  },
+  "252004-0583": {
+    "book": "chacha_soc",
+    "pdf_page": 217,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0583_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0583_fig.jpg"
+  },
+  "252004-0584": {
+    "book": "chacha_soc",
+    "pdf_page": 217,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0584_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0584_fig.jpg"
+  },
+  "252004-0585": {
+    "book": "chacha_soc",
+    "pdf_page": 217,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0585_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0585_fig.jpg"
+  },
+  "252004-0586": {
+    "book": "chacha_soc",
+    "pdf_page": 217,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0586_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0586_fig.jpg"
+  },
+  "252004-0587": {
+    "book": "chacha_soc",
+    "pdf_page": 219,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0587_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0587_fig.jpg"
+  },
+  "252004-0588": {
+    "book": "chacha_soc",
+    "pdf_page": 219,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0588_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0588_fig.jpg"
+  },
+  "252004-0589": {
+    "book": "chacha_soc",
+    "pdf_page": 219,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0589_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0589_fig.jpg"
+  },
+  "252004-0590": {
+    "book": "chacha_soc",
+    "pdf_page": 219,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0590_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0590_fig.jpg"
+  },
+  "252004-0591": {
+    "book": "chacha_soc",
+    "pdf_page": 219,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0591_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0591_fig.jpg"
+  },
+  "252004-0592": {
+    "book": "chacha_soc",
+    "pdf_page": 219,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0592_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0592_fig.jpg"
+  },
+  "252004-0599": {
+    "book": "chacha_soc",
+    "pdf_page": 221,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0599_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0599_fig.jpg"
+  },
+  "252004-0600": {
+    "book": "chacha_soc",
+    "pdf_page": 221,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0600_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0600_fig.jpg"
+  },
+  "252004-0601": {
+    "book": "chacha_soc",
+    "pdf_page": 221,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0601_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0601_fig.jpg"
+  },
+  "252004-0602": {
+    "book": "chacha_soc",
+    "pdf_page": 221,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0602_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0602_fig.jpg"
+  },
+  "252004-0603": {
+    "book": "chacha_soc",
+    "pdf_page": 226,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0603_q.jpg",
+    "fig_img": null
+  },
+  "252004-0604": {
+    "book": "chacha_soc",
+    "pdf_page": 226,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0604_q.jpg",
+    "fig_img": null
+  },
+  "252004-0605": {
+    "book": "chacha_soc",
+    "pdf_page": 226,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0605_q.jpg",
+    "fig_img": null
+  },
+  "252004-0606": {
+    "book": "chacha_soc",
+    "pdf_page": 227,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0606_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0606_fig.jpg"
+  },
+  "252004-0607": {
+    "book": "chacha_soc",
+    "pdf_page": 227,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0607_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0607_fig.jpg"
+  },
+  "252004-0608": {
+    "book": "chacha_soc",
+    "pdf_page": 227,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0608_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0608_fig.jpg"
+  },
+  "252004-0609": {
+    "book": "chacha_soc",
+    "pdf_page": 227,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0609_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0609_fig.jpg"
+  },
+  "252004-0610": {
+    "book": "chacha_soc",
+    "pdf_page": 227,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0610_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0610_fig.jpg"
+  },
+  "252004-0611": {
+    "book": "chacha_soc",
+    "pdf_page": 227,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0611_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0611_fig.jpg"
+  },
+  "252004-0612": {
+    "book": "chacha_soc",
+    "pdf_page": 228,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0612_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0612_fig.jpg"
+  },
+  "252004-0613": {
+    "book": "chacha_soc",
+    "pdf_page": 228,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0613_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0613_fig.jpg"
+  },
+  "252004-0614": {
+    "book": "chacha_soc",
+    "pdf_page": 228,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0614_q.jpg",
+    "fig_img": null
+  },
+  "252004-0615": {
+    "book": "chacha_soc",
+    "pdf_page": 228,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0615_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0615_fig.jpg"
+  },
+  "252004-0616": {
+    "book": "chacha_soc",
+    "pdf_page": 228,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0616_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0616_fig.jpg"
+  },
+  "252004-0617": {
+    "book": "chacha_soc",
+    "pdf_page": 229,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0617_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0617_fig.jpg"
+  },
+  "252004-0618": {
+    "book": "chacha_soc",
+    "pdf_page": 229,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0618_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0618_fig.jpg"
+  },
+  "252004-0619": {
+    "book": "chacha_soc",
+    "pdf_page": 229,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0619_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0619_fig.jpg"
+  },
+  "252004-0620": {
+    "book": "chacha_soc",
+    "pdf_page": 229,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0620_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0620_fig.jpg"
+  },
+  "252004-0621": {
+    "book": "chacha_soc",
+    "pdf_page": 232,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0621_q.jpg",
+    "fig_img": null
+  },
+  "252004-0622": {
+    "book": "chacha_soc",
+    "pdf_page": 232,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0622_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0622_fig.jpg"
+  },
+  "252004-0623": {
+    "book": "chacha_soc",
+    "pdf_page": 232,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0623_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0623_fig.jpg"
+  },
+  "252004-0624": {
+    "book": "chacha_soc",
+    "pdf_page": 233,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0624_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0624_fig.jpg"
+  },
+  "252004-0625": {
+    "book": "chacha_soc",
+    "pdf_page": 233,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0625_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0625_fig.jpg"
+  },
+  "252004-0626": {
+    "book": "chacha_soc",
+    "pdf_page": 233,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0626_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0626_fig.jpg"
+  },
+  "252004-0627": {
+    "book": "chacha_soc",
+    "pdf_page": 233,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0627_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0627_fig.jpg"
+  },
+  "252004-0628": {
+    "book": "chacha_soc",
+    "pdf_page": 233,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0628_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0628_fig.jpg"
+  },
+  "252004-0629": {
+    "book": "chacha_soc",
+    "pdf_page": 233,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0629_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0629_fig.jpg"
+  },
+  "252004-0630": {
+    "book": "chacha_soc",
+    "pdf_page": 234,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0630_q.jpg",
+    "fig_img": null
+  },
+  "252004-0631": {
+    "book": "chacha_soc",
+    "pdf_page": 234,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0631_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0631_fig.jpg"
+  },
+  "252004-0632": {
+    "book": "chacha_soc",
+    "pdf_page": 234,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0632_q.jpg",
+    "fig_img": null
+  },
+  "252004-0633": {
+    "book": "chacha_soc",
+    "pdf_page": 234,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0633_q.jpg",
+    "fig_img": null
+  },
+  "252004-0634": {
+    "book": "chacha_soc",
+    "pdf_page": 234,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0634_q.jpg",
+    "fig_img": null
+  },
+  "252004-0635": {
+    "book": "chacha_soc",
+    "pdf_page": 234,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0635_q.jpg",
+    "fig_img": null
+  },
+  "252004-0636": {
+    "book": "chacha_soc",
+    "pdf_page": 235,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0636_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0636_fig.jpg"
+  },
+  "252004-0637": {
+    "book": "chacha_soc",
+    "pdf_page": 235,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0637_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0637_fig.jpg"
+  },
+  "252004-0638": {
+    "book": "chacha_soc",
+    "pdf_page": 235,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0638_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0638_fig.jpg"
+  },
+  "252004-0639": {
+    "book": "chacha_soc",
+    "pdf_page": 235,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0639_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0639_fig.jpg"
+  },
+  "252004-0640": {
+    "book": "chacha_soc",
+    "pdf_page": 237,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0640_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0640_fig.jpg"
+  },
+  "252004-0641": {
+    "book": "chacha_soc",
+    "pdf_page": 237,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0641_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0641_fig.jpg"
+  },
+  "252004-0642": {
+    "book": "chacha_soc",
+    "pdf_page": 237,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0642_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0642_fig.jpg"
+  },
+  "252004-0643": {
+    "book": "chacha_soc",
+    "pdf_page": 237,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0643_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0643_fig.jpg"
+  },
+  "252004-0644": {
+    "book": "chacha_soc",
+    "pdf_page": 237,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0644_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0644_fig.jpg"
+  },
+  "252004-0645": {
+    "book": "chacha_soc",
+    "pdf_page": 237,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0645_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0645_fig.jpg"
+  },
+  "252004-0646": {
+    "book": "chacha_soc",
+    "pdf_page": 238,
+    "mode": "right",
+    "q_img": "assets/figures/chacha_soc/252004-0646_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0646_fig.jpg"
+  },
+  "252004-0647": {
+    "book": "chacha_soc",
+    "pdf_page": 238,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0647_q.jpg",
+    "fig_img": null
+  },
+  "252004-0648": {
+    "book": "chacha_soc",
+    "pdf_page": 238,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0648_q.jpg",
+    "fig_img": null
+  },
+  "252004-0649": {
+    "book": "chacha_soc",
+    "pdf_page": 238,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0649_q.jpg",
+    "fig_img": null
+  },
+  "252004-0650": {
+    "book": "chacha_soc",
+    "pdf_page": 238,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0650_q.jpg",
+    "fig_img": null
+  },
+  "252004-0651": {
+    "book": "chacha_soc",
+    "pdf_page": 238,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_soc/252004-0651_q.jpg",
+    "fig_img": null
+  },
+  "252004-0652": {
+    "book": "chacha_soc",
+    "pdf_page": 239,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0652_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0652_fig.jpg"
+  },
+  "252004-0653": {
+    "book": "chacha_soc",
+    "pdf_page": 239,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0653_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0653_fig.jpg"
+  },
+  "252004-0654": {
+    "book": "chacha_soc",
+    "pdf_page": 239,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0654_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0654_fig.jpg"
+  },
+  "252004-0655": {
+    "book": "chacha_soc",
+    "pdf_page": 239,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0655_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0655_fig.jpg"
+  },
+  "252004-0656": {
+    "book": "chacha_soc",
+    "pdf_page": 239,
+    "mode": "center",
+    "q_img": "assets/figures/chacha_soc/252004-0656_q.jpg",
+    "fig_img": "assets/figures/chacha_soc/252004-0656_fig.jpg"
+  },
+  "252002-0238": {
+    "book": "chacha_eng",
+    "pdf_page": 4,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0238_q.jpg",
+    "fig_img": null
+  },
+  "252002-0239": {
+    "book": "chacha_eng",
+    "pdf_page": 4,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0239_q.jpg",
+    "fig_img": null
+  },
+  "252002-0240": {
+    "book": "chacha_eng",
+    "pdf_page": 4,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0240_q.jpg",
+    "fig_img": null
+  },
+  "252002-0241": {
+    "book": "chacha_eng",
+    "pdf_page": 4,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0241_q.jpg",
+    "fig_img": null
+  },
+  "252002-0242": {
+    "book": "chacha_eng",
+    "pdf_page": 6,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0242_q.jpg",
+    "fig_img": null
+  },
+  "252002-0243": {
+    "book": "chacha_eng",
+    "pdf_page": 6,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0243_q.jpg",
+    "fig_img": null
+  },
+  "252002-0244": {
+    "book": "chacha_eng",
+    "pdf_page": 6,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0244_q.jpg",
+    "fig_img": null
+  },
+  "252002-0245": {
+    "book": "chacha_eng",
+    "pdf_page": 6,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0245_q.jpg",
+    "fig_img": null
+  },
+  "252002-0246": {
+    "book": "chacha_eng",
+    "pdf_page": 7,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0246_q.jpg",
+    "fig_img": null
+  },
+  "252002-0247": {
+    "book": "chacha_eng",
+    "pdf_page": 7,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0247_q.jpg",
+    "fig_img": null
+  },
+  "252002-0248": {
+    "book": "chacha_eng",
+    "pdf_page": 8,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0248_q.jpg",
+    "fig_img": null
+  },
+  "252002-0249": {
+    "book": "chacha_eng",
+    "pdf_page": 8,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0249_q.jpg",
+    "fig_img": null
+  },
+  "252002-0217": {
+    "book": "chacha_eng",
+    "pdf_page": 150,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0217_q.jpg",
+    "fig_img": null
+  },
+  "252002-0218": {
+    "book": "chacha_eng",
+    "pdf_page": 150,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0218_q.jpg",
+    "fig_img": null
+  },
+  "252002-0219": {
+    "book": "chacha_eng",
+    "pdf_page": 150,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0219_q.jpg",
+    "fig_img": null
+  },
+  "252002-0220": {
+    "book": "chacha_eng",
+    "pdf_page": 150,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0220_q.jpg",
+    "fig_img": null
+  },
+  "252002-0221": {
+    "book": "chacha_eng",
+    "pdf_page": 152,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0221_q.jpg",
+    "fig_img": null
+  },
+  "252002-0222": {
+    "book": "chacha_eng",
+    "pdf_page": 152,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0222_q.jpg",
+    "fig_img": null
+  },
+  "252002-0223": {
+    "book": "chacha_eng",
+    "pdf_page": 152,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0223_q.jpg",
+    "fig_img": null
+  },
+  "252002-0224": {
+    "book": "chacha_eng",
+    "pdf_page": 152,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0224_q.jpg",
+    "fig_img": null
+  },
+  "252002-0225": {
+    "book": "chacha_eng",
+    "pdf_page": 153,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0225_q.jpg",
+    "fig_img": null
+  },
+  "252002-0226": {
+    "book": "chacha_eng",
+    "pdf_page": 153,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0226_q.jpg",
+    "fig_img": null
+  },
+  "252002-0227": {
+    "book": "chacha_eng",
+    "pdf_page": 154,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0227_q.jpg",
+    "fig_img": null
+  },
+  "252002-0228": {
+    "book": "chacha_eng",
+    "pdf_page": 154,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0228_q.jpg",
+    "fig_img": null
+  },
+  "252002-0229": {
+    "book": "chacha_eng",
+    "pdf_page": 155,
+    "mode": "full_q",
+    "q_img": "assets/figures/chacha_eng/252002-0229_q.jpg",
+    "fig_img": null
+  }
+}

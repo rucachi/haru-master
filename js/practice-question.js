@@ -1,0 +1,245 @@
+const CHOICE_LABELS = ["①", "②", "③", "④", "⑤"];
+const ANSWER_SYMBOL = /[①②③④⑤]/u;
+const SHARED_RANGE = /\[(\d{1,3})\s*[~～∼–-]\s*(\d{1,3})\]/u;
+const SHARED_CUE = /다음|글|지문|자료|물음|읽고|보기|주어진|대화/u;
+
+function isAnswerHeader(line) {
+  return /\[\s*정답\s*\]|【\s*정답\s*및\s*해설\s*】|\*\*\s*정답\s*\*\*\s*[:：]/u.test(line);
+}
+
+function findAnswer(lines, startIndex) {
+  if (startIndex < 0) return { index: null, lineIndex: -1 };
+  const endIndex = Math.min(lines.length, startIndex + 8);
+  for (let lineIndex = startIndex; lineIndex < endIndex; lineIndex += 1) {
+    const line = lines[lineIndex];
+    if (!line.includes("정답")) continue;
+    const markerIndex = line.indexOf("정답") + "정답".length;
+    const symbol = line.slice(markerIndex).match(ANSWER_SYMBOL)?.[0];
+    if (symbol) {
+      return { index: CHOICE_LABELS.indexOf(symbol), lineIndex };
+    }
+  }
+  return { index: null, lineIndex: -1 };
+}
+
+function parseTableChoices(lines) {
+  // Handle Markdown tables where each row starts with | ① | ... | or | **①** | ... |
+  const options = [];
+  let headerCells = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    const trimmed = lines[i].trim().replace(/^>\s*/u, "");
+    if (!trimmed.startsWith("|") || !trimmed.endsWith("|")) continue;
+    const cells = trimmed.slice(1, -1).split("|").map((c) => c.trim().replace(/^\*\*|\*\*$/gu, ""));
+    if (cells.every((c) => /^:?-{2,}:?$/u.test(c))) continue;
+    const expected = CHOICE_LABELS[options.length];
+    if (cells[0] === expected) {
+      const text = cells
+        .slice(1)
+        .map((c, idx) => (headerCells[idx + 1] ? `${headerCells[idx + 1]}: ${c}` : c))
+        .filter(Boolean)
+        .join(" / ");
+      options.push(text || expected);
+      if (options.length === CHOICE_LABELS.length) break;
+    } else if (options.length === 0 && cells.length >= 2) {
+      headerCells = cells;
+    }
+  }
+  return options.length >= 4 ? options : null;
+}
+
+function parseInlineOrMultiColChoices(lines) {
+  // Find lines containing ①..⑤ in order (either multiple per line or embedded at the end of a paragraph)
+  const fullText = lines.join("\n");
+  const positions = [];
+  let searchFrom = 0;
+  for (const label of CHOICE_LABELS) {
+    const pos = fullText.indexOf(label, searchFrom);
+    if (pos < 0) break;
+    positions.push({ label, pos });
+    searchFrom = pos + 1;
+  }
+  if (positions.length < 4) return null;
+
+  const firstPos = positions[0].pos;
+  const before = fullText.slice(0, firstPos).trim();
+  const options = [];
+  for (let i = 0; i < positions.length; i += 1) {
+    const start = positions[i].pos + 1;
+    const end = i + 1 < positions.length ? positions[i + 1].pos : fullText.length;
+    let raw = fullText.slice(start, end).trim();
+    // Strip trailing vocabulary footnote lines (e.g. "\n\* commute: 통근") from the last option
+    if (i === positions.length - 1) {
+      const rawLines = raw.split(/\r?\n/u);
+      const keptLines = [];
+      const trailingLines = [];
+      for (const l of rawLines) {
+        if (trailingLines.length > 0 || /^\s*(?:\\?\*)+\s*[A-Za-z]/u.test(l) || /^\s*\|/u.test(l)) {
+          trailingLines.push(l);
+        } else {
+          keptLines.push(l);
+        }
+      }
+      raw = keptLines.join(" ").trim();
+      if (trailingLines.length) {
+        return {
+          options: [...options, raw.replace(/^[.)、]\s*/u, "").trim()],
+          prompt: [before, trailingLines.join("\n")].filter(Boolean).join("\n\n"),
+        };
+      }
+    }
+    raw = raw.replace(/\|/gu, " ").replace(/\s+/gu, " ").replace(/^[.)、]\s*/u, "").trim();
+    if (!raw) return null;
+    options.push(raw);
+  }
+  return { options, prompt: before };
+}
+
+function parseChoices(lines) {
+  const choicePattern = /^\s*(?:>\s*)?([①②③④⑤])(?:[.)、]?\s*)(.+?)\s*$/u;
+  const options = [];
+  const choiceLineIndexes = new Set();
+  let started = false;
+
+  for (let index = 0; index < lines.length; index += 1) {
+    const match = lines[index].match(choicePattern);
+    if (!match) continue;
+    // If a single line contains multiple choice symbols (e.g., "① ㄱ   ② ㄴ   ③ ㄱ, ㄷ"), let multi-col parser handle it
+    if (/[②③④⑤]/u.test(match[2])) {
+      options.length = 0;
+      choiceLineIndexes.clear();
+      break;
+    }
+    const expectedLabel = CHOICE_LABELS[options.length];
+    if (match[1] !== expectedLabel) {
+      if (started) break;
+      continue;
+    }
+    started = true;
+    options.push(match[2]);
+    choiceLineIndexes.add(index);
+    if (options.length === CHOICE_LABELS.length) break;
+  }
+
+  if (options.length >= 4) {
+    const prompt = lines.filter((_, index) => !choiceLineIndexes.has(index)).join("\n").trim();
+    return { options, prompt };
+  }
+
+  const prompt = lines.join("\n").trim();
+  const tableOptions = parseTableChoices(lines);
+  if (tableOptions) {
+    return { options: tableOptions, prompt };
+  }
+
+  const inlineParsed = parseInlineOrMultiColChoices(lines);
+  if (inlineParsed && inlineParsed.options.every((opt) => opt.length > 0)) {
+    return inlineParsed;
+  }
+
+  const labels = [...new Set(prompt.match(/[①②③④⑤]/gu) || [])];
+  if (labels.length >= 4 && labels.every((label, index) => label === CHOICE_LABELS[index])) {
+    return { options: labels, prompt };
+  }
+
+  return {
+    options: [],
+    prompt,
+  };
+}
+
+export function preparePracticeQuestion(question) {
+  const lines = String(question.body || "").split(/\r?\n/);
+  const answerHeaderIndex = lines.findIndex(isAnswerHeader);
+  const answer = findAnswer(lines, answerHeaderIndex);
+  const promptLines = answerHeaderIndex >= 0 ? lines.slice(0, answerHeaderIndex) : lines;
+  const parsedChoices = parseChoices(promptLines);
+  const explanation = answer.lineIndex >= 0
+    ? lines.slice(answer.lineIndex + 1).join("\n").trim()
+    : "";
+
+  return {
+    prompt: parsedChoices.prompt,
+    options: parsedChoices.options,
+    answerIndex: answer.index,
+    explanation,
+    hasAnswerSection: answerHeaderIndex >= 0,
+  };
+}
+
+function getQuestionNumber(question) {
+  const match = String(question.number || "").match(/^\s*(\d{1,3})/u);
+  return match ? Number(match[1]) : Number.NaN;
+}
+
+function collectSharedStimuli(questions) {
+  const stimuliById = new Map();
+  const bodyById = new Map();
+
+  function addStimulus(questionId, stimulus) {
+    const stimuli = stimuliById.get(questionId) || [];
+    if (!stimuli.some((item) => item.start === stimulus.start
+      && item.end === stimulus.end
+      && item.text === stimulus.text)) {
+      stimuli.push(stimulus);
+      stimuliById.set(questionId, stimuli);
+    }
+  }
+
+  for (let sourceIndex = 0; sourceIndex < questions.length; sourceIndex += 1) {
+    const source = questions[sourceIndex];
+    for (const stimulus of source.sharedStimuli || []) {
+      addStimulus(source.id, stimulus);
+    }
+    const sourceNumber = getQuestionNumber(source);
+    if (!Number.isFinite(sourceNumber)) continue;
+
+    const lines = String(source.body || "").split(/\r?\n/u);
+    const groupHeaders = lines
+      .map((line, index) => {
+        const range = line.match(SHARED_RANGE);
+        return range && SHARED_CUE.test(line)
+          ? { index, start: Number(range[1]), end: Number(range[2]) }
+          : null;
+      })
+      .filter(Boolean);
+
+    for (let groupIndex = 0; groupIndex < groupHeaders.length; groupIndex += 1) {
+      const group = groupHeaders[groupIndex];
+      if (group.start <= sourceNumber || group.end < group.start) continue;
+
+      const nextHeaderIndex = groupHeaders[groupIndex + 1]?.index ?? lines.length;
+      const text = lines.slice(group.index + 1, nextHeaderIndex).join("\n").trim();
+      if (!text) continue;
+
+      const targets = [];
+      for (let candidateIndex = sourceIndex + 1; candidateIndex < questions.length; candidateIndex += 1) {
+        const number = getQuestionNumber(questions[candidateIndex]);
+        if (!Number.isFinite(number)) continue;
+        if (number > group.end) break;
+        if (number >= group.start) targets.push(questions[candidateIndex]);
+      }
+      if (!targets.length) continue;
+
+      if (!bodyById.has(source.id)) {
+        bodyById.set(source.id, lines.slice(0, group.index).join("\n").trim());
+      }
+      for (const target of targets) {
+        addStimulus(target.id, { start: group.start, end: group.end, text });
+      }
+    }
+  }
+
+  return { bodyById, stimuliById };
+}
+
+export function preparePracticeQuestions(allQuestions, selectedQuestions = allQuestions) {
+  const { bodyById, stimuliById } = collectSharedStimuli(allQuestions);
+  return selectedQuestions.map((question) => {
+    const body = bodyById.has(question.id) ? bodyById.get(question.id) : question.body;
+    return {
+      questionBody: body,
+      ...preparePracticeQuestion({ ...question, body }),
+      stimuli: stimuliById.get(question.id) || [],
+    };
+  });
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>아빠 대시보드 | 하루마스터</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">H</span> 하루마스터</a>
+    <nav class="topbar-links"><a href="practice.html">문제은행 풀기</a><a href="account.html">가족 계정</a><a class="back-link" href="index.html">학습 화면</a></nav>
+  </header>
+  <main class="page-shell">
+    <section class="welcome-row">
+      <div><p class="eyebrow">FAMILY DASHBOARD</p><h1>아빠 대시보드</h1><p class="muted">두 딸의 오늘 학습과 누적 결과를 확인해요.</p></div>
+      <a id="sync-state" class="sync-badge" href="account.html">이 기기에 저장됨</a>
+    </section>
+    <section id="dashboard-grid" class="dashboard-grid">
+      <div class="card loading-card">학습 기록을 불러오고 있어요…</div>
+    </section>
+    <section class="card dashboard-note">
+      <h2>최근 풀이 기록</h2>
+      <div id="recent-results" class="recent-results"></div>
+    </section>
+    <p id="dashboard-error" class="error-message" role="alert" hidden></p>
+  </main>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
