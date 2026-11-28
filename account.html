@@ -16,7 +16,7 @@
     <section class="account-intro">
       <p class="eyebrow">FAMILY ACCOUNT</p>
       <h1>가족 계정 연결</h1>
-      <p class="muted">로그인하면 학습 기록을 Firebase에 동기화해 다른 기기에서도 확인할 수 있어요.</p>
+      <p class="muted">로그인하면 학습 기록이 클라우드에 동기화되어 다른 기기에서도 확인할 수 있어요.</p>
     </section>
 
     <section class="account-grid">
@@ -38,20 +38,9 @@
 
       <article class="card account-card account-status-card">
         <div class="card-heading"><h2>계정 연결 상태</h2><span id="account-state" class="pill">확인 중</span></div>
-        <p id="account-email" class="muted">Firebase 로그인 상태를 확인하고 있어요.</p>
+        <p id="account-email" class="muted">로그인 상태를 확인하고 있어요.</p>
         <div id="profile-details" class="profile-details"></div>
         <button id="signout-button" class="button button-quiet" type="button" hidden>로그아웃</button>
-        <div id="profile-help" class="profile-help" hidden>
-          <h3>가족 권한 연결</h3>
-          <p>계정 생성만으로는 학습 기록 권한이 부여되지 않습니다. Firebase Console → Firestore Database에서 아래 정보를 참고해 <code>users</code> 컬렉션에 문서를 추가해 주세요.</p>
-          <ol>
-            <li>문서 ID는 위에 표시된 Firebase 사용자 UID로 지정</li>
-            <li>아빠 계정 필드: <code>role</code> = <code>parent</code></li>
-            <li>아빠 계정 필드: <code>studentIds</code> = 문자열 배열 <code>["chahye", "nakyeong"]</code></li>
-            <li>학생 계정은 <code>role</code> = <code>student</code>, <code>studentId</code> = <code>chahye</code> 또는 <code>nakyeong</code></li>
-          </ol>
-          <p>이 문서는 관리자가 Console에서 만들며, 브라우저에서 권한을 스스로 부여할 수 없습니다. 완료 후 이 페이지를 새로고침하세요.</p>
-        </div>
       </article>
     </section>
   </main>

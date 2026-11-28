@@ -10,8 +10,9 @@ const errorElement = document.querySelector("#account-error");
 const accountState = document.querySelector("#account-state");
 const accountEmail = document.querySelector("#account-email");
 const profileDetails = document.querySelector("#profile-details");
-const profileHelp = document.querySelector("#profile-help");
 const signoutButton = document.querySelector("#signout-button");
+const roleLabels = { parent: "보호자", student: "학생" };
+const studentLabels = { chahye: "차혜", nakyeong: "나경" };
 function showError(message) {
   errorElement.textContent = message;
   errorElement.hidden = false;
@@ -86,37 +87,33 @@ watchFirebaseSession(({ user, profile, error }) => {
 
   if (error) {
     accountState.textContent = "오류";
-    accountEmail.textContent = "Firebase 연결 상태를 확인할 수 없어요.";
-    showError("로그인 상태 또는 Firebase 프로필을 읽지 못했습니다. 연결 설정과 Firestore Rules를 확인해 주세요.");
+    accountEmail.textContent = "연결 상태를 확인할 수 없어요.";
+    showError("계정 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
     return;
   }
   if (!user) {
     accountState.textContent = "로그아웃";
     accountEmail.textContent = "로그인하면 학습 기록 동기화를 사용할 수 있어요.";
     profileDetails.replaceChildren();
-    profileHelp.hidden = true;
     return;
   }
 
-  accountEmail.textContent = user.email || "이메일 정보 없음";
-  const uid = document.createElement("code");
-  uid.textContent = user.uid;
+  accountEmail.textContent = user.email || "로그인된 계정";
   profileDetails.replaceChildren();
-  const uidLabel = document.createElement("span");
-  uidLabel.textContent = "Firebase 사용자 UID";
-  profileDetails.append(uidLabel, uid);
 
   if (!profile) {
-    accountState.textContent = "가족 연결 필요";
-    profileHelp.hidden = false;
+    accountState.textContent = "연결 대기 중";
+    const notice = document.createElement("span");
+    notice.textContent = "가족 계정 승인이 완료되면 학습 기록이 자동으로 동기화돼요.";
+    profileDetails.append(notice);
     return;
   }
 
   accountState.textContent = "가족 연결됨";
-  profileHelp.hidden = true;
   const role = document.createElement("span");
-  role.textContent = `권한: ${profile.role || "미지정"}`;
+  role.textContent = `역할: ${roleLabels[profile.role] || profile.role || "미지정"}`;
+  const studentIds = profile.studentIds || (profile.studentId ? [profile.studentId] : []);
   const students = document.createElement("span");
-  students.textContent = `학생: ${(profile.studentIds || (profile.studentId ? [profile.studentId] : [])).join(", ") || "미지정"}`;
+  students.textContent = `연결된 학생: ${studentIds.map((id) => studentLabels[id] || id).join(", ") || "미지정"}`;
   profileDetails.append(role, students);
 });
