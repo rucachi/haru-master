@@ -193,9 +193,9 @@ h2 { letter-spacing: -.03em; }
 
 .sync-badge { display: inline-flex; align-items: center; padding: 9px 12px; border-radius: 999px; color: #777b91; background: white; border: 1px solid var(--line); font-size: 11px; font-weight: 700; }
 .welcome-actions { display: flex; align-items: center; gap: 12px; }
-.account-shell { max-width: 960px; }
+.account-shell { max-width: 520px; }
 .account-intro { margin-bottom: 24px; }
-.account-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.account-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
 .account-card { padding: 24px; }
 .account-card h2 { margin: 0 0 20px; font-size: 19px; }
 .account-form { display: grid; gap: 14px; }

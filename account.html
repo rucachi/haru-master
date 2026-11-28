@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7fb">
-  <title>가족 계정 연결 | 하루마스터</title>
+  <title>가족 로그인 | 하루마스터</title>
   <link rel="stylesheet" href="css/common.css">
 </head>
 <body>
@@ -14,33 +14,31 @@
   </header>
   <main class="page-shell account-shell">
     <section class="account-intro">
-      <p class="eyebrow">FAMILY ACCOUNT</p>
-      <h1>가족 계정 연결</h1>
-      <p class="muted">로그인하면 학습 기록이 클라우드에 동기화되어 다른 기기에서도 확인할 수 있어요.</p>
+      <p class="eyebrow">FAMILY LOGIN</p>
+      <h1>가족 로그인</h1>
+      <p class="muted">최초 1회만 로그인하면 이후에는 바로 학습하고, 아빠 대시보드에서 실시간으로 확인할 수 있어요.</p>
     </section>
 
     <section class="account-grid">
-      <article class="card account-card">
+      <article id="login-card" class="card account-card">
         <h2>로그인</h2>
         <form id="login-form" class="account-form">
           <label>이메일<input name="email" type="email" autocomplete="username" required></label>
           <label>비밀번호<input name="password" type="password" autocomplete="current-password" minlength="6" required></label>
           <button class="button button-primary" type="submit">로그인</button>
         </form>
-        <div class="account-divider"><span>처음 이용하나요?</span></div>
-        <form id="signup-form" class="account-form">
-          <label>이메일<input name="email" type="email" autocomplete="email" required></label>
-          <label>비밀번호<input name="password" type="password" autocomplete="new-password" minlength="6" required></label>
-          <button class="button button-quiet" type="submit">가족 계정 만들기</button>
-        </form>
         <p id="account-error" class="error-message" role="alert" hidden></p>
       </article>
 
-      <article class="card account-card account-status-card">
-        <div class="card-heading"><h2>계정 연결 상태</h2><span id="account-state" class="pill">확인 중</span></div>
+      <article id="status-card" class="card account-card account-status-card" hidden>
+        <div class="card-heading"><h2>로그인 상태</h2><span id="account-state" class="pill">확인 중</span></div>
         <p id="account-email" class="muted">로그인 상태를 확인하고 있어요.</p>
         <div id="profile-details" class="profile-details"></div>
-        <button id="signout-button" class="button button-quiet" type="button" hidden>로그아웃</button>
+        <div class="button-row">
+          <a class="button button-primary" href="index.html">오늘의 학습</a>
+          <a class="button button-quiet" href="dashboard.html">아빠 대시보드</a>
+          <button id="signout-button" class="button button-quiet" type="button" hidden>로그아웃</button>
+        </div>
       </article>
     </section>
   </main>

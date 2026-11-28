@@ -22,7 +22,13 @@ function recordDocumentId(record) {
   return `${record.studentId}__${record.date}__${record.taskId}`;
 }
 
-export function watchFirebaseSession(onSession) {
+function redirectToLogin() {
+  const currentFile = (location.pathname.split("/").pop() || "index.html") + location.search;
+  if (currentFile.startsWith("account.html")) return;
+  location.replace(`account.html?next=${encodeURIComponent(currentFile)}`);
+}
+
+export function watchFirebaseSession(onSession, { requireAuth = false } = {}) {
   let cancelled = false;
   let authUnsubscribe = null;
   let sessionCleanup = null;
@@ -31,7 +37,7 @@ export function watchFirebaseSession(onSession) {
     .then(([firestore, client]) => {
       if (cancelled) return;
       const { collection, doc, getDoc, onSnapshot, query, runTransaction, where } = firestore;
-      const { auth, db, onAuthStateChanged } = client;
+      const { auth, db, onAuthStateChanged, signOut } = client;
 
       async function saveRecordIfNewer(record) {
         if (!record || !record.studentId || !record.date || !record.taskId) return;
@@ -66,9 +72,17 @@ export function watchFirebaseSession(onSession) {
           sessionCleanup();
           sessionCleanup = null;
         }
+        // Automatically sign out legacy v1 anonymous sessions
+        if (user && user.isAnonymous) {
+          await signOut(auth).catch(() => {});
+          return;
+        }
         if (!user) {
           onSession({ user: null, profile: null });
-          emitSyncState("local", "이 기기에 저장됨 · Firebase 로그인 필요");
+          emitSyncState("local", "로그인 필요");
+          if (requireAuth) {
+            redirectToLogin();
+          }
           return;
         }
         try {
@@ -76,17 +90,17 @@ export function watchFirebaseSession(onSession) {
           const profile = snapshot.exists() ? snapshot.data() : null;
           onSession({ user, profile });
           if (!profile) {
-            emitSyncState("unlinked", "로그인됨 · 가족 프로필 연결 필요");
+            emitSyncState("unlinked", "계정 확인 필요");
             return;
           }
 
           const studentIds = profileStudentIds(profile);
           if (!studentIds.length) {
-            emitSyncState("unlinked", "가족 프로필의 권한 설정을 확인해 주세요");
+            emitSyncState("unlinked", "계정 확인 필요");
             return;
           }
 
-          emitSyncState("syncing", "Firebase와 학습 기록을 동기화 중");
+          emitSyncState("syncing", "동기화 중…");
           const recordsQuery = query(
             collection(db, "studyRecords"),
             where("studentId", "in", studentIds),
@@ -95,24 +109,24 @@ export function watchFirebaseSession(onSession) {
             const cloudRecords = querySnapshot.docs.map((item) => item.data());
             const localRecords = mergeRemoteRecords(cloudRecords);
             Promise.all(localRecords.map(saveRecordIfNewer))
-              .then(() => emitSyncState("synced", `Firebase 동기화 완료 · ${user.email || "가족 계정"}`))
+              .then(() => emitSyncState("synced", "동기화됨"))
               .catch((error) => {
                 console.error("Could not upload local study records.", error);
-                emitSyncState("error", "일부 학습 기록을 Firebase에 저장하지 못했어요");
+                emitSyncState("error", "동기화 오류");
               });
           }, (error) => {
             console.error("Could not read study records from Firebase.", error);
-            emitSyncState("error", "Firebase 기록을 불러오지 못했어요. 보안 규칙과 연결 상태를 확인해 주세요.");
+            emitSyncState("error", "동기화 오류");
           });
 
           const uploadRecords = (recordsToUpload) => {
             const eligible = recordsToUpload.filter((record) => record && studentIds.includes(record.studentId));
             if (!eligible.length) return;
             Promise.all(eligible.map(saveRecordIfNewer))
-              .then(() => emitSyncState("synced", `Firebase 동기화 완료 · ${user.email || "가족 계정"}`))
+              .then(() => emitSyncState("synced", "동기화됨"))
               .catch((error) => {
                 console.error("Could not upload local study records.", error);
-                emitSyncState("error", "일부 학습 기록을 Firebase에 저장하지 못했어요");
+                emitSyncState("error", "동기화 오류");
               });
           };
 
@@ -134,7 +148,7 @@ export function watchFirebaseSession(onSession) {
         } catch (error) {
           console.error("Could not initialize Firebase study sync.", error);
           onSession({ user, profile: null, error });
-          emitSyncState("error", "Firebase 계정 정보를 확인하지 못했어요");
+          emitSyncState("error", "동기화 오류");
         }
       });
     })
@@ -142,7 +156,7 @@ export function watchFirebaseSession(onSession) {
       if (cancelled) return;
       console.warn("Firebase SDK unavailable; running in offline local mode.", error);
       onSession({ user: null, profile: null, offline: true });
-      emitSyncState("offline", "오프라인 모드 · 이 기기에 저장됨");
+      emitSyncState("offline", "오프라인 저장");
     });
 
   return () => {

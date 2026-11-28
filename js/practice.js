@@ -461,5 +461,5 @@ async function initialize() {
   }
 }
 
-watchFirebaseSession(() => {});
+watchFirebaseSession(() => {}, { requireAuth: true });
 initialize();

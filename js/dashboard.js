@@ -244,11 +244,11 @@ async function initialize() {
   }
 }
 
-document.querySelector("#sync-state").textContent = "이 기기에 저장됨 · Firebase 미연결";
+document.querySelector("#sync-state").textContent = "연결 확인 중…";
 window.addEventListener("harumaster:sync-state", (event) => {
   document.querySelector("#sync-state").textContent = event.detail.message;
 });
 window.addEventListener("harumaster:records-merged", initialize);
 window.addEventListener("harumaster:records-changed", initialize);
-watchFirebaseSession(() => {});
+watchFirebaseSession(() => {}, { requireAuth: true });
 initialize();

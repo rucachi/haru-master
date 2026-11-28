@@ -145,5 +145,5 @@ window.addEventListener("harumaster:sync-state", (event) => {
 window.addEventListener("harumaster:records-merged", () => {
   if (activeDataset && activePlan) renderTasks(activeDataset, activePlan);
 });
-watchFirebaseSession(() => {});
+watchFirebaseSession(() => {}, { requireAuth: true });
 render();

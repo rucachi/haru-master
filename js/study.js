@@ -296,4 +296,4 @@ document.addEventListener("visibilitychange", () => {
 });
 
 initialize();
-watchFirebaseSession(() => {});
+watchFirebaseSession(() => {}, { requireAuth: true });
