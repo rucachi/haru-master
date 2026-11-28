@@ -11,10 +11,12 @@ function readRecords() {
   }
 }
 
-function writeRecords(records) {
+function writeRecords(records, changedRecord = null) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-    window.dispatchEvent(new CustomEvent("harumaster:records-changed"));
+    window.dispatchEvent(new CustomEvent("harumaster:records-changed", {
+      detail: { record: changedRecord },
+    }));
   } catch (error) {
     console.error("Could not save local study records.", error);
     throw new Error("기기에 학습 기록을 저장하지 못했어요. 저장 공간을 확인해 주세요.");
@@ -110,7 +112,7 @@ export function startTask(studentId, date, taskId) {
     record.activeSince = Date.now();
     record.updatedAt = new Date().toISOString();
     records[key] = record;
-    writeRecords(records);
+    writeRecords(records, record);
   }
 }
 
@@ -124,7 +126,7 @@ export function finishTaskSession(studentId, date, taskId) {
   record.activeSince = null;
   record.updatedAt = new Date().toISOString();
   records[key] = record;
-  writeRecords(records);
+  writeRecords(records, record);
 }
 
 export function getElapsedSeconds(record) {
@@ -152,6 +154,6 @@ export function saveQuestionResult(studentId, date, taskId, questionId, result, 
   record.completed = finishedCount >= questionCount;
   record.updatedAt = new Date().toISOString();
   records[key] = record;
-  writeRecords(records);
+  writeRecords(records, record);
   return record;
 }

@@ -155,3 +155,81 @@ test("parses inline and markdown-table choices into 5 full options", () => {
   assert.equal(pTable.options[0], "㉠: 기화 / ㉡: 승화");
   assert.equal(pTable.answerIndex, 0);
 });
+
+test("keeps passage intact when ①~⑤ are embedded in underline or insertion questions", () => {
+  const grammarQ = {
+    id: "eng-29",
+    number: "29",
+    title: "다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?",
+    body: [
+      "It does not have to be even ① accurate as long as it is useful. The icons ② helps people create ③ models of ④ files and ⑤ folders.",
+      "> **[정답] ②**",
+    ].join("\n"),
+  };
+  const insertionQ = {
+    id: "eng-38",
+    number: "38",
+    title: "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+    body: [
+      "As Kuhn proposed, paradigms guide research. ( ① ) First sentence. ( ② ) Second sentence. ( ③ ) Third sentence. ( ④ ) Fourth sentence. ( ⑤ ) Fifth sentence.",
+      "> **[정답] ③**",
+    ].join("\n"),
+  };
+  const [pGrammar, pInsert] = preparePracticeQuestions([grammarQ, insertionQ]);
+  assert.deepEqual(pGrammar.options, ["①", "②", "③", "④", "⑤"]);
+  assert.match(pGrammar.prompt, /① accurate.*⑤ folders\./u);
+  assert.equal(pGrammar.answerIndex, 1);
+
+  assert.deepEqual(pInsert.options, ["①", "②", "③", "④", "⑤"]);
+  assert.match(pInsert.prompt, /\( ① \).*Fifth sentence\./u);
+  assert.equal(pInsert.answerIndex, 2);
+});
+
+test("does not leak shared stimuli across mock exam rounds", () => {
+  const questions = [
+    {
+      id: "r1-42",
+      number: "42",
+      body: "1회차 42번\n**[43~45] 다음 글을 읽고 물음에 답하시오.**\n> 1회차 공통 지문",
+    },
+    { id: "r1-43", number: "43", body: "1회차 43번" },
+    { id: "r1-45", number: "45", body: "1회차 45번" },
+    { id: "r2-1", number: "1", body: "2회차 1번" },
+    { id: "r2-43", number: "43", body: "2회차 43번" },
+  ];
+  const prepared = preparePracticeQuestions(questions, questions);
+  assert.equal(prepared[1].stimuli.length, 1);
+  assert.equal(prepared[2].stimuli.length, 1);
+  assert.equal(prepared[4].stimuli.length, 0);
+});
+
+test("preserves math pipes inside markdown tables and handles null katex fallback", () => {
+  const created = [];
+  globalThis.document = {
+    createTextNode(textContent) {
+      return { type: "text", textContent };
+    },
+    createElement(tag) {
+      const el = { tag, className: "", children: [], textContent: "", append(...items) { this.children.push(...items); } };
+      created.push(el);
+      return el;
+    },
+  };
+  const container = {
+    children: [],
+    replaceChildren() { this.children.length = 0; },
+    append(...items) { this.children.push(...items); },
+  };
+
+  const errors = renderMathText(
+    container,
+    "| 식 | 값 |\n| --- | --- |\n| $|x|$ | $5$ |",
+    null,
+  );
+  assert.equal(errors, 0);
+  const table = container.children.find((el) => el.tag === "table");
+  assert.ok(table);
+  assert.equal(table.children.length, 2);
+  assert.equal(table.children[1].children.length, 2);
+  assert.equal(table.children[1].children[0].children[0].textContent, "$|x|$");
+});

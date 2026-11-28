@@ -22,6 +22,34 @@ function findAnswer(lines, startIndex) {
   return { index: null, lineIndex: -1 };
 }
 
+function splitTableCells(line) {
+  const inner = line.slice(1, -1);
+  const cells = [];
+  let current = "";
+  let inMath = false;
+  for (let i = 0; i < inner.length; i += 1) {
+    const ch = inner[i];
+    if (ch === "\\" && i + 1 < inner.length) {
+      current += ch + inner[i + 1];
+      i += 1;
+      continue;
+    }
+    if (ch === "$") {
+      inMath = !inMath;
+      current += ch;
+      continue;
+    }
+    if (ch === "|" && !inMath) {
+      cells.push(current.trim());
+      current = "";
+      continue;
+    }
+    current += ch;
+  }
+  cells.push(current.trim());
+  return cells;
+}
+
 function parseTableChoices(lines) {
   // Handle Markdown tables where each row starts with | ① | ... | or | **①** | ... |
   const options = [];
@@ -29,7 +57,7 @@ function parseTableChoices(lines) {
   for (let i = 0; i < lines.length; i += 1) {
     const trimmed = lines[i].trim().replace(/^>\s*/u, "");
     if (!trimmed.startsWith("|") || !trimmed.endsWith("|")) continue;
-    const cells = trimmed.slice(1, -1).split("|").map((c) => c.trim().replace(/^\*\*|\*\*$/gu, ""));
+    const cells = splitTableCells(trimmed).map((c) => c.replace(/^\*\*|\*\*$/gu, ""));
     if (cells.every((c) => /^:?-{2,}:?$/u.test(c))) continue;
     const expected = CHOICE_LABELS[options.length];
     if (cells[0] === expected) {
@@ -47,9 +75,18 @@ function parseTableChoices(lines) {
   return options.length >= 4 ? options : null;
 }
 
-function parseInlineOrMultiColChoices(lines) {
+const PASSAGE_EMBEDDED_CUE = /밑줄\s*친|어법상|문맥상|가리키는\s*대상이|들어가기에\s*가장\s*적절한/u;
+
+function parseInlineOrMultiColChoices(lines, title = "") {
   // Find lines containing ①..⑤ in order (either multiple per line or embedded at the end of a paragraph)
   const fullText = lines.join("\n");
+  if (PASSAGE_EMBEDDED_CUE.test(title) || PASSAGE_EMBEDDED_CUE.test(fullText)) {
+    return null;
+  }
+  if (/\(\s*[①②③④⑤]\s*\)/u.test(fullText)) {
+    return null;
+  }
+
   const positions = [];
   let searchFrom = 0;
   for (const label of CHOICE_LABELS) {
@@ -62,6 +99,13 @@ function parseInlineOrMultiColChoices(lines) {
 
   const firstPos = positions[0].pos;
   const before = fullText.slice(0, firstPos).trim();
+  // Do not split if ① is embedded mid-sentence (e.g. "even ① accurate")
+  if (before && /[A-Za-z0-9가-힣,;:—–-]$/u.test(before) && !/[.?!:"'”’)\]]$/u.test(before)) {
+    const lastLineBefore = fullText.slice(0, firstPos).split(/\r?\n/u).pop() || "";
+    if (lastLineBefore.trim().length > 0) {
+      return null;
+    }
+  }
   const options = [];
   for (let i = 0; i < positions.length; i += 1) {
     const start = positions[i].pos + 1;
@@ -94,7 +138,7 @@ function parseInlineOrMultiColChoices(lines) {
   return { options, prompt: before };
 }
 
-function parseChoices(lines) {
+function parseChoices(lines, title = "") {
   const choicePattern = /^\s*(?:>\s*)?([①②③④⑤])(?:[.)、]?\s*)(.+?)\s*$/u;
   const options = [];
   const choiceLineIndexes = new Set();
@@ -131,7 +175,7 @@ function parseChoices(lines) {
     return { options: tableOptions, prompt };
   }
 
-  const inlineParsed = parseInlineOrMultiColChoices(lines);
+  const inlineParsed = parseInlineOrMultiColChoices(lines, title);
   if (inlineParsed && inlineParsed.options.every((opt) => opt.length > 0)) {
     return inlineParsed;
   }
@@ -152,7 +196,7 @@ export function preparePracticeQuestion(question) {
   const answerHeaderIndex = lines.findIndex(isAnswerHeader);
   const answer = findAnswer(lines, answerHeaderIndex);
   const promptLines = answerHeaderIndex >= 0 ? lines.slice(0, answerHeaderIndex) : lines;
-  const parsedChoices = parseChoices(promptLines);
+  const parsedChoices = parseChoices(promptLines, String(question.title || ""));
   const explanation = answer.lineIndex >= 0
     ? lines.slice(answer.lineIndex + 1).join("\n").trim()
     : "";
@@ -212,10 +256,12 @@ function collectSharedStimuli(questions) {
       if (!text) continue;
 
       const targets = [];
+      let prevNumber = sourceNumber;
       for (let candidateIndex = sourceIndex + 1; candidateIndex < questions.length; candidateIndex += 1) {
         const number = getQuestionNumber(questions[candidateIndex]);
         if (!Number.isFinite(number)) continue;
-        if (number > group.end) break;
+        if (number < prevNumber || number > group.end) break;
+        prevNumber = number;
         if (number >= group.start) targets.push(questions[candidateIndex]);
       }
       if (!targets.length) continue;

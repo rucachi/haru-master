@@ -83,13 +83,35 @@ function renderQuestion() {
 
   const imageContainer = document.querySelector("#question-images");
   imageContainer.replaceChildren();
-  for (const imagePath of question.images || []) {
+  const allImages = question.images || [];
+  const primaryImages = allImages.filter((path) => !path.endsWith("_q.jpg"));
+  const fallbackScanImages = allImages.filter((path) => path.endsWith("_q.jpg"));
+  const directImages = primaryImages.length ? primaryImages : fallbackScanImages;
+  const toggleImages = primaryImages.length ? fallbackScanImages : [];
+
+  for (const imagePath of directImages) {
     const image = document.createElement("img");
     image.src = imagePath;
     image.alt = `${question.number}번 문제 이미지`;
     image.loading = "lazy";
     image.addEventListener("error", () => image.remove(), { once: true });
     imageContainer.append(image);
+  }
+  if (toggleImages.length) {
+    const details = document.createElement("details");
+    details.className = "source-image-toggle";
+    const summary = document.createElement("summary");
+    summary.textContent = "교재 원본 이미지 보기";
+    details.append(summary);
+    for (const imagePath of toggleImages) {
+      const image = document.createElement("img");
+      image.src = imagePath;
+      image.alt = `${question.number}번 교재 원본 이미지`;
+      image.loading = "lazy";
+      image.addEventListener("error", () => image.remove(), { once: true });
+      details.append(image);
+    }
+    imageContainer.append(details);
   }
   for (const [buttonId, expected] of [["mark-correct", "correct"], ["mark-wrong", "wrong"]]) {
     const button = document.getElementById(buttonId);
@@ -136,7 +158,7 @@ function renderOptions(prepared, result) {
 function updateProgress() {
   const record = getTaskRecordNow();
   const answered = Object.values(record.questionResults)
-    .filter((entry) => entry.result === "correct" || entry.result === "wrong").length;
+    .filter((entry) => entry.result === "correct" || entry.result === "wrong" || entry.result === "skipped").length;
   const percent = Math.round((answered / task.questions.length) * 100);
   document.querySelector("#task-progress").style.width = `${percent}%`;
   document.querySelector("#task-progress-text").textContent = `${answered} / ${task.questions.length}문항 기록`;
@@ -226,7 +248,13 @@ function submitAnswer() {
 document.querySelector("#study-submit").addEventListener("click", submitAnswer);
 document.querySelector("#mark-correct").addEventListener("click", () => recordResult("correct"));
 document.querySelector("#mark-wrong").addEventListener("click", () => recordResult("wrong"));
-document.querySelector("#mark-skip").addEventListener("click", () => recordResult("skipped"));
+document.querySelector("#mark-skip").addEventListener("click", () => {
+  if (!saveResult("skipped")) return;
+  if (currentIndex + 1 < task.questions.length) {
+    currentIndex += 1;
+  }
+  renderQuestion();
+});
 document.querySelector("#previous-question").addEventListener("click", () => {
   currentIndex = Math.max(0, currentIndex - 1);
   renderQuestion();
@@ -238,7 +266,10 @@ document.querySelector("#next-question").addEventListener("click", () => {
 
 async function initialize() {
   try {
-    katex = await loadKatex();
+    katex = await loadKatex().catch((katexError) => {
+      console.warn("KaTeX could not be loaded; falling back to plain text.", katexError);
+      return null;
+    });
     dataset = await loadStudentData(studentId);
     const plan = createDailyPlan(dataset, date);
     task = plan.tasks[taskIndex];

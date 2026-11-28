@@ -297,6 +297,12 @@ function renderMathSegment(container, source, katex) {
 
     const node = document.createElement(segment.displayMode ? "div" : "span");
     node.className = segment.displayMode ? "math-display" : "math-inline";
+    if (!katex || typeof katex.render !== "function") {
+      node.textContent = source.slice(segment.start, segment.end);
+      container.append(node);
+      cursor = segment.end;
+      continue;
+    }
     try {
       katex.render(normalizeLatex(segment.latex), node, {
         displayMode: segment.displayMode,
@@ -322,6 +328,34 @@ function renderMathSegment(container, source, katex) {
   }
 
   return errors;
+}
+
+function splitTableCells(line) {
+  const inner = line.slice(1, -1);
+  const cells = [];
+  let current = "";
+  let inMath = false;
+  for (let i = 0; i < inner.length; i += 1) {
+    const ch = inner[i];
+    if (ch === "\\" && i + 1 < inner.length) {
+      current += ch + inner[i + 1];
+      i += 1;
+      continue;
+    }
+    if (ch === "$") {
+      inMath = !inMath;
+      current += ch;
+      continue;
+    }
+    if (ch === "|" && !inMath) {
+      cells.push(current.trim());
+      current = "";
+      continue;
+    }
+    current += ch;
+  }
+  cells.push(current.trim());
+  return cells;
 }
 
 function isTableLine(line) {
@@ -360,7 +394,7 @@ export function renderMathText(container, source, katex) {
         index += 1;
       }
       const rows = tableLines
-        .map((line) => line.slice(1, -1).split("|").map((c) => c.trim()))
+        .map((line) => splitTableCells(line))
         .filter((cells) => !isSeparatorCells(cells));
       if (rows.length) {
         const table = document.createElement("table");

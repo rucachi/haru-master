@@ -175,13 +175,35 @@ function updateStats() {
 
 function renderImages(question) {
   elements.images.replaceChildren();
-  for (const imagePath of question.images || []) {
+  const allImages = question.images || [];
+  const primaryImages = allImages.filter((path) => !path.endsWith("_q.jpg"));
+  const fallbackScanImages = allImages.filter((path) => path.endsWith("_q.jpg"));
+  const directImages = primaryImages.length ? primaryImages : fallbackScanImages;
+  const toggleImages = primaryImages.length ? fallbackScanImages : [];
+
+  for (const imagePath of directImages) {
     const image = document.createElement("img");
     image.src = imagePath;
     image.alt = `${question.number}번 문항 그림`;
     image.loading = "lazy";
     image.addEventListener("error", () => image.remove(), { once: true });
     elements.images.append(image);
+  }
+  if (toggleImages.length) {
+    const details = document.createElement("details");
+    details.className = "source-image-toggle";
+    const summary = document.createElement("summary");
+    summary.textContent = "교재 원본 이미지 보기";
+    details.append(summary);
+    for (const imagePath of toggleImages) {
+      const image = document.createElement("img");
+      image.src = imagePath;
+      image.alt = `${question.number}번 교재 원본 이미지`;
+      image.loading = "lazy";
+      image.addEventListener("error", () => image.remove(), { once: true });
+      details.append(image);
+    }
+    elements.images.append(details);
   }
 }
 
@@ -424,7 +446,10 @@ document.addEventListener("visibilitychange", () => {
 
 async function initialize() {
   try {
-    katex = await loadKatex();
+    katex = await loadKatex().catch((katexError) => {
+      console.warn("KaTeX could not be loaded; falling back to plain text.", katexError);
+      return null;
+    });
     const activeStudent = localStorage.getItem("harumaster.active-student");
     if (activeStudent === "chahye" || activeStudent === "nakyeong") {
       elements.student.value = activeStudent;

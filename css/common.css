@@ -119,6 +119,12 @@ h2 { letter-spacing: -.03em; }
 .question-table th { background: #f5f5fa; font-weight: 700; color: var(--ink); }
 .question-images { display: grid; gap: 12px; margin-top: 18px; }
 .question-images img { max-width: 100%; max-height: 580px; object-fit: contain; border-radius: 12px; background: #fafafa; }
+.source-image-toggle { border: 1px solid var(--line); border-radius: 12px; background: #fafafe; padding: 10px 14px; }
+.source-image-toggle summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--primary-dark); list-style: none; }
+.source-image-toggle summary::-webkit-details-marker { display: none; }
+.source-image-toggle summary::before { content: "▸ "; }
+.source-image-toggle[open] summary::before { content: "▾ "; }
+.source-image-toggle img { margin-top: 12px; }
 .self-check { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
 .self-check p { margin-bottom: 12px; color: var(--muted); font-size: 13px; }
 .button-row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -207,21 +213,65 @@ h2 { letter-spacing: -.03em; }
 .profile-help h3 { margin: 0 0 8px; color: var(--ink); font-size: 14px; }
 .profile-help ol { padding-left: 19px; }
 .profile-help code { padding: 2px 4px; border-radius: 4px; background: white; color: var(--primary-dark); }
+.family-summary { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 14px; margin-bottom: 38px; }
+.family-summary-card { display: grid; gap: 8px; min-height: 132px; padding: 20px 22px; }
+.family-summary-card .eyebrow { margin: 0; }
+.family-summary-card > strong { font-size: 30px; letter-spacing: -.05em; }
+.family-summary-card > span:last-child { color: var(--muted); font-size: 11px; }
+.family-summary-featured { border-color: #e2dfff; background: linear-gradient(135deg, #f3f1ff, #fff); }
+.family-summary-featured > strong { color: var(--primary-dark); font-size: 34px; }
+.dashboard-section { margin-bottom: 24px; }
+.dashboard-section .section-heading { align-items: flex-end; }
+.dashboard-section .section-heading h2, .weekly-card .section-heading h2 { margin: 0; font-size: 23px; }
+.dashboard-section-note { font-size: 12px; }
 .dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.student-dashboard-card { padding: 22px; }
-.student-dashboard-card h2 { margin: 0; font-size: 19px; }
-.dashboard-subtitle { margin: 6px 0 20px; color: var(--muted); font-size: 12px; }
-.dashboard-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.dashboard-stat { padding: 13px; border-radius: 13px; background: #f8f8fc; }
-.dashboard-stat strong { display: block; margin-bottom: 4px; font-size: 21px; }
+.student-dashboard-card { min-width: 0; padding: 22px; }
+.student-card-heading { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.student-card-heading h3 { margin: 0; font-size: 20px; }
+.dashboard-subtitle { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+.exam-countdown { display: inline-flex; align-items: center; min-height: 29px; padding: 0 10px; border-radius: 999px; background: #f1f0ff; color: var(--primary-dark); font-size: 11px; font-weight: 800; white-space: nowrap; }
+.student-lavender .exam-countdown { background: #eeebff; color: #6358c8; }
+.dashboard-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 20px; }
+.dashboard-stat { min-width: 0; padding: 12px 10px; border-radius: 12px; background: #f8f8fc; }
+.dashboard-stat strong { display: block; margin-bottom: 4px; font-size: 19px; letter-spacing: -.03em; }
 .dashboard-stat span { color: var(--muted); font-size: 10px; }
-.dashboard-progress { margin: 17px 0 10px; }
-.dashboard-progress + p { margin: 0; color: var(--muted); font-size: 11px; }
-.dashboard-note { margin-top: 20px; padding: 22px; }
-.dashboard-note h2 { margin: 0 0 14px; font-size: 18px; }
-.recent-results { display: grid; gap: 8px; }
+.dashboard-progress { margin: 16px 0 8px; }
+.student-peach .dashboard-progress span { background: linear-gradient(90deg, #f0ad8e, #d77c5f); }
+.student-lavender .dashboard-progress span { background: linear-gradient(90deg, #a59bf4, #7166dc); }
+.dashboard-goal-caption { margin: 0; color: var(--muted); font-size: 11px; }
+.dashboard-task-list { display: grid; margin-top: 18px; border-top: 1px solid var(--line); }
+.dashboard-task-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.dashboard-task-info { display: grid; gap: 4px; min-width: 0; }
+.dashboard-task-info strong { font-size: 12px; }
+.dashboard-task-info span { color: var(--muted); font-size: 10px; overflow-wrap: anywhere; }
+.dashboard-task-status { color: var(--muted); font-size: 10px; font-weight: 700; white-space: nowrap; }
+.dashboard-task-status.is-done { color: var(--mint-ink); }
+.task-open-link { color: var(--primary); font-size: 10px; font-weight: 800; white-space: nowrap; }
+.student-lavender .task-open-link { color: #6358c8; }
+.weekly-card { margin-bottom: 20px; padding: 22px; }
+.weekly-card .section-heading { align-items: center; margin-bottom: 12px; }
+.weekly-legend { display: flex; gap: 14px; color: var(--muted); font-size: 11px; }
+.weekly-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.legend-dot { width: 9px; height: 9px; border-radius: 50%; }
+.legend-peach { background: #d77c5f; }
+.legend-lavender { background: #7166dc; }
+.weekly-chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; padding-top: 8px; }
+.weekly-day { display: grid; grid-template-rows: 118px auto; gap: 9px; justify-items: center; min-width: 0; }
+.weekly-bars { display: flex; width: 100%; gap: 5px; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--line); }
+.weekly-bar { width: min(24px, 35%); min-height: 0; border-radius: 6px 6px 2px 2px; transition: height .2s ease; }
+.weekly-bar-peach { background: #f0ad8e; }
+.weekly-bar-lavender { background: #a59bf4; }
+.weekly-day-label { color: var(--muted); font-size: 10px; }
+.dashboard-note { padding: 22px; }
+.dashboard-note .card-heading { align-items: center; margin-bottom: 12px; }
+.dashboard-note .eyebrow { margin-bottom: 5px; }
+.dashboard-note h2 { margin: 0; font-size: 19px; }
+.dashboard-note .card-heading > span { font-size: 11px; }
+.recent-results { display: grid; }
 .recent-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 12px; }
-.recent-row small { display: block; margin-top: 3px; color: var(--muted); }
+.recent-result-label { min-width: 0; }
+.recent-result-label > span { display: block; overflow-wrap: anywhere; }
+.recent-row small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
 .result-correct { color: var(--mint-ink); font-weight: 700; }
 .result-wrong { color: var(--rose-ink); font-weight: 700; }
 .empty-state { padding: 22px; color: var(--muted); text-align: center; font-size: 13px; }
@@ -241,7 +291,17 @@ h2 { letter-spacing: -.03em; }
   .practice-rail { position: static; }
   .practice-controls { grid-template-columns: 1fr; }
   .practice-controls select { max-width: 72%; }
+  .family-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 30px; }
+  .family-summary-card { min-height: 120px; padding: 15px 12px; }
+  .family-summary-card > strong, .family-summary-featured > strong { font-size: 25px; }
+  .family-summary-card .eyebrow { font-size: 9px; letter-spacing: .07em; }
+  .family-summary-card > span:last-child { font-size: 9px; }
   .dashboard-grid { grid-template-columns: 1fr; }
+  .weekly-chart { gap: 5px; }
+  .weekly-day { grid-template-rows: 100px auto; }
+  .weekly-card { padding: 18px 14px; }
+  .weekly-card .section-heading h2, .dashboard-section .section-heading h2 { font-size: 20px; }
+  .dashboard-section-note { max-width: 130px; text-align: right; line-height: 1.5; }
   .account-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
@@ -264,4 +324,10 @@ h2 { letter-spacing: -.03em; }
   .practice-result-stat strong { font-size: 19px; }
   .dashboard-stats { gap: 6px; }
   .dashboard-stat { padding: 10px; }
+  .dashboard-stat strong { font-size: 17px; }
+  .dashboard-task-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .dashboard-task-status { grid-column: 2; grid-row: 1; }
+  .task-open-link { grid-column: 2; grid-row: 2; justify-self: end; }
+  .weekly-legend { gap: 8px; font-size: 10px; }
+  .weekly-card .section-heading { align-items: flex-start; gap: 10px; }
 }
