@@ -539,6 +539,10 @@ def parse_chahye_weekly_worksheets(weekly_dir: Path) -> tuple[list[dict[str, Any
     if reading_path.exists():
         for item in json.loads(reading_path.read_text(encoding="utf-8")):
             daily_readings[int(item["day"])] = item
+    images_path = ROOT / "scripts" / "chahye_weekly_images.json"
+    weekly_images: dict[str, list[str]] = {}
+    if images_path.exists():
+        weekly_images = json.loads(images_path.read_text(encoding="utf-8"))
     choice_symbols = ("①", "②", "③", "④", "⑤")
 
     for student_file in student_files:
@@ -596,8 +600,9 @@ def parse_chahye_weekly_worksheets(weekly_dir: Path) -> tuple[list[dict[str, Any
                 if expl_parts:
                     full_body += "\n" + "\n".join(expl_parts)
 
+                question_id = f"chahye-{subject_id}-d{day_num:02d}-q{q_num}"
                 questions_by_subject[subject_id].append({
-                    "id": f"chahye-{subject_id}-d{day_num:02d}-q{q_num}",
+                    "id": question_id,
                     "number": str(q_num),
                     "title": f"[{week_num}주차 {day_num}일차 · {difficulty}] {subject_name} {q_num}번",
                     "subjectId": subject_id,
@@ -611,7 +616,7 @@ def parse_chahye_weekly_worksheets(weekly_dir: Path) -> tuple[list[dict[str, Any
                     "scope": scope,
                     "answerText": answer_text,
                     "body": full_body,
-                    "images": [],
+                    "images": list(weekly_images.get(question_id, [])),
                     "answerStatus": "verified",
                     "estimatedMinutes": 5,
                 })
