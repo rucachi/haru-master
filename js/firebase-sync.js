@@ -36,35 +36,50 @@ export function watchFirebaseSession(onSession, { requireAuth = false } = {}) {
   Promise.all([import(FIRESTORE_CDN), import("./firebase-client.js")])
     .then(([firestore, client]) => {
       if (cancelled) return;
-      const { collection, doc, getDoc, onSnapshot, query, runTransaction, where } = firestore;
+      const { collection, doc, getDoc, onSnapshot, query, setDoc, where } = firestore;
       const { auth, db, onAuthStateChanged, signOut } = client;
 
-      async function saveRecordIfNewer(record) {
-        if (!record || !record.studentId || !record.date || !record.taskId) return;
-        const normalizedRecord = {
-          ...record,
+      function toFirestoreStudyRecord(record) {
+        return {
+          studentId: String(record.studentId),
+          date: String(record.date),
+          taskId: String(record.taskId),
+          questionResults: record.questionResults && typeof record.questionResults === "object"
+            ? record.questionResults
+            : {},
           elapsedSeconds: Math.max(0, Math.floor(Number(record.elapsedSeconds) || 0)),
-          activeSince: typeof record.activeSince === "number" ? Math.floor(record.activeSince) : null,
+          activeSince: typeof record.activeSince === "number" && Number.isFinite(record.activeSince)
+            ? Math.floor(record.activeSince)
+            : null,
           completed: Boolean(record.completed),
           updatedAt: typeof record.updatedAt === "string" ? record.updatedAt : new Date().toISOString(),
         };
-        const documentRef = doc(db, "studyRecords", recordDocumentId(normalizedRecord));
-        await runTransaction(db, async (transaction) => {
-          const snapshot = await transaction.get(documentRef);
-          const existing = snapshot.exists() ? snapshot.data() : null;
-          if (!existing) {
-            transaction.set(documentRef, normalizedRecord);
+      }
+
+      const cloudRecordsById = new Map();
+
+      async function saveRecordIfNewer(record) {
+        if (!record || !record.studentId || !record.date || !record.taskId) return;
+        const normalizedRecord = toFirestoreStudyRecord(record);
+        const docId = recordDocumentId(normalizedRecord);
+        const existing = cloudRecordsById.get(docId) || null;
+        const payload = existing
+          ? toFirestoreStudyRecord(mergeTwoRecords(normalizedRecord, existing))
+          : normalizedRecord;
+
+        if (existing) {
+          const localUpdatedAt = Date.parse(payload.updatedAt || "") || 0;
+          const cloudUpdatedAt = Date.parse(existing.updatedAt || "") || 0;
+          const mergedCount = Object.keys(payload.questionResults || {}).length;
+          const cloudCount = Object.keys(existing.questionResults || {}).length;
+          if (localUpdatedAt <= cloudUpdatedAt && mergedCount <= cloudCount) {
             return;
           }
-          const merged = mergeTwoRecords(normalizedRecord, existing);
-          const localUpdatedAt = Date.parse(normalizedRecord.updatedAt || "") || 0;
-          const cloudUpdatedAt = Date.parse(existing.updatedAt || "") || 0;
-          const mergedCount = Object.keys(merged.questionResults || {}).length;
-          const cloudCount = Object.keys(existing.questionResults || {}).length;
-          if (localUpdatedAt > cloudUpdatedAt || mergedCount > cloudCount) {
-            transaction.set(documentRef, merged);
-          }
-        });
+        }
+
+        const documentRef = doc(db, "studyRecords", docId);
+        await setDoc(documentRef, payload);
+        cloudRecordsById.set(docId, payload);
       }
 
       authUnsubscribe = onAuthStateChanged(auth, async (user) => {
@@ -106,8 +121,14 @@ export function watchFirebaseSession(onSession, { requireAuth = false } = {}) {
             where("studentId", "in", studentIds),
           );
           const unsubscribe = onSnapshot(recordsQuery, (querySnapshot) => {
-            const cloudRecords = querySnapshot.docs.map((item) => item.data());
-            const localRecords = mergeRemoteRecords(cloudRecords);
+            cloudRecordsById.clear();
+            const cloudRecords = querySnapshot.docs.map((item) => {
+              const data = item.data();
+              cloudRecordsById.set(item.id, data);
+              return data;
+            });
+            const localRecords = mergeRemoteRecords(cloudRecords)
+              .filter((record) => record && studentIds.includes(record.studentId));
             Promise.all(localRecords.map(saveRecordIfNewer))
               .then(() => emitSyncState("synced", "동기화됨"))
               .catch((error) => {

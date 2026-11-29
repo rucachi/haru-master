@@ -11,7 +11,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="index.html"><span class="brand-mark">H</span> 하루마스터</a>
-    <a class="back-link" href="index.html">오늘 학습으로</a>
+    <nav class="topbar-links"><a id="sync-state" class="sync-badge" href="account.html">동기화 확인 중</a><a class="back-link" href="index.html">오늘 학습으로</a></nav>
   </header>
   <main class="page-shell practice-shell">
     <section class="practice-heading">
@@ -69,10 +69,17 @@
           <div id="practice-prompt" class="question-body"></div>
           <div id="practice-images" class="question-images"></div>
           <div id="practice-options" class="practice-options" role="radiogroup" aria-label="답안 선택"></div>
+          <div id="practice-short-answer-wrap" class="short-answer-wrap" hidden>
+            <label for="practice-short-answer">내 답안 메모 (선택)</label>
+            <textarea id="practice-short-answer" class="short-answer-input" rows="2" placeholder="태블릿에서 답을 적어보거나 종이에 푼 뒤 아래 버튼으로 정답을 확인해 보세요."></textarea>
+          </div>
           <div id="practice-feedback" class="practice-feedback" hidden>
-            <strong id="practice-feedback-title"></strong>
+            <div class="feedback-header">
+              <strong id="practice-feedback-title"></strong>
+              <button id="practice-toggle-explanation" class="button button-quiet button-sm" type="button" hidden>풀이과정 보기</button>
+            </div>
             <div id="practice-feedback-answer"></div>
-            <div id="practice-explanation"></div>
+            <div id="practice-explanation" class="explanation-panel" hidden></div>
           </div>
           <div class="practice-actions">
             <button id="practice-submit" class="button button-primary" type="button">정답 확인</button>

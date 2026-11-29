@@ -16,11 +16,11 @@ OUTPUT = ROOT / "build" / "private-data"
 DATASETS = {
     "chahye": {
         "name": "차혜",
+        "weeklyDir": "DB/CHACHA/weekly",
         "subjects": [
-            ("math", "수학", "DB/CHACHA/차혜수학_full.md", "chacha_math"),
-            ("science", "과학", "DB/CHACHA/차혜과학_full.md", "chacha_sci"),
-            ("social", "사회", "DB/CHACHA/사회_full.md", "chacha_soc"),
-            ("english", "영어", "DB/CHACHA/영어_main_full.md", "chacha_eng"),
+            ("science", "과학", None, None),
+            ("social", "사회", None, None),
+            ("english", "영어", None, None),
         ],
     },
     "nakyeong": {
@@ -31,8 +31,6 @@ DATASETS = {
             ("history", "한국사", "DB/NANA/한국사_모의고사_문제_정답매칭_통합본.md", "nana_hist_mock"),
             ("social", "사회탐구", "DB/NANA/사회탐구_모의고사_문제_정답매칭_통합본.md", "nana_soc_mock"),
             ("science", "과학탐구", "DB/NANA/과학탐구_모의고사_문제_정답매칭_통합본.md", "nana_sci_mock"),
-            ("math", "수학", "DB/NANA/수학3-1_full.md", "nana_math31"),
-            ("math", "수학", "DB/NANA/수학3-2_full.md", "nana_math32"),
         ],
     },
 }
@@ -74,6 +72,12 @@ QUESTION_HINT = re.compile(
     r"설명|구하|비교|연결|나타내|문장|자료|해당|관련|질문|제시|상황|찾으|"
     r"바꾸|주제|적절|수행|계산|구하|고르시오|서술",
 )
+ANSWER_SECTION_MARKER = re.compile(
+    r"\[\s*정답\s*\]|【\s*정답\s*및\s*해설\s*】|\*\*\s*정답\s*\*\*\s*[:：]"
+)
+LEAKED_EXPLANATION_HEADING = re.compile(
+    r"^\s*(?:>\s*)?###\s+(?:\d{1,3}\b|\[\s*정답\s*\])"
+)
 PLACEHOLDER_IMAGE = re.compile(r"!\[[^\]]*\]\((?:image_placeholder|https?://placeholder|출력생략|[^)]*이미지)[^)]*\)")
 
 
@@ -86,7 +90,6 @@ def load_manifests() -> dict[str, dict[str, Any]]:
     entries: dict[str, dict[str, Any]] = {}
     manifest_paths = (
         ROOT / "assets" / "figures" / "manifest_chacha.json",
-        ROOT / "assets" / "figures" / "manifest_nana_math.json",
         ROOT / "assets" / "figures" / "manifest_nana_mock.json",
     )
     for path in manifest_paths:
@@ -143,12 +146,17 @@ def parse_questions(path: Path, student_id: str, subject_id: str,
                     break
 
         cleaned_lines = []
+        in_answer_section = False
         for line in raw_body.splitlines():
             s = line.strip()
             if WATERMARK_LINE.search(s) or PAGE_FOOTER.match(s):
                 continue
             if code and re.fullmatch(r"\s*[☑▶]?\s*`?" + re.escape(code) + r"`?\s*", line):
                 continue
+            if ANSWER_SECTION_MARKER.search(s):
+                in_answer_section = True
+            elif in_answer_section and LEAKED_EXPLANATION_HEADING.match(s):
+                break
             cleaned_lines.append(line)
         cleaned_body = "\n".join(cleaned_lines)
         cleaned_body = PLACEHOLDER_IMAGE.sub("", cleaned_body)
@@ -192,7 +200,7 @@ def parse_questions(path: Path, student_id: str, subject_id: str,
             "sourceCode": code,
             "body": cleaned_body,
             "images": images,
-            "answerStatus": "missing",
+            "answerStatus": "verified" if ANSWER_SECTION_MARKER.search(cleaned_body) else "missing",
             "estimatedMinutes": 5,
         })
         heading = None
@@ -443,6 +451,176 @@ def parse_manifest_questions(path: Path, subject_id: str, subject_name: str,
     return questions
 
 
+WEEKLY_SUBJECT_MAP = {
+    "과학": ("science", "과학"),
+    "사회": ("social", "사회"),
+    "영어": ("english", "영어"),
+}
+WEEKLY_DATE_PATTERN = re.compile(r"학습일:\s*(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일\s*(\([^)]+\))?")
+WEEKLY_BLANK_ANSWER_LINE = re.compile(
+    r"^\s*-\s*(?:답|서술형\s*(?:풀이\s*및\s*)?답안?|영작\s*답안|확산)\s*:\s*(?:[_\s/]*)$"
+)
+
+
+def _clean_weekly_html(text: str) -> str:
+    def format_bogi(match: re.Match[str]) -> str:
+        inner = match.group(1)
+        inner = re.sub(r"<br\s*/?>", "\n", inner, flags=re.I)
+        inner = inner.replace("&nbsp;", " ")
+        inner = clean_html_keep_korean_brackets(inner)
+        lines = [line.strip() for line in inner.splitlines() if line.strip()]
+        return "\n".join(f"> {line}" for line in lines)
+
+    def format_choices(match: re.Match[str]) -> str:
+        inner = match.group(1)
+        inner = re.sub(r"<br\s*/?>", "\n", inner, flags=re.I)
+        inner = inner.replace("&nbsp;", " ")
+        inner = clean_html_keep_korean_brackets(inner)
+        # Put each circled choice symbol ①~⑤ onto its own line
+        inner = re.sub(r"\s*([①②③④⑤])\s*", r"\n\1 ", inner)
+        lines = [re.sub(r"\s{2,}", " ", line).strip() for line in inner.splitlines() if line.strip()]
+        return "\n".join(lines)
+
+    text = re.sub(r"<div\s+class=['\"]bogi-box['\"]>(.*?)</div>", format_bogi, text, flags=re.S | re.I)
+    text = re.sub(r"<div\s+class=['\"]choices['\"]>(.*?)</div>", format_choices, text, flags=re.S | re.I)
+    text = re.sub(r"<br\s*/?>", "\n", text, flags=re.I)
+    text = text.replace("&nbsp;", " ")
+    text = clean_html_keep_korean_brackets(text)
+    cleaned_lines = []
+    for line in text.splitlines():
+        if WEEKLY_BLANK_ANSWER_LINE.match(line):
+            continue
+        cleaned_lines.append(line.rstrip())
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(cleaned_lines)).strip()
+
+
+def _parse_weekly_answer_file(path: Path) -> dict[tuple[str, int], dict[str, str]]:
+    text = path.read_text(encoding="utf-8-sig")
+    answers: dict[tuple[str, int], dict[str, str]] = {}
+    sections = re.split(r"(?m)^##\s+\d+교시\s+", text)[1:]
+    for section in sections:
+        header_line = section.splitlines()[0].strip()
+        subj_korean = header_line.split("—")[0].split("-")[0].strip().split()[0]
+        if subj_korean not in WEEKLY_SUBJECT_MAP:
+            continue
+        subject_id = WEEKLY_SUBJECT_MAP[subj_korean][0]
+        q_blocks = re.split(r"(?m)^###\s+(\d+)번\b[^\n]*\n", section)[1:]
+        for idx in range(0, len(q_blocks), 2):
+            q_num = int(q_blocks[idx])
+            q_body = q_blocks[idx + 1]
+            ans_m = re.search(r"-\s*\*\*정답\*\*\s*:\s*(.+)", q_body)
+            expl_m = re.search(r"-\s*\*\*풀이\*\*\s*:\s*(.+)", q_body)
+            tip_m = re.search(r"-\s*\*\*채점\s*팁\*\*\s*:\s*(.+)", q_body)
+            answers[(subject_id, q_num)] = {
+                "answer": ans_m.group(1).strip() if ans_m else "",
+                "explanation": expl_m.group(1).strip() if expl_m else "",
+                "tip": tip_m.group(1).strip() if tip_m else "",
+            }
+    return answers
+
+
+def parse_chahye_weekly_worksheets(weekly_dir: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    student_files = sorted(
+        weekly_dir.rglob("*_학습지_학생용.md"),
+        key=lambda p: int(re.search(r"(\d+)일차_학습지_학생용\.md$", p.name).group(1)),
+    )
+    if not student_files:
+        raise FileNotFoundError(f"No weekly worksheet markdown files found in {weekly_dir}")
+
+    questions_by_subject: dict[str, list[dict[str, Any]]] = {
+        "science": [],
+        "social": [],
+        "english": [],
+    }
+    weekly_schedule: list[dict[str, Any]] = []
+
+    for student_file in student_files:
+        day_match = re.search(r"(\d+)일차_학습지_학생용\.md$", student_file.name)
+        if not day_match:
+            continue
+        day_num = int(day_match.group(1))
+        week_match = re.search(r"(\d+)주차", student_file.parents[2].name)
+        week_num = int(week_match.group(1)) if week_match else ((day_num - 1) // 6) + 1
+        answer_file = student_file.parents[1] / "정답_풀이" / f"{day_num}일차_정답_풀이_아빠용.md"
+        if not answer_file.exists():
+            raise FileNotFoundError(f"Missing answer file for day {day_num}: {answer_file}")
+
+        text = student_file.read_text(encoding="utf-8-sig")
+        date_m = WEEKLY_DATE_PATTERN.search(text)
+        if not date_m:
+            raise ValueError(f"Could not parse study date in {student_file}")
+        study_date = f"{int(date_m.group(1)):04d}-{int(date_m.group(2)):02d}-{int(date_m.group(3)):02d}"
+        weekday = date_m.group(4) or ""
+        date_label = f"{int(date_m.group(2))}월 {int(date_m.group(3))}일 {weekday}".strip()
+        weekly_schedule.append({
+            "week": week_num,
+            "day": day_num,
+            "date": study_date,
+            "label": f"{week_num}주차 {day_num}일차 ({date_label})",
+        })
+
+        answer_map = _parse_weekly_answer_file(answer_file)
+        sections = re.split(r"(?m)^##\s+\d+교시\s+", text)[1:]
+        for section in sections:
+            lines = section.splitlines()
+            subj_korean = lines[0].strip().split()[0]
+            if subj_korean not in WEEKLY_SUBJECT_MAP:
+                continue
+            subject_id, subject_name = WEEKLY_SUBJECT_MAP[subj_korean]
+            scope_m = re.search(r"(?m)^-\s*범위:\s*(.+)$", section)
+            scope = scope_m.group(1).strip() if scope_m else ""
+            q_parts = re.split(r"(?m)^###\s+(\d+)\.\s*\[([^\]]+)\]\s*\n", section)[1:]
+            for idx in range(0, len(q_parts), 3):
+                q_num = int(q_parts[idx])
+                difficulty = q_parts[idx + 1].strip()
+                raw_prompt = q_parts[idx + 2].split("\n---\n")[0].strip()
+                prompt = _clean_weekly_html(raw_prompt)
+                ans_entry = answer_map.get((subject_id, q_num))
+                if not ans_entry or not ans_entry["answer"]:
+                    raise ValueError(f"Missing matched answer for day {day_num} {subject_id} Q{q_num}")
+
+                answer_text = ans_entry["answer"]
+                expl_parts = []
+                if ans_entry["explanation"]:
+                    expl_parts.append(f"> **[해설]** {ans_entry['explanation']}")
+                if ans_entry["tip"]:
+                    expl_parts.append(f"> **[채점 팁]** {ans_entry['tip']}")
+                full_body = f"{prompt}\n\n> **[정답]** {answer_text}"
+                if expl_parts:
+                    full_body += "\n" + "\n".join(expl_parts)
+
+                questions_by_subject[subject_id].append({
+                    "id": f"chahye-{subject_id}-d{day_num:02d}-q{q_num}",
+                    "number": str(q_num),
+                    "title": f"[{week_num}주차 {day_num}일차 · {difficulty}] {subject_name} {q_num}번",
+                    "subjectId": subject_id,
+                    "subjectName": subject_name,
+                    "page": None,
+                    "sourceCode": f"W{week_num}-D{day_num:02d}-{subject_id[:3].upper()}-Q{q_num}",
+                    "week": week_num,
+                    "day": day_num,
+                    "studyDate": study_date,
+                    "difficulty": difficulty,
+                    "scope": scope,
+                    "answerText": answer_text,
+                    "body": full_body,
+                    "images": [],
+                    "answerStatus": "verified",
+                    "estimatedMinutes": 5,
+                })
+
+    subjects = [
+        {
+            "id": subject_id,
+            "name": subject_name,
+            "source": "DB/CHACHA/weekly",
+            "questions": questions_by_subject[subject_id],
+        }
+        for subject_id, subject_name in (("science", "과학"), ("social", "사회"), ("english", "영어"))
+    ]
+    return subjects, weekly_schedule
+
+
 def build() -> dict[str, int]:
     manifests = load_manifests()
     OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -450,35 +628,31 @@ def build() -> dict[str, int]:
 
     for student_id, student in DATASETS.items():
         subjects: list[dict[str, Any]] = []
-        for subject_id, subject_name, relative_path, book_id in student["subjects"]:
-            source = ROOT / relative_path
-            if not source.exists():
-                raise FileNotFoundError(f"Required source file not found: {relative_path}")
-            if student_id == "chahye":
-                parsed = parse_manifest_questions(source, subject_id, subject_name, book_id, manifests)
-                expected_count = sum(entry.get("book") == book_id for entry in manifests.values())
-                if len(parsed) != expected_count:
-                    raise ValueError(
-                        f"Expected {expected_count} manifest-backed questions for {book_id}, found {len(parsed)}"
-                    )
-            else:
+        weekly_schedule: list[dict[str, Any]] | None = None
+        if student.get("weeklyDir"):
+            subjects, weekly_schedule = parse_chahye_weekly_worksheets(ROOT / student["weeklyDir"])
+        else:
+            for subject_id, subject_name, relative_path, book_id in student["subjects"]:
+                source = ROOT / relative_path
+                if not source.exists():
+                    raise FileNotFoundError(f"Required source file not found: {relative_path}")
                 parsed = parse_questions(
                     source,
                     student_id,
                     subject_id,
                     subject_name,
                     manifests,
-                    include_all_numbered=student_id == "nakyeong" and subject_id != "math",
+                    include_all_numbered=student_id == "nakyeong",
                     book_id=book_id,
                 )
-            if not parsed:
-                raise ValueError(f"No question headings found in {relative_path}")
-            subjects.append({
-                "id": subject_id,
-                "name": subject_name,
-                "source": relative_path,
-                "questions": parsed,
-            })
+                if not parsed:
+                    raise ValueError(f"No question headings found in {relative_path}")
+                subjects.append({
+                    "id": subject_id,
+                    "name": subject_name,
+                    "source": relative_path,
+                    "questions": parsed,
+                })
 
         merged: dict[str, dict[str, Any]] = {}
         for subject in subjects:
@@ -509,12 +683,14 @@ def build() -> dict[str, int]:
                     if not (ROOT / image).is_file():
                         raise FileNotFoundError(f"Question image not found: {image}")
 
-        dataset = {
+        dataset: dict[str, Any] = {
             "studentId": student_id,
             "studentName": student["name"],
-            "generatedFrom": "DB Markdown + assets/figures manifests",
+            "generatedFrom": "DB/CHACHA/weekly (21-day worksheets)" if weekly_schedule else "DB Markdown + assets/figures manifests",
             "subjects": list(merged.values()),
         }
+        if weekly_schedule:
+            dataset["weeklySchedule"] = weekly_schedule
         output_path = OUTPUT / f"{student_id}.json"
         output_path.write_text(
             json.dumps(dataset, ensure_ascii=False, indent=2) + "\n",

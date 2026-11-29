@@ -35,11 +35,15 @@ const elements = {
   images: document.querySelector("#practice-images"),
   stimuli: document.querySelector("#practice-stimuli"),
   options: document.querySelector("#practice-options"),
+  shortAnswerWrap: document.querySelector("#practice-short-answer-wrap"),
+  shortAnswerInput: document.querySelector("#practice-short-answer"),
   feedback: document.querySelector("#practice-feedback"),
   feedbackTitle: document.querySelector("#practice-feedback-title"),
   feedbackAnswer: document.querySelector("#practice-feedback-answer"),
   explanation: document.querySelector("#practice-explanation"),
+  toggleExplanation: document.querySelector("#practice-toggle-explanation"),
   sourceNote: document.querySelector("#practice-source-note"),
+  syncState: document.querySelector("#sync-state"),
   submit: document.querySelector("#practice-submit"),
   selfCheck: document.querySelector("#practice-self-check"),
   markCorrect: document.querySelector("#practice-mark-correct"),
@@ -233,7 +237,7 @@ function renderOptions(prepared) {
         choice.classList.toggle("is-selected", selected);
         choice.setAttribute("aria-checked", String(selected));
       }
-      elements.submit.disabled = false;
+      submitAnswer();
     });
     elements.options.append(button);
   });
@@ -247,32 +251,36 @@ function renderQuestion() {
 
   elements.position.textContent = `${state.index + 1} / ${state.questions.length}`;
   elements.number.textContent = `${question.number}번`;
-  elements.page.textContent = question.page ? `교재 ${question.page}쪽` : "";
+  elements.page.textContent = question.page ? `교재 ${question.page}쪽` : (question.scope || "");
   renderSharedStimuli(elements.stimuli, prepared.stimuli, katex);
   renderMathText(elements.title, question.title || `${question.number}번 문제`, katex);
   renderMathText(elements.prompt, prepared.prompt, katex);
   renderImages(question);
   renderOptions(prepared);
+  elements.shortAnswerWrap.hidden = prepared.options.length > 0;
+  elements.shortAnswerInput.value = "";
+  elements.shortAnswerInput.disabled = false;
 
   elements.feedback.hidden = true;
   elements.feedback.className = "practice-feedback";
   elements.feedbackTitle.textContent = "";
   elements.feedbackAnswer.replaceChildren();
   elements.explanation.replaceChildren();
+  elements.explanation.hidden = true;
+  elements.toggleExplanation.hidden = true;
+  elements.toggleExplanation.textContent = "풀이과정 보기";
   elements.selfCheck.hidden = true;
   elements.next.hidden = true;
   elements.skip.hidden = false;
-  elements.submit.hidden = false;
-  elements.submit.disabled = prepared.options.length > 0;
+  elements.submit.hidden = prepared.options.length > 0;
+  elements.submit.disabled = false;
   const hasSourceFeedback = prepared.answerIndex !== null || prepared.hasAnswerSection;
-  elements.submit.textContent = hasSourceFeedback
-    ? (prepared.options.length ? "제출 후 정답·해설 보기" : "정답·해설 보기")
-    : (prepared.options.length ? "선택 답안 제출" : "답안 확인");
+  elements.submit.textContent = hasSourceFeedback ? "정답·풀이과정 보기" : "답안 확인";
 
   if (prepared.answerIndex !== null && prepared.answerIndex < prepared.options.length) {
-    elements.sourceNote.textContent = "답을 제출하면 정답과 해설이 표시됩니다.";
+    elements.sourceNote.textContent = "보기를 클릭하면 바로 채점되고 기록되며, 풀이과정을 볼 수 있어요.";
   } else if (prepared.hasAnswerSection) {
-    elements.sourceNote.textContent = "원문 정답과 해설을 보여 드리고, 결과는 직접 기록합니다.";
+    elements.sourceNote.textContent = "원문 정답과 풀이과정을 보여 드리고, 결과는 직접 기록합니다.";
   } else {
     elements.sourceNote.textContent = "정답 데이터가 없는 문항은 교재에서 확인한 뒤 직접 기록해 주세요.";
   }
@@ -289,6 +297,7 @@ function saveResult(result) {
       question.id,
       result,
       state.questions.length,
+      state.selectedAnswer,
     );
     if (result === "correct" || result === "wrong") {
       state.answered += 1;
@@ -304,7 +313,17 @@ function saveResult(result) {
 }
 
 function showExplanation(prepared) {
-  renderMathText(elements.explanation, prepared.explanation || "제공된 해설이 없습니다.", katex);
+  const hasExplanation = Boolean(prepared.explanation && prepared.explanation.trim());
+  if (hasExplanation) {
+    renderMathText(elements.explanation, prepared.explanation, katex);
+    elements.explanation.hidden = true;
+    elements.toggleExplanation.hidden = false;
+    elements.toggleExplanation.textContent = "풀이과정 보기";
+  } else {
+    elements.explanation.replaceChildren();
+    elements.explanation.hidden = true;
+    elements.toggleExplanation.hidden = true;
+  }
 }
 
 function submitAnswer() {
@@ -341,10 +360,14 @@ function submitAnswer() {
   }
 
   elements.feedback.classList.add("needs-self-check");
-  elements.feedbackTitle.textContent = "답안을 확인해 주세요.";
+  elements.feedbackTitle.textContent = state.selectedAnswer !== null
+    ? `선택한 답: ${choiceLabels[state.selectedAnswer]} · 정답을 확인해 주세요.`
+    : "답안을 확인해 주세요.";
   if (prepared.answerIndex !== null) {
     const label = choiceLabels[prepared.answerIndex];
-    renderMathText(elements.feedbackAnswer, `자료에 표시된 정답: ${label}`, katex);
+    renderMathText(elements.feedbackAnswer, `정답: ${label}`, katex);
+  } else if (prepared.answerText) {
+    renderMathText(elements.feedbackAnswer, `모범 정답: ${prepared.answerText}`, katex);
   } else {
     renderMathText(
       elements.feedbackAnswer,
@@ -414,6 +437,17 @@ function returnToSetup() {
 elements.student.addEventListener("change", () => loadDataset(elements.student.value));
 elements.start.addEventListener("click", startPractice);
 elements.submit.addEventListener("click", submitAnswer);
+elements.toggleExplanation.addEventListener("click", () => {
+  const isHidden = elements.explanation.hidden;
+  elements.explanation.hidden = !isHidden;
+  elements.toggleExplanation.textContent = isHidden ? "풀이과정 숨기기" : "풀이과정 보기";
+});
+window.addEventListener("harumaster:sync-state", (event) => {
+  if (elements.syncState) {
+    elements.syncState.textContent = event.detail.message;
+    elements.syncState.title = event.detail.message;
+  }
+});
 elements.skip.addEventListener("click", skipQuestion);
 elements.next.addEventListener("click", nextQuestion);
 elements.markCorrect.addEventListener("click", () => {

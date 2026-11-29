@@ -59,7 +59,8 @@ service cloud.firestore {
     }
 
     match /studyRecords/{recordId} {
-      allow read: if canAccessStudent(resource.data.studentId);
+      allow get: if resource == null ? signedIn() : canAccessStudent(resource.data.studentId);
+      allow list: if canAccessStudent(resource.data.studentId);
       allow create: if validStudyRecord()
         && validRecordId(recordId, request.resource.data)
         && canAccessStudent(request.resource.data.studentId);

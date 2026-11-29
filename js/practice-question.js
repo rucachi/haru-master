@@ -8,18 +8,25 @@ function isAnswerHeader(line) {
 }
 
 function findAnswer(lines, startIndex) {
-  if (startIndex < 0) return { index: null, lineIndex: -1 };
+  if (startIndex < 0) return { index: null, lineIndex: -1, text: "" };
   const endIndex = Math.min(lines.length, startIndex + 8);
+  let fallbackLineIndex = -1;
+  let fallbackText = "";
   for (let lineIndex = startIndex; lineIndex < endIndex; lineIndex += 1) {
     const line = lines[lineIndex];
     if (!line.includes("정답")) continue;
     const markerIndex = line.indexOf("정답") + "정답".length;
+    const afterMarker = line.slice(markerIndex).replace(/^[\s\]\*：:]+/u, "").trim();
+    if (fallbackLineIndex < 0 && afterMarker && !/^및\s*해설/u.test(afterMarker)) {
+      fallbackLineIndex = lineIndex;
+      fallbackText = afterMarker.replace(/^\*\*|\*\*$/gu, "").trim();
+    }
     const symbol = line.slice(markerIndex).match(ANSWER_SYMBOL)?.[0];
     if (symbol) {
-      return { index: CHOICE_LABELS.indexOf(symbol), lineIndex };
+      return { index: CHOICE_LABELS.indexOf(symbol), lineIndex, text: afterMarker.replace(/^\*\*|\*\*$/gu, "").trim() };
     }
   }
-  return { index: null, lineIndex: -1 };
+  return { index: null, lineIndex: fallbackLineIndex, text: fallbackText };
 }
 
 function splitTableCells(line) {
@@ -138,6 +145,44 @@ function parseInlineOrMultiColChoices(lines, title = "") {
   return { options, prompt: before };
 }
 
+function parseBulletedChoices(lines) {
+  // Handle rare OCR cases where the 5 choices at the end of a question were emitted as "- ..." bullets
+  const nonEmpty = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    if (lines[i].trim()) nonEmpty.push(i);
+  }
+  if (nonEmpty.length < 5) return null;
+  const tailIndexes = nonEmpty.slice(-5);
+  const bulletPattern = /^\s*-\s+(.+?)\s*$/u;
+  const options = [];
+  for (const idx of tailIndexes) {
+    const match = lines[idx].match(bulletPattern);
+    if (!match) return null;
+    options.push(match[1].trim());
+  }
+  // Ensure the line immediately before the 5 tail bullets is NOT also a bullet unless it looks like a header/context
+  const firstBulletIdx = tailIndexes[0];
+  const choiceSet = new Set(tailIndexes);
+  // Only apply if options look like sentence-length multiple-choice statements (avg >= 12 chars)
+  const avgLen = options.reduce((sum, opt) => sum + opt.length, 0) / options.length;
+  if (avgLen < 12) return null;
+  const prompt = lines.filter((_, idx) => !choiceSet.has(idx)).join("\n").trim();
+  if (!prompt || firstBulletIdx === 0) return null;
+  return { options, prompt };
+}
+
+function cleanExplanationLines(rawLines) {
+  const cleaned = [];
+  for (const line of rawLines) {
+    const trimmed = line.trim();
+    if (/^(?:>\s*)?###\s+(?:\d{1,3}\b|\[\s*정답\s*\])/u.test(trimmed)) {
+      break;
+    }
+    cleaned.push(line);
+  }
+  return cleaned.join("\n").trim();
+}
+
 function parseChoices(lines, title = "") {
   const choicePattern = /^\s*(?:>\s*)?([①②③④⑤])(?:[.)、]?\s*)(.+?)\s*$/u;
   const options = [];
@@ -185,6 +230,11 @@ function parseChoices(lines, title = "") {
     return { options: labels, prompt };
   }
 
+  const bulleted = parseBulletedChoices(lines);
+  if (bulleted) {
+    return bulleted;
+  }
+
   return {
     options: [],
     prompt,
@@ -198,15 +248,16 @@ export function preparePracticeQuestion(question) {
   const promptLines = answerHeaderIndex >= 0 ? lines.slice(0, answerHeaderIndex) : lines;
   const parsedChoices = parseChoices(promptLines, String(question.title || ""));
   const explanation = answer.lineIndex >= 0
-    ? lines.slice(answer.lineIndex + 1).join("\n").trim()
+    ? cleanExplanationLines(lines.slice(answer.lineIndex + 1))
     : "";
 
   return {
     prompt: parsedChoices.prompt,
     options: parsedChoices.options,
     answerIndex: answer.index,
+    answerText: question.answerText || answer.text || "",
     explanation,
-    hasAnswerSection: answerHeaderIndex >= 0,
+    hasAnswerSection: answerHeaderIndex >= 0 || Boolean(question.answerText),
   };
 }
 

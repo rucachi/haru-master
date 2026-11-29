@@ -10,6 +10,8 @@ const studentLabels = {
 
 const elements = {
   date: document.querySelector("#study-date"),
+  weeklyDayWrap: document.querySelector("#weekly-day-wrap"),
+  weeklyDaySelect: document.querySelector("#weekly-day-select"),
   list: document.querySelector("#worksheet-list"),
   error: document.querySelector("#load-error"),
   total: document.querySelector("#question-total"),
@@ -46,7 +48,8 @@ function renderProgress(plan) {
 
 function renderTasks(dataset, plan) {
   elements.list.replaceChildren();
-  elements.total.textContent = `${plan.tasks.length}개 학습 블록 · ${plan.tasks.reduce((n, task) => n + task.questions.length, 0)}문항`;
+  const dayPrefix = plan.scheduleEntry ? `${plan.scheduleEntry.label} · ` : "";
+  elements.total.textContent = `${dayPrefix}${plan.tasks.length}개 학습 블록 · ${plan.tasks.reduce((n, task) => n + task.questions.length, 0)}문항`;
 
   if (!plan.tasks.length) {
     elements.list.innerHTML = '<div class="card empty-state">아직 학습할 문항이 없어요.</div>';
@@ -68,7 +71,9 @@ function renderTasks(dataset, plan) {
     const title = document.createElement("h3");
     title.textContent = `${index + 1}. ${task.subjectName} 학습`;
     const description = document.createElement("p");
-    description.textContent = `${task.questions.length}문항을 풀고 결과를 기록해요. 정답·해설이 없는 문항은 교재에서 확인한 뒤 스스로 채점할 수 있어요.`;
+    description.textContent = task.scope
+      ? `범위: ${task.scope}`
+      : `${task.questions.length}문항을 풀고 바로 채점·기록할 수 있어요.`;
     const badges = document.createElement("div");
     badges.className = "task-badges";
     const subjectBadge = document.createElement("span");
@@ -99,6 +104,26 @@ function renderTasks(dataset, plan) {
   renderProgress(plan);
 }
 
+function syncWeeklySelector(dataset, plan) {
+  const schedule = dataset.weeklySchedule;
+  if (!Array.isArray(schedule) || !schedule.length) {
+    elements.weeklyDayWrap.hidden = true;
+    elements.weeklyDaySelect.replaceChildren();
+    return;
+  }
+  elements.weeklyDayWrap.hidden = false;
+  elements.weeklyDaySelect.replaceChildren();
+  for (const entry of schedule) {
+    const option = document.createElement("option");
+    option.value = entry.date;
+    option.textContent = entry.label;
+    elements.weeklyDaySelect.append(option);
+  }
+  if (plan.scheduleEntry) {
+    elements.weeklyDaySelect.value = plan.scheduleEntry.date;
+  }
+}
+
 async function render() {
   elements.error.hidden = true;
   const date = elements.date.value || localDateString();
@@ -111,8 +136,10 @@ async function render() {
   try {
     activeDataset = await loadStudentData(activeStudent);
     activePlan = createDailyPlan(activeDataset, date);
+    syncWeeklySelector(activeDataset, activePlan);
     renderTasks(activeDataset, activePlan);
   } catch (error) {
+    elements.weeklyDayWrap.hidden = true;
     elements.list.replaceChildren();
     elements.error.textContent = error.message;
     elements.error.hidden = false;
@@ -134,6 +161,12 @@ for (const tab of document.querySelectorAll(".student-tab")) {
 
 elements.date.value = localDateString();
 elements.date.addEventListener("change", render);
+elements.weeklyDaySelect.addEventListener("change", () => {
+  if (elements.weeklyDaySelect.value) {
+    elements.date.value = elements.weeklyDaySelect.value;
+    render();
+  }
+});
 for (const tab of document.querySelectorAll(".student-tab")) {
   tab.classList.toggle("is-active", tab.dataset.student === activeStudent);
 }

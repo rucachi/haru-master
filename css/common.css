@@ -275,6 +275,13 @@ h2 { letter-spacing: -.03em; }
 .result-correct { color: var(--mint-ink); font-weight: 700; }
 .result-wrong { color: var(--rose-ink); font-weight: 700; }
 .empty-state { padding: 22px; color: var(--muted); text-align: center; font-size: 13px; }
+.feedback-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.button-sm { min-height: 32px; padding: 0 12px; font-size: 12px; }
+.explanation-panel { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(15, 23, 42, .1); line-height: 1.75; }
+.short-answer-wrap { display: grid; gap: 6px; margin-top: 16px; }
+.short-answer-wrap label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.short-answer-input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; font-size: 15px; line-height: 1.5; color: var(--ink); background: #fff; resize: vertical; }
+.short-answer-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(105, 92, 232, .14); }
 
 @media (max-width: 800px) {
   .page-shell { width: min(100% - 28px, 620px); margin-top: 28px; }

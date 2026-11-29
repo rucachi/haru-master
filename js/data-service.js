@@ -13,5 +13,8 @@ export async function loadStudentData(studentId) {
   if (dataset.studentId !== studentId || !Array.isArray(dataset.subjects)) {
     throw new Error("학습 자료 형식이 올바르지 않아요. 데이터 빌드 결과를 확인해 주세요.");
   }
-  return dataset;
+  return {
+    ...dataset,
+    subjects: dataset.subjects.filter((subject) => subject && subject.id !== "math"),
+  };
 }

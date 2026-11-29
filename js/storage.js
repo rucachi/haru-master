@@ -69,10 +69,12 @@ export function getAllTaskRecords() {
 
 export function mergeRemoteRecords(remoteRecords) {
   const records = readRecords();
+  const remoteKeys = new Set();
   const localRecordsToUpload = [];
   for (const remoteRecord of remoteRecords) {
     if (!remoteRecord || !remoteRecord.studentId || !remoteRecord.date || !remoteRecord.taskId) continue;
     const key = recordKey(remoteRecord.studentId, remoteRecord.date, remoteRecord.taskId);
+    remoteKeys.add(key);
     const localRecord = records[key];
     if (!localRecord) {
       records[key] = remoteRecord;
@@ -84,6 +86,11 @@ export function mergeRemoteRecords(remoteRecords) {
     const localTime = Date.parse(localRecord.updatedAt || "") || 0;
     if (localTime > remoteTime || Object.keys(merged.questionResults).length > Object.keys(remoteRecord.questionResults || {}).length) {
       localRecordsToUpload.push(merged);
+    }
+  }
+  for (const [key, localRecord] of Object.entries(records)) {
+    if (!remoteKeys.has(key) && localRecord && localRecord.studentId && localRecord.date && localRecord.taskId) {
+      localRecordsToUpload.push(localRecord);
     }
   }
   try {
@@ -136,7 +143,7 @@ export function getElapsedSeconds(record) {
   return (record.elapsedSeconds || 0) + activeSeconds;
 }
 
-export function saveQuestionResult(studentId, date, taskId, questionId, result, questionCount) {
+export function saveQuestionResult(studentId, date, taskId, questionId, result, questionCount, selectedAnswer = null) {
   const records = readRecords();
   const key = recordKey(studentId, date, taskId);
   const record = records[key] || {
@@ -148,9 +155,13 @@ export function saveQuestionResult(studentId, date, taskId, questionId, result, 
     activeSince: null,
     completed: false,
   };
-  record.questionResults[questionId] = { result, updatedAt: new Date().toISOString() };
+  const entry = { result, updatedAt: new Date().toISOString() };
+  if (typeof selectedAnswer === "number" && Number.isInteger(selectedAnswer) && selectedAnswer >= 0) {
+    entry.selectedAnswer = selectedAnswer;
+  }
+  record.questionResults[questionId] = entry;
   const finishedCount = Object.values(record.questionResults)
-    .filter((entry) => entry.result === "correct" || entry.result === "wrong" || entry.result === "skipped").length;
+    .filter((item) => item.result === "correct" || item.result === "wrong" || item.result === "skipped").length;
   record.completed = finishedCount >= questionCount;
   record.updatedAt = new Date().toISOString();
   records[key] = record;

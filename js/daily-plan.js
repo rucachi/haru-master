@@ -39,12 +39,52 @@ export function examDaysRemaining(studentId, today = new Date()) {
   return Math.max(0, Math.ceil((target - current) / 86400000));
 }
 
+export function resolveWeeklyScheduleEntry(schedule, dateString) {
+  if (!Array.isArray(schedule) || !schedule.length) return null;
+  const exact = schedule.find((entry) => entry.date === dateString);
+  if (exact) return exact;
+  const upcoming = schedule.find((entry) => entry.date >= dateString);
+  return upcoming || schedule[schedule.length - 1];
+}
+
 export function createDailyPlan(dataset, dateString) {
   const availableSubjects = (dataset.subjects || []).filter(
     (subject) => Array.isArray(subject.questions) && subject.questions.length > 0,
   );
   if (!availableSubjects.length) {
     return { date: dateString, totalMinutes: DAILY_MINUTES, tasks: [] };
+  }
+
+  if (Array.isArray(dataset.weeklySchedule) && dataset.weeklySchedule.length > 0) {
+    const entry = resolveWeeklyScheduleEntry(dataset.weeklySchedule, dateString);
+    const baseMinutes = Math.floor(DAILY_MINUTES / availableSubjects.length);
+    const extraMinutes = DAILY_MINUTES % availableSubjects.length;
+    const tasks = [];
+
+    for (let slot = 0; slot < availableSubjects.length; slot += 1) {
+      const subject = availableSubjects[slot];
+      const dayQuestions = subject.questions.filter((q) => q.day === entry.day);
+      if (!dayQuestions.length) continue;
+      const minutes = baseMinutes + (slot < extraMinutes ? 1 : 0);
+      tasks.push({
+        id: `${subject.id}-day-${entry.day}`,
+        subjectId: subject.id,
+        subjectName: subject.name,
+        minutes,
+        day: entry.day,
+        week: entry.week,
+        dayLabel: entry.label,
+        scope: dayQuestions[0]?.scope || "",
+        questions: dayQuestions,
+      });
+    }
+
+    return {
+      date: dateString,
+      scheduleEntry: entry,
+      totalMinutes: tasks.reduce((sum, task) => sum + task.minutes, 0),
+      tasks,
+    };
   }
 
   const offset = ((dayNumber(dateString) % availableSubjects.length) + availableSubjects.length)

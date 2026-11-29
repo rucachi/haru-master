@@ -94,19 +94,10 @@ class ManifestQuestionMappingTests(unittest.TestCase):
         self.assertEqual(question["number"], "12")
         self.assertTrue(all("252004-0467_" in image for image in question["images"]))
 
-    def test_math_code_below_heading_maps_to_own_heading_not_next(self):
-        source = ROOT / "DB" / "CHACHA" / "차혜수학_full.md"
-        questions = build_dataset.parse_manifest_questions(
-            source,
-            "math",
-            "수학",
-            "chacha_math",
-            build_dataset.load_manifests(),
-        )
-        first = next(q for q in questions if q["sourceCode"] == "262012-0527")
-        self.assertEqual(first["number"], "042")
-        self.assertIn("호, 현, 활선", first["body"])
-        self.assertFalse(any("ka@" in q["body"] for q in questions))
+    def test_math_subject_is_excluded_from_datasets(self):
+        for student in build_dataset.DATASETS.values():
+            subject_ids = [subject[0] for subject in student["subjects"]]
+            self.assertNotIn("math", subject_ids)
 
 
 if __name__ == "__main__":

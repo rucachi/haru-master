@@ -188,6 +188,13 @@ function formatRecentDate(updatedAt, fallbackDate) {
   }).format(value);
 }
 
+const choiceLabels = ["①", "②", "③", "④", "⑤"];
+
+function isActiveSubjectRecord(record) {
+  const taskId = String(record?.taskId || "");
+  return !taskId.startsWith("math-") && !taskId.startsWith("practice-math-");
+}
+
 function renderRecentResults(records, datasets) {
   const studentNames = new Map(students.map((student) => [student.id, student.name]));
   const allResults = records.flatMap((record) =>
@@ -211,7 +218,10 @@ function renderRecentResults(records, datasets) {
   for (const item of allResults) {
     const row = createElement("div", "recent-row");
     const label = createElement("div", "recent-result-label");
-    const title = createElement("span", "", `${studentNames.get(item.studentId) || "학생"} · ${item.questionId}`);
+    const picked = typeof item.selectedAnswer === "number" && choiceLabels[item.selectedAnswer]
+      ? ` · 선택 ${choiceLabels[item.selectedAnswer]}`
+      : "";
+    const title = createElement("span", "", `${studentNames.get(item.studentId) || "학생"} · ${item.questionId}${picked}`);
     const dataset = datasets.find((itemDataset) => itemDataset.studentId === item.studentId);
     const subjectName = dataset?.subjects.find((subject) =>
       item.taskId.startsWith(`${subject.id}-`) || item.taskId.startsWith(`practice-${subject.id}-`),
@@ -228,7 +238,7 @@ function renderRecentResults(records, datasets) {
 async function initialize() {
   try {
     const datasets = await Promise.all(students.map((student) => loadStudentData(student.id)));
-    const records = getAllTaskRecords();
+    const records = getAllTaskRecords().filter(isActiveSubjectRecord);
     const studentResults = datasets.map((dataset) => renderStudent(dataset, records));
     grid.replaceChildren(...studentResults.map((item) => item.card));
     dashboardDate.textContent = new Intl.DateTimeFormat("ko-KR", { dateStyle: "full" }).format(dateAtNoon(date));
