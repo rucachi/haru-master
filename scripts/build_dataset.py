@@ -534,6 +534,13 @@ def parse_chahye_weekly_worksheets(weekly_dir: Path) -> tuple[list[dict[str, Any
     }
     weekly_schedule: list[dict[str, Any]] = []
 
+    reading_path = ROOT / "scripts" / "chahye_daily_reading.json"
+    daily_readings: dict[int, dict[str, Any]] = {}
+    if reading_path.exists():
+        for item in json.loads(reading_path.read_text(encoding="utf-8")):
+            daily_readings[int(item["day"])] = item
+    choice_symbols = ("①", "②", "③", "④", "⑤")
+
     for student_file in student_files:
         day_match = re.search(r"(\d+)일차_학습지_학생용\.md$", student_file.name)
         if not day_match:
@@ -604,6 +611,39 @@ def parse_chahye_weekly_worksheets(weekly_dir: Path) -> tuple[list[dict[str, Any
                     "scope": scope,
                     "answerText": answer_text,
                     "body": full_body,
+                    "images": [],
+                    "answerStatus": "verified",
+                    "estimatedMinutes": 5,
+                })
+
+            if subject_id == "english" and day_num in daily_readings:
+                r = daily_readings[day_num]
+                ans_idx = int(r["answerIndex"])
+                ans_sym = choice_symbols[ans_idx]
+                option_lines = "\n".join(
+                    f"{choice_symbols[i]} {opt}" for i, opt in enumerate(r["options"])
+                )
+                r_body = (
+                    f"{r['prompt']}\n\n"
+                    f"{option_lines}\n\n"
+                    f"> **[정답] {ans_sym}**\n"
+                    f"> **[해설]** {r['explanation']}"
+                )
+                questions_by_subject["english"].append({
+                    "id": f"chahye-english-d{day_num:02d}-q6",
+                    "number": "6",
+                    "title": f"[{week_num}주차 {day_num}일차 · 매일 독해] 영어 6번",
+                    "subjectId": "english",
+                    "subjectName": "영어",
+                    "page": None,
+                    "sourceCode": f"W{week_num}-D{day_num:02d}-ENG-Q6",
+                    "week": week_num,
+                    "day": day_num,
+                    "studyDate": study_date,
+                    "difficulty": "매일 독해",
+                    "scope": r.get("topic") or scope,
+                    "answerText": f"{ans_sym} {r['options'][ans_idx]}",
+                    "body": r_body,
                     "images": [],
                     "answerStatus": "verified",
                     "estimatedMinutes": 5,
