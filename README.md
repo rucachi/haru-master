@@ -21,7 +21,7 @@ python -m http.server 8765
 
 브라우저에서 `http://127.0.0.1:8765/`를 엽니다. 로그인 전 학습 기록은 브라우저 `localStorage`에 저장됩니다. Firebase 연결을 완료하면 인증된 계정의 기록을 Firestore와 동기화합니다.
 
-빌더는 `DB/` Markdown과 이미지 manifest를 읽어 `build/private-data/`에 JSON을 생성합니다. 이 디렉터리는 `.gitignore` 대상이며 생성 결과를 저장소에 커밋하지 마세요. `.gitignore`는 과거 커밋에 이미 포함된 파일을 제거하지 않으므로, 해당 데이터가 원격 저장소에 올라간 적이 있다면 공개 범위를 확인하고 필요 시 Git 기록에서도 제거해야 합니다. 현재 개발 서버에서만 사용하며, Firebase Hosting의 공개 파일로 배포하지 마세요. 나경 수학은 교재 Markdown에서 추출한 연습 문항입니다.
+빌더는 `DB/` Markdown과 이미지 manifest를 읽어 `build/private-data/`에 JSON을 생성합니다. 이 디렉터리는 `.gitignore` 대상입니다. 현재 개발 서버에서만 사용하며, Firebase Hosting의 공개 파일로 배포하지 마세요. 나경 수학은 교재 Markdown에서 추출한 연습 문항입니다.
 
 ## Firebase 가족 계정 설정
 

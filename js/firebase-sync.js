@@ -57,7 +57,6 @@ export function watchFirebaseSession(onSession, { requireAuth = false } = {}) {
       }
 
       const cloudRecordsById = new Map();
-      let hasServerSnapshot = false;
 
       async function saveRecordIfNewer(record) {
         if (!record || !record.studentId || !record.date || !record.taskId) return;
@@ -88,8 +87,6 @@ export function watchFirebaseSession(onSession, { requireAuth = false } = {}) {
           sessionCleanup();
           sessionCleanup = null;
         }
-        hasServerSnapshot = false;
-        cloudRecordsById.clear();
         // Automatically sign out legacy v1 anonymous sessions
         if (user && user.isAnonymous) {
           await signOut(auth).catch(() => {});
@@ -123,9 +120,7 @@ export function watchFirebaseSession(onSession, { requireAuth = false } = {}) {
             collection(db, "studyRecords"),
             where("studentId", "in", studentIds),
           );
-          const unsubscribe = onSnapshot(recordsQuery, { includeMetadataChanges: true }, (querySnapshot) => {
-            if (querySnapshot.metadata.fromCache) return;
-            hasServerSnapshot = true;
+          const unsubscribe = onSnapshot(recordsQuery, (querySnapshot) => {
             cloudRecordsById.clear();
             const cloudRecords = querySnapshot.docs.map((item) => {
               const data = item.data();
@@ -146,7 +141,6 @@ export function watchFirebaseSession(onSession, { requireAuth = false } = {}) {
           });
 
           const uploadRecords = (recordsToUpload) => {
-            if (!hasServerSnapshot) return;
             const eligible = recordsToUpload.filter((record) => record && studentIds.includes(record.studentId));
             if (!eligible.length) return;
             Promise.all(eligible.map(saveRecordIfNewer))
@@ -166,6 +160,7 @@ export function watchFirebaseSession(onSession, { requireAuth = false } = {}) {
             }
           };
 
+          uploadRecords(getAllTaskRecords());
           window.addEventListener("harumaster:records-changed", handleRecordsChanged);
           sessionCleanup = () => {
             unsubscribe();
