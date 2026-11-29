@@ -543,6 +543,10 @@ def parse_chahye_weekly_worksheets(weekly_dir: Path) -> tuple[list[dict[str, Any
     weekly_images: dict[str, list[str]] = {}
     if images_path.exists():
         weekly_images = json.loads(images_path.read_text(encoding="utf-8"))
+    explanations_path = ROOT / "scripts" / "chahye_weekly_explanations.json"
+    weekly_explanations: dict[str, str] = {}
+    if explanations_path.exists():
+        weekly_explanations = json.loads(explanations_path.read_text(encoding="utf-8"))
     choice_symbols = ("①", "②", "③", "④", "⑤")
 
     for student_file in student_files:
@@ -590,17 +594,18 @@ def parse_chahye_weekly_worksheets(weekly_dir: Path) -> tuple[list[dict[str, Any
                 if not ans_entry or not ans_entry["answer"]:
                     raise ValueError(f"Missing matched answer for day {day_num} {subject_id} Q{q_num}")
 
+                question_id = f"chahye-{subject_id}-d{day_num:02d}-q{q_num}"
                 answer_text = ans_entry["answer"]
+                explanation_text = weekly_explanations.get(question_id) or ans_entry["explanation"]
                 expl_parts = []
-                if ans_entry["explanation"]:
-                    expl_parts.append(f"> **[해설]** {ans_entry['explanation']}")
+                if explanation_text:
+                    expl_parts.append(f"> **[해설]** {explanation_text}")
                 if ans_entry["tip"]:
                     expl_parts.append(f"> **[채점 팁]** {ans_entry['tip']}")
                 full_body = f"{prompt}\n\n> **[정답]** {answer_text}"
                 if expl_parts:
                     full_body += "\n" + "\n".join(expl_parts)
 
-                question_id = f"chahye-{subject_id}-d{day_num:02d}-q{q_num}"
                 questions_by_subject[subject_id].append({
                     "id": question_id,
                     "number": str(q_num),

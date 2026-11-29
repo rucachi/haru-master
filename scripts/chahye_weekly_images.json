@@ -1,28 +1,350 @@
 {
-  "chahye-science-d02-q4": ["assets/figures/chacha_sci/252005-0901_fig.jpg"],
-  "chahye-science-d03-q2": ["assets/figures/chacha_sci/252005-0533_fig.jpg"],
-  "chahye-science-d03-q5": ["assets/figures/chacha_sci/252005-0901_fig.jpg"],
-  "chahye-science-d04-q4": ["assets/figures/chacha_sci/252005-0924_fig.jpg"],
-  "chahye-science-d05-q1": ["assets/figures/chacha_sci/252005-0927_fig.jpg"],
-  "chahye-science-d06-q3": ["assets/figures/chacha_sci/252005-0694_fig.jpg"],
-  "chahye-science-d07-q2": ["assets/figures/chacha_sci/252005-0965_fig.jpg"],
-  "chahye-science-d07-q3": ["assets/figures/chacha_sci/252005-0700_fig.jpg"],
-  "chahye-science-d08-q4": ["assets/figures/chacha_weekly/moon_phases.jpg"],
-  "chahye-science-d09-q1": ["assets/figures/chacha_sci/252005-0655_fig.jpg"],
-  "chahye-science-d09-q4": ["assets/figures/chacha_sci/252005-0655_fig.jpg"],
-  "chahye-science-d11-q2": ["assets/figures/chacha_sci/252005-0630_fig.jpg"],
-  "chahye-science-d11-q4": ["assets/figures/chacha_sci/252005-0619_fig.jpg"],
-  "chahye-science-d12-q2": ["assets/figures/chacha_sci/252005-0534_fig.jpg"],
-  "chahye-science-d17-q3": ["assets/figures/chacha_sci/252005-0649_fig.jpg"],
-  "chahye-science-d18-q1": ["assets/figures/chacha_weekly/moon_phases.jpg"],
-  "chahye-science-d18-q3": ["assets/figures/chacha_weekly/moon_phases.jpg"],
-  "chahye-science-d18-q4": ["assets/figures/chacha_sci/252005-0703_fig.jpg"],
-  "chahye-science-d20-q1": ["assets/figures/chacha_sci/252005-0901_fig.jpg"],
-  "chahye-science-d21-q2": ["assets/figures/chacha_sci/252005-0630_fig.jpg"],
-  "chahye-science-d21-q3": ["assets/figures/chacha_weekly/moon_phases.jpg"],
-  "chahye-science-d21-q5": ["assets/figures/chacha_sci/252005-0655_fig.jpg"],
-  "chahye-social-d09-q3": ["assets/figures/chacha_soc/252004-0600_fig.jpg"],
-  "chahye-social-d10-q2": ["assets/figures/chacha_soc/252004-0646_fig.jpg"],
-  "chahye-social-d18-q2": ["assets/figures/chacha_soc/252004-0639_fig.jpg"],
-  "chahye-social-d19-q5": ["assets/figures/chacha_soc/252004-0519_fig.jpg"]
+  "chahye-science-d01-q1": [
+    "assets/figures/chacha_sci/252005-0549_fig.jpg"
+  ],
+  "chahye-science-d01-q2": [
+    "assets/figures/chacha_sci/252005-0549_fig.jpg"
+  ],
+  "chahye-science-d01-q3": [
+    "assets/figures/chacha_sci/252005-0549_fig.jpg"
+  ],
+  "chahye-science-d01-q4": [
+    "assets/figures/chacha_sci/252005-0549_fig.jpg"
+  ],
+  "chahye-science-d01-q5": [
+    "assets/figures/chacha_sci/252005-0549_fig.jpg"
+  ],
+  "chahye-science-d02-q1": [
+    "assets/figures/chacha_sci/252005-0534_fig.jpg"
+  ],
+  "chahye-science-d02-q2": [
+    "assets/figures/chacha_sci/252005-0901_fig.jpg"
+  ],
+  "chahye-science-d02-q3": [
+    "assets/figures/chacha_sci/252005-0534_fig.jpg"
+  ],
+  "chahye-science-d02-q4": [
+    "assets/figures/chacha_sci/252005-0901_fig.jpg"
+  ],
+  "chahye-science-d03-q2": [
+    "assets/figures/chacha_sci/252005-0533_fig.jpg"
+  ],
+  "chahye-science-d03-q3": [
+    "assets/figures/chacha_sci/252005-0534_fig.jpg"
+  ],
+  "chahye-science-d03-q4": [
+    "assets/figures/chacha_sci/252005-0549_fig.jpg"
+  ],
+  "chahye-science-d03-q5": [
+    "assets/figures/chacha_sci/252005-0901_fig.jpg"
+  ],
+  "chahye-science-d04-q1": [
+    "assets/figures/chacha_sci/252005-0924_fig.jpg"
+  ],
+  "chahye-science-d04-q2": [
+    "assets/figures/chacha_sci/252005-0927_fig.jpg"
+  ],
+  "chahye-science-d04-q3": [
+    "assets/figures/chacha_sci/252005-0926_fig.jpg"
+  ],
+  "chahye-science-d04-q4": [
+    "assets/figures/chacha_sci/252005-0924_fig.jpg"
+  ],
+  "chahye-science-d04-q5": [
+    "assets/figures/chacha_sci/252005-0549_fig.jpg"
+  ],
+  "chahye-science-d05-q1": [
+    "assets/figures/chacha_sci/252005-0927_fig.jpg"
+  ],
+  "chahye-science-d05-q3": [
+    "assets/figures/chacha_sci/252005-0534_fig.jpg"
+  ],
+  "chahye-science-d05-q5": [
+    "assets/figures/chacha_sci/252005-0926_fig.jpg"
+  ],
+  "chahye-science-d06-q1": [
+    "assets/figures/chacha_sci/252005-0630_fig.jpg"
+  ],
+  "chahye-science-d06-q3": [
+    "assets/figures/chacha_sci/252005-0694_fig.jpg"
+  ],
+  "chahye-science-d06-q4": [
+    "assets/figures/chacha_sci/252005-0953_fig.jpg"
+  ],
+  "chahye-science-d06-q5": [
+    "assets/figures/chacha_sci/252005-0953_fig.jpg"
+  ],
+  "chahye-science-d07-q1": [
+    "assets/figures/chacha_sci/252005-0649_fig.jpg"
+  ],
+  "chahye-science-d07-q2": [
+    "assets/figures/chacha_sci/252005-0965_fig.jpg"
+  ],
+  "chahye-science-d07-q3": [
+    "assets/figures/chacha_sci/252005-0700_fig.jpg"
+  ],
+  "chahye-science-d07-q4": [
+    "assets/figures/chacha_sci/252005-0651_fig.jpg"
+  ],
+  "chahye-science-d07-q5": [
+    "assets/figures/chacha_sci/252005-0649_fig.jpg"
+  ],
+  "chahye-science-d08-q2": [
+    "assets/figures/chacha_weekly/moon_phases.jpg"
+  ],
+  "chahye-science-d08-q4": [
+    "assets/figures/chacha_weekly/moon_phases.jpg"
+  ],
+  "chahye-science-d08-q5": [
+    "assets/figures/chacha_sci/252005-0651_fig.jpg"
+  ],
+  "chahye-science-d09-q1": [
+    "assets/figures/chacha_sci/252005-0655_fig.jpg"
+  ],
+  "chahye-science-d09-q2": [
+    "assets/figures/chacha_sci/252005-0655_fig.jpg"
+  ],
+  "chahye-science-d09-q3": [
+    "assets/figures/chacha_sci/252005-0655_fig.jpg"
+  ],
+  "chahye-science-d09-q4": [
+    "assets/figures/chacha_sci/252005-0655_fig.jpg"
+  ],
+  "chahye-science-d09-q5": [
+    "assets/figures/chacha_sci/252005-0655_fig.jpg"
+  ],
+  "chahye-science-d10-q1": [
+    "assets/figures/chacha_sci/252005-0924_fig.jpg"
+  ],
+  "chahye-science-d10-q2": [
+    "assets/figures/chacha_sci/252005-0534_fig.jpg"
+  ],
+  "chahye-science-d10-q3": [
+    "assets/figures/chacha_sci/252005-0533_fig.jpg"
+  ],
+  "chahye-science-d10-q5": [
+    "assets/figures/chacha_sci/252005-0533_fig.jpg"
+  ],
+  "chahye-science-d11-q1": [
+    "assets/figures/chacha_sci/252005-0655_fig.jpg"
+  ],
+  "chahye-science-d11-q2": [
+    "assets/figures/chacha_sci/252005-0630_fig.jpg"
+  ],
+  "chahye-science-d11-q3": [
+    "assets/figures/chacha_weekly/moon_phases.jpg"
+  ],
+  "chahye-science-d11-q4": [
+    "assets/figures/chacha_sci/252005-0619_fig.jpg"
+  ],
+  "chahye-science-d11-q5": [
+    "assets/figures/chacha_sci/252005-0624_fig.jpg"
+  ],
+  "chahye-science-d12-q1": [
+    "assets/figures/chacha_sci/252005-0924_fig.jpg"
+  ],
+  "chahye-science-d12-q2": [
+    "assets/figures/chacha_sci/252005-0534_fig.jpg"
+  ],
+  "chahye-science-d12-q4": [
+    "assets/figures/chacha_weekly/moon_phases.jpg"
+  ],
+  "chahye-science-d12-q5": [
+    "assets/figures/chacha_sci/252005-0533_fig.jpg"
+  ],
+  "chahye-science-d13-q2": [
+    "assets/figures/chacha_sci/252005-0549_fig.jpg"
+  ],
+  "chahye-science-d13-q3": [
+    "assets/figures/chacha_sci/252005-0549_fig.jpg"
+  ],
+  "chahye-science-d13-q5": [
+    "assets/figures/chacha_sci/252005-0549_fig.jpg"
+  ],
+  "chahye-science-d14-q1": [
+    "assets/figures/chacha_sci/252005-0901_fig.jpg"
+  ],
+  "chahye-science-d14-q2": [
+    "assets/figures/chacha_sci/252005-0534_fig.jpg"
+  ],
+  "chahye-science-d14-q4": [
+    "assets/figures/chacha_sci/252005-0533_fig.jpg"
+  ],
+  "chahye-science-d14-q5": [
+    "assets/figures/chacha_sci/252005-0534_fig.jpg"
+  ],
+  "chahye-science-d15-q1": [
+    "assets/figures/chacha_sci/252005-0927_fig.jpg"
+  ],
+  "chahye-science-d15-q2": [
+    "assets/figures/chacha_sci/252005-0927_fig.jpg"
+  ],
+  "chahye-science-d15-q3": [
+    "assets/figures/chacha_sci/252005-0926_fig.jpg"
+  ],
+  "chahye-science-d15-q4": [
+    "assets/figures/chacha_sci/252005-0924_fig.jpg"
+  ],
+  "chahye-science-d15-q5": [
+    "assets/figures/chacha_sci/252005-0927_fig.jpg"
+  ],
+  "chahye-science-d16-q1": [
+    "assets/figures/chacha_sci/252005-0622_fig.jpg"
+  ],
+  "chahye-science-d16-q3": [
+    "assets/figures/chacha_sci/252005-0630_fig.jpg"
+  ],
+  "chahye-science-d16-q4": [
+    "assets/figures/chacha_sci/252005-0953_fig.jpg"
+  ],
+  "chahye-science-d16-q5": [
+    "assets/figures/chacha_sci/252005-0953_fig.jpg"
+  ],
+  "chahye-science-d17-q1": [
+    "assets/figures/chacha_sci/252005-0649_fig.jpg"
+  ],
+  "chahye-science-d17-q2": [
+    "assets/figures/chacha_sci/252005-0651_fig.jpg"
+  ],
+  "chahye-science-d17-q3": [
+    "assets/figures/chacha_sci/252005-0649_fig.jpg"
+  ],
+  "chahye-science-d17-q4": [
+    "assets/figures/chacha_sci/252005-0651_fig.jpg"
+  ],
+  "chahye-science-d17-q5": [
+    "assets/figures/chacha_sci/252005-0651_fig.jpg"
+  ],
+  "chahye-science-d18-q1": [
+    "assets/figures/chacha_weekly/moon_phases.jpg"
+  ],
+  "chahye-science-d18-q2": [
+    "assets/figures/chacha_sci/252005-0655_fig.jpg"
+  ],
+  "chahye-science-d18-q3": [
+    "assets/figures/chacha_weekly/moon_phases.jpg"
+  ],
+  "chahye-science-d18-q4": [
+    "assets/figures/chacha_sci/252005-0703_fig.jpg"
+  ],
+  "chahye-science-d18-q5": [
+    "assets/figures/chacha_weekly/moon_phases.jpg"
+  ],
+  "chahye-science-d19-q1": [
+    "assets/figures/chacha_sci/252005-0924_fig.jpg"
+  ],
+  "chahye-science-d19-q2": [
+    "assets/figures/chacha_sci/252005-0924_fig.jpg"
+  ],
+  "chahye-science-d19-q3": [
+    "assets/figures/chacha_sci/252005-0694_fig.jpg"
+  ],
+  "chahye-science-d19-q4": [
+    "assets/figures/chacha_sci/252005-0651_fig.jpg"
+  ],
+  "chahye-science-d19-q5": [
+    "assets/figures/chacha_sci/252005-0533_fig.jpg"
+  ],
+  "chahye-science-d20-q1": [
+    "assets/figures/chacha_sci/252005-0901_fig.jpg"
+  ],
+  "chahye-science-d20-q2": [
+    "assets/figures/chacha_sci/252005-0655_fig.jpg"
+  ],
+  "chahye-science-d20-q3": [
+    "assets/figures/chacha_sci/252005-0533_fig.jpg"
+  ],
+  "chahye-science-d20-q4": [
+    "assets/figures/chacha_sci/252005-0649_fig.jpg"
+  ],
+  "chahye-science-d20-q5": [
+    "assets/figures/chacha_sci/252005-0624_fig.jpg"
+  ],
+  "chahye-science-d21-q1": [
+    "assets/figures/chacha_sci/252005-0901_fig.jpg"
+  ],
+  "chahye-science-d21-q2": [
+    "assets/figures/chacha_sci/252005-0630_fig.jpg"
+  ],
+  "chahye-science-d21-q3": [
+    "assets/figures/chacha_weekly/moon_phases.jpg"
+  ],
+  "chahye-science-d21-q4": [
+    "assets/figures/chacha_sci/252005-0924_fig.jpg"
+  ],
+  "chahye-science-d21-q5": [
+    "assets/figures/chacha_sci/252005-0655_fig.jpg"
+  ],
+  "chahye-social-d05-q1": [
+    "assets/figures/chacha_soc/252004-0519_fig.jpg"
+  ],
+  "chahye-social-d05-q2": [
+    "assets/figures/chacha_soc/252004-0519_fig.jpg"
+  ],
+  "chahye-social-d05-q4": [
+    "assets/figures/chacha_soc/252004-0519_fig.jpg"
+  ],
+  "chahye-social-d05-q5": [
+    "assets/figures/chacha_soc/252004-0519_fig.jpg"
+  ],
+  "chahye-social-d08-q1": [
+    "assets/figures/chacha_soc/252004-0652_fig.jpg"
+  ],
+  "chahye-social-d08-q4": [
+    "assets/figures/chacha_soc/252004-0652_fig.jpg"
+  ],
+  "chahye-social-d09-q3": [
+    "assets/figures/chacha_soc/252004-0600_fig.jpg"
+  ],
+  "chahye-social-d10-q2": [
+    "assets/figures/chacha_soc/252004-0646_fig.jpg"
+  ],
+  "chahye-social-d10-q5": [
+    "assets/figures/chacha_soc/252004-0646_fig.jpg"
+  ],
+  "chahye-social-d11-q4": [
+    "assets/figures/chacha_soc/252004-0652_fig.jpg"
+  ],
+  "chahye-social-d12-q1": [
+    "assets/figures/chacha_soc/252004-0652_fig.jpg"
+  ],
+  "chahye-social-d12-q2": [
+    "assets/figures/chacha_soc/252004-0519_fig.jpg"
+  ],
+  "chahye-social-d15-q1": [
+    "assets/figures/chacha_soc/252004-0519_fig.jpg"
+  ],
+  "chahye-social-d15-q3": [
+    "assets/figures/chacha_soc/252004-0519_fig.jpg"
+  ],
+  "chahye-social-d16-q3": [
+    "assets/figures/chacha_soc/252004-0652_fig.jpg"
+  ],
+  "chahye-social-d16-q4": [
+    "assets/figures/chacha_soc/252004-0652_fig.jpg"
+  ],
+  "chahye-social-d17-q4": [
+    "assets/figures/chacha_soc/252004-0600_fig.jpg"
+  ],
+  "chahye-social-d18-q2": [
+    "assets/figures/chacha_soc/252004-0639_fig.jpg"
+  ],
+  "chahye-social-d19-q3": [
+    "assets/figures/chacha_soc/252004-0646_fig.jpg"
+  ],
+  "chahye-social-d19-q4": [
+    "assets/figures/chacha_soc/252004-0652_fig.jpg"
+  ],
+  "chahye-social-d19-q5": [
+    "assets/figures/chacha_soc/252004-0519_fig.jpg"
+  ],
+  "chahye-social-d21-q2": [
+    "assets/figures/chacha_soc/252004-0519_fig.jpg"
+  ],
+  "chahye-social-d21-q4": [
+    "assets/figures/chacha_soc/252004-0652_fig.jpg"
+  ],
+  "chahye-social-d21-q5": [
+    "assets/figures/chacha_soc/252004-0519_fig.jpg"
+  ]
 }
