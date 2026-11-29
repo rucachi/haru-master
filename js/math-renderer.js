@@ -272,15 +272,21 @@ export function loadKatex() {
 
 function formatInlineNumberedItems(text) {
   return text
+    .replace(/([.?!])[ \t]*>[ \t]+(?=[ㄱ-ㅎ①-⑤])/gu, "$1\n\n")
     .split(/\r?\n/u)
     .map((line) => {
-      if (!/:\s*\(1\)\s/u.test(line) || !/\(2\)\s/u.test(line)) {
-        return line;
+      let formatted = line;
+      if (/:\s*\(1\)\s/u.test(formatted) && /\(2\)\s/u.test(formatted)) {
+        formatted = formatted
+          .replace(/:\s*(?=\(1\)\s)/u, ":\n")
+          .replace(/,\s*(?=\([2-9]\)\s)/gu, "\n")
+          .replace(/[ \t]+(?=\([2-9]\)\s)/gu, "\n");
+      } else if (/^\s*(?:[-*+]\s*)?\(1\)/u.test(formatted) && /\(2\)/u.test(formatted)) {
+        formatted = formatted.replace(/\s*[,/]\s*(?=\([2-9]\))/gu, "\n");
+      } else if (/^\s*(?:[-*+]\s*)?1\)/u.test(formatted) && /\/\s*2\)/u.test(formatted)) {
+        formatted = formatted.replace(/\s*\/\s*(?=[2-9]\))/gu, "\n");
       }
-      return line
-        .replace(/:\s*(?=\(1\)\s)/u, ":\n")
-        .replace(/,\s*(?=\([2-9]\)\s)/gu, "\n")
-        .replace(/[ \t]+(?=\([2-9]\)\s)/gu, "\n");
+      return formatted;
     })
     .join("\n");
 }

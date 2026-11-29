@@ -1,5 +1,5 @@
 import { loadStudentData } from "./data-service.js";
-import { loadKatex, renderMathText, renderSharedStimuli } from "./math-renderer.js";
+import { loadKatex, renderMathText, renderSharedStimuli } from "./math-renderer.js?v=20261129c";
 import { preparePracticeQuestions } from "./practice-question.js";
 import { watchFirebaseSession } from "./firebase-sync.js";
 import {
