@@ -270,7 +270,23 @@ export function loadKatex() {
   return katexPromise;
 }
 
-function renderMathSegment(container, source, katex) {
+function formatInlineNumberedItems(text) {
+  return text
+    .split(/\r?\n/u)
+    .map((line) => {
+      if (!/:\s*\(1\)\s/u.test(line) || !/\(2\)\s/u.test(line)) {
+        return line;
+      }
+      return line
+        .replace(/:\s*(?=\(1\)\s)/u, ":\n")
+        .replace(/,\s*(?=\([2-9]\)\s)/gu, "\n")
+        .replace(/[ \t]+(?=\([2-9]\)\s)/gu, "\n");
+    })
+    .join("\n");
+}
+
+function renderMathSegment(container, rawSource, katex) {
+  const source = formatInlineNumberedItems(rawSource);
   let cursor = 0;
   let errors = 0;
 

@@ -77,7 +77,7 @@ h2 { letter-spacing: -.03em; }
 .worksheet-section { margin-top: 42px; }
 .section-heading { align-items: flex-end; margin-bottom: 18px; }
 .section-heading h2 { margin: 0; font-size: 24px; }
-.pill { display: inline-flex; align-items: center; padding: 7px 11px; border-radius: 999px; background: #f0efff; color: var(--primary-dark); font-size: 11px; font-weight: 700; }
+.pill { display: inline-flex; align-items: center; flex-shrink: 0; white-space: nowrap; padding: 7px 11px; border-radius: 999px; background: #f0efff; color: var(--primary-dark); font-size: 11px; font-weight: 700; }
 .worksheet-list { display: grid; gap: 14px; }
 .worksheet-card { display: grid; grid-template-columns: 72px 1fr auto; gap: 18px; align-items: center; padding: 20px 22px; }
 .task-time { display: grid; width: 66px; height: 66px; align-content: center; justify-items: center; border-radius: 18px; background: #f1f0ff; color: var(--primary); }
@@ -108,8 +108,10 @@ h2 { letter-spacing: -.03em; }
 .study-counter span { padding: 10px 12px; border-radius: 10px; background: white; }
 .study-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 18px; align-items: start; }
 .question-card { padding: clamp(20px, 4vw, 34px); }
-.question-card h2 { margin: 20px 0 14px; font-size: 21px; line-height: 1.5; }
-.question-body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 15px; line-height: 1.9; color: #383b50; }
+.question-topline { gap: 14px; }
+.question-topline .muted { font-size: 13px; line-height: 1.45; }
+.question-card h2 { margin: 20px 0 14px; font-size: 21px; line-height: 1.5; word-break: keep-all; }
+.question-body { margin: 0; white-space: pre-wrap; word-break: keep-all; overflow-wrap: break-word; font: inherit; font-size: 15px; line-height: 1.9; color: #383b50; }
 .math-inline { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; white-space: nowrap; }
 .math-display { max-width: 100%; overflow-x: auto; }
 .math-render-failed { color: #a6443b; white-space: pre-wrap; }
