@@ -1,7 +1,7 @@
 import { loadStudentData } from "./data-service.js";
 import { createDailyPlan } from "./daily-plan.js";
 import { watchFirebaseSession } from "./firebase-sync.js";
-import { loadKatex, renderMathText, renderSharedStimuli } from "./math-renderer.js?v=20261129c";
+import { loadKatex, renderMathText, renderSharedStimuli } from "./math-renderer.js?v=20261129d";
 import { preparePracticeQuestions } from "./practice-question.js";
 import {
   finishTaskSession,

@@ -389,9 +389,85 @@ function isSeparatorCells(cells) {
   return cells.length > 0 && cells.every((c) => /^:?-{2,}:?$/u.test(c.trim()));
 }
 
-export function renderMathText(container, source, katex) {
-  container.replaceChildren();
-  const str = String(source || "");
+const SAFE_SVG_TAGS = new Set([
+  "svg", "g", "line", "path", "circle", "rect", "ellipse",
+  "polygon", "polyline", "text", "tspan", "defs", "marker",
+]);
+
+function sanitizeSvgNode(node, doc) {
+  if (node.nodeType === 3) {
+    return doc.createTextNode(node.nodeValue || "");
+  }
+  if (node.nodeType !== 1) return null;
+  const tag = node.localName.toLowerCase();
+  if (!SAFE_SVG_TAGS.has(tag)) return null;
+  const clean = doc.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const attr of Array.from(node.attributes)) {
+    const name = attr.name.toLowerCase();
+    if (name.startsWith("on") || /^\s*javascript:/i.test(attr.value)) continue;
+    clean.setAttribute(attr.name, attr.value);
+  }
+  for (const child of Array.from(node.childNodes)) {
+    const cleanChild = sanitizeSvgNode(child, doc);
+    if (cleanChild) clean.append(cleanChild);
+  }
+  return clean;
+}
+
+function renderEmbeddedSvg(container, svgMarkup) {
+  if (typeof DOMParser === "undefined") {
+    container.append(document.createTextNode(svgMarkup));
+    return;
+  }
+  const stripped = svgMarkup.replace(/<!--[\s\S]*?-->/gu, "");
+  const parsed = new DOMParser().parseFromString(stripped, "image/svg+xml");
+  const svgEl = parsed.documentElement;
+  if (!svgEl || svgEl.localName.toLowerCase() !== "svg" || parsed.querySelector("parsererror")) {
+    container.append(document.createTextNode(svgMarkup));
+    return;
+  }
+  const cleanSvg = sanitizeSvgNode(svgEl, document);
+  if (!cleanSvg) return;
+  const wrap = document.createElement("div");
+  wrap.className = "question-svg";
+  wrap.append(cleanSvg);
+  container.append(wrap);
+}
+
+function renderEmbeddedHtmlTable(container, tableMarkup, katex) {
+  if (typeof DOMParser === "undefined") {
+    container.append(document.createTextNode(tableMarkup));
+    return 0;
+  }
+  const parsed = new DOMParser().parseFromString(tableMarkup, "text/html");
+  const sourceTable = parsed.querySelector("table");
+  if (!sourceTable) {
+    container.append(document.createTextNode(tableMarkup));
+    return 0;
+  }
+  let errors = 0;
+  const table = document.createElement("table");
+  table.className = "question-table";
+  for (const sourceRow of sourceTable.querySelectorAll("tr")) {
+    const tr = document.createElement("tr");
+    for (const sourceCell of sourceRow.children) {
+      const tag = sourceCell.tagName.toLowerCase();
+      if (tag !== "th" && tag !== "td") continue;
+      const cell = document.createElement(tag);
+      for (const spanAttr of ["colspan", "rowspan"]) {
+        const val = sourceCell.getAttribute(spanAttr);
+        if (val && /^\d+$/.test(val)) cell.setAttribute(spanAttr, val);
+      }
+      errors += renderMathSegment(cell, sourceCell.textContent || "", katex);
+      tr.append(cell);
+    }
+    if (tr.children.length) table.append(tr);
+  }
+  container.append(table);
+  return errors;
+}
+
+function renderTextOrMarkdownTables(container, str, katex) {
   if (!document.createElement || !str.includes("|")) {
     return renderMathSegment(container, str, katex);
   }
@@ -438,6 +514,36 @@ export function renderMathText(container, source, katex) {
     index += 1;
   }
   flushTextBuffer();
+  return errors;
+}
+
+export function renderMathText(container, source, katex) {
+  container.replaceChildren();
+  const str = String(source || "");
+  const embedPattern = /<svg\b[\s\S]*?<\/svg>|<table\b[\s\S]*?<\/table>/giu;
+  if (!document.createElement || !embedPattern.test(str)) {
+    return renderTextOrMarkdownTables(container, str, katex);
+  }
+
+  embedPattern.lastIndex = 0;
+  let errors = 0;
+  let cursor = 0;
+  let match;
+  while ((match = embedPattern.exec(str)) !== null) {
+    if (match.index > cursor) {
+      errors += renderTextOrMarkdownTables(container, str.slice(cursor, match.index), katex);
+    }
+    const block = match[0];
+    if (/^<svg\b/iu.test(block)) {
+      renderEmbeddedSvg(container, block);
+    } else {
+      errors += renderEmbeddedHtmlTable(container, block, katex);
+    }
+    cursor = match.index + block.length;
+  }
+  if (cursor < str.length) {
+    errors += renderTextOrMarkdownTables(container, str.slice(cursor), katex);
+  }
   return errors;
 }
 
