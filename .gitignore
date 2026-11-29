@@ -10,6 +10,9 @@ firebase-debug.log
 firestore-debug.log
 storage-debug.log
 
+# Generated private question datasets
+/build/private-data/
+
 # Local tooling
 node_modules/
 __pycache__/
