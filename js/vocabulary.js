@@ -64,7 +64,11 @@ const el = {
 };
 
 let allWords = [];
-let activeStudent = localStorage.getItem("harumaster.active-student") || "chahye";
+const urlStudent = new URLSearchParams(location.search).get("student");
+let activeStudent = (urlStudent === "chahye" || urlStudent === "nakyeong")
+  ? urlStudent
+  : (localStorage.getItem("harumaster.active-student") || "chahye");
+localStorage.setItem("harumaster.active-student", activeStudent);
 let studentState = getStudentState(activeStudent);
 let activeTab = "study";
 let deckFilter = "today";

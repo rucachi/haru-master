@@ -20,6 +20,10 @@ const elements = {
   progressLabel: document.querySelector("#progress-label"),
   progressBar: document.querySelector("#progress-bar"),
   progressCaption: document.querySelector("#progress-caption"),
+  vocabPill: document.querySelector("#vocab-home-pill"),
+  vocabDesc: document.querySelector("#vocab-home-desc"),
+  vocabBadges: document.querySelector("#vocab-home-badges"),
+  vocabLink: document.querySelector("#vocab-home-link"),
 };
 
 let activeStudent = localStorage.getItem("harumaster.active-student") || "chahye";
@@ -124,9 +128,52 @@ function syncWeeklySelector(dataset, plan) {
   }
 }
 
+function renderVocabCard(date) {
+  if (!elements.vocabLink) return;
+  elements.vocabLink.href = `vocabulary.html?student=${encodeURIComponent(activeStudent)}`;
+
+  let state = null;
+  try {
+    const all = JSON.parse(localStorage.getItem("harumaster.vocab.v1") || "{}");
+    state = all && typeof all === "object" ? all[activeStudent] : null;
+  } catch {
+    state = null;
+  }
+
+  const settings = state?.settings || { rangeStart: 1, rangeEnd: 1800, dailyGoal: 30 };
+  const rangeStart = settings.rangeStart || 1;
+  const rangeEnd = settings.rangeEnd || 1800;
+  const dailyGoal = settings.dailyGoal || 30;
+  const studiedToday = Array.isArray(state?.dailyStudied?.[date]) ? state.dailyStudied[date].length : 0;
+  const progressValues = Object.values(state?.progress || {});
+  const dueCount = progressValues.filter((p) => p?.nextReviewDate && String(p.nextReviewDate) <= date).length;
+  const unknownCount = progressValues.filter((p) => p?.isUnknown).length;
+
+  elements.vocabPill.textContent = dueCount > 0
+    ? `오늘 ${studiedToday} / ${dailyGoal}개 · 복습 예정 ${dueCount}개`
+    : `오늘 ${studiedToday} / ${dailyGoal}개 · 1,800단어`;
+  elements.vocabDesc.textContent =
+    `${studentLabels[activeStudent].name} 학습 구간 #${rangeStart}~#${rangeEnd} · 영어→뜻, 뜻→영어, 예문 빈칸 회상과 1·3·7·14일 복습`;
+
+  elements.vocabBadges.replaceChildren();
+  const labels = [
+    `구간 #${rangeStart}~#${rangeEnd}`,
+    `오늘 ${studiedToday} / ${dailyGoal}개`,
+    ...(dueCount > 0 ? [`복습 예정 ${dueCount}개`] : []),
+    ...(unknownCount > 0 ? [`모름 ${unknownCount}개`] : []),
+  ];
+  for (const label of labels) {
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = label;
+    elements.vocabBadges.append(tag);
+  }
+}
+
 async function render() {
   elements.error.hidden = true;
   const date = elements.date.value || localDateString();
+  renderVocabCard(date);
   const profile = studentLabels[activeStudent];
   elements.examTitle.textContent = `${profile.name} · ${profile.exam}`;
   const days = examDaysRemaining(activeStudent, new Date(`${date}T00:00:00`));
