@@ -70,7 +70,78 @@ const el = {
   padGuides: document.querySelector("#pad-guides"),
   padUndo: document.querySelector("#pad-undo"),
   padClear: document.querySelector("#pad-clear"),
+  reviewSelect: document.querySelector("#vocab-review-select"),
 };
+
+const REVIEW_UNIT_SIZE = 30;
+let reviewKey = "";
+let reviewOptionsSignature = "";
+
+function formatDateLabel(dateKey) {
+  const [y, m, d] = dateKey.split("-").map(Number);
+  const weekday = ["일", "월", "화", "수", "목", "금", "토"][new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return `${m}월 ${d}일 (${weekday})`;
+}
+
+function getReviewWords(key) {
+  if (key.startsWith("date:")) {
+    const ids = new Set(studentState.dailyStudied[key.slice(5)] || []);
+    return allWords.filter((w) => ids.has(w.id));
+  }
+  if (key.startsWith("unit:")) {
+    const unit = Number(key.slice(5));
+    const start = (unit - 1) * REVIEW_UNIT_SIZE + 1;
+    const end = unit * REVIEW_UNIT_SIZE;
+    return allWords.filter((w) => w.sourceNumber >= start && w.sourceNumber <= end);
+  }
+  return [];
+}
+
+function syncReviewOptions() {
+  if (!el.reviewSelect || !allWords.length) return;
+  const dates = Object.keys(studentState.dailyStudied || {})
+    .filter((d) => Array.isArray(studentState.dailyStudied[d]) && studentState.dailyStudied[d].length)
+    .sort()
+    .reverse();
+  const signature = `${activeStudent}|${dates.map((d) => `${d}:${studentState.dailyStudied[d].length}`).join(",")}`;
+  if (signature !== reviewOptionsSignature) {
+    reviewOptionsSignature = signature;
+    el.reviewSelect.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "— 단원 또는 날짜를 골라 다시 복습 —";
+    el.reviewSelect.append(placeholder);
+
+    if (dates.length) {
+      const dateGroup = document.createElement("optgroup");
+      dateGroup.label = "학습한 날짜별";
+      for (const d of dates) {
+        const option = document.createElement("option");
+        option.value = `date:${d}`;
+        option.textContent = `${formatDateLabel(d)} · ${studentState.dailyStudied[d].length}단어`;
+        dateGroup.append(option);
+      }
+      el.reviewSelect.append(dateGroup);
+    }
+
+    const unitGroup = document.createElement("optgroup");
+    unitGroup.label = `단원별 (${REVIEW_UNIT_SIZE}단어씩)`;
+    const maxNumber = allWords.reduce((max, w) => Math.max(max, w.sourceNumber), 0);
+    const unitCount = Math.ceil(maxNumber / REVIEW_UNIT_SIZE);
+    for (let unit = 1; unit <= unitCount; unit += 1) {
+      const start = (unit - 1) * REVIEW_UNIT_SIZE + 1;
+      const end = Math.min(unit * REVIEW_UNIT_SIZE, maxNumber);
+      const studied = allWords.filter((w) => w.sourceNumber >= start && w.sourceNumber <= end
+        && studentState.progress[w.id]?.lastStudiedDate).length;
+      const option = document.createElement("option");
+      option.value = `unit:${unit}`;
+      option.textContent = `${unit}단원 · #${start}~#${end}${studied ? ` (학습 ${studied})` : ""}`;
+      unitGroup.append(option);
+    }
+    el.reviewSelect.append(unitGroup);
+  }
+  el.reviewSelect.value = deckFilter === "review" ? reviewKey : "";
+}
 
 const scratchpad = el.padCanvas ? createVocabScratchpad(el.padCanvas) : null;
 let padPenOnly = false;
@@ -103,13 +174,15 @@ function todayKey() {
 
 function rebuildDeck(resetIndex = true) {
   const { settings, progress } = studentState;
-  deck = buildStudyDeck(allWords, progress, {
-    filter: deckFilter,
-    rangeStart: settings.rangeStart,
-    rangeEnd: settings.rangeEnd,
-    dailyGoal: settings.dailyGoal,
-    todayDate: todayKey(),
-  });
+  deck = deckFilter === "review"
+    ? getReviewWords(reviewKey)
+    : buildStudyDeck(allWords, progress, {
+      filter: deckFilter,
+      rangeStart: settings.rangeStart,
+      rangeEnd: settings.rangeEnd,
+      dailyGoal: settings.dailyGoal,
+      todayDate: todayKey(),
+    });
   if (resetIndex || currentIndex >= deck.length) {
     currentIndex = 0;
   }
@@ -154,6 +227,7 @@ function renderSummary() {
 
   const percent = settings.dailyGoal ? Math.min(100, Math.round((studiedToday / settings.dailyGoal) * 100)) : 0;
   el.progressBar.style.width = `${percent}%`;
+  syncReviewOptions();
 }
 
 function escapeHtml(text) {
@@ -211,10 +285,17 @@ function renderCard() {
         <p class="eyebrow">SESSION COMPLETE</p>
         <h3>이번 세트를 완료했어요!</h3>
         <p class="muted">오늘 학습한 단어: ${studiedToday}개</p>
-        <button id="vocab-next-set" class="button button-primary" type="button">다음 세트 이어서 학습</button>
+        <button id="vocab-next-set" class="button button-primary" type="button">${deckFilter === "review" ? "이 복습 세트 한 번 더" : "다음 세트 이어서 학습"}</button>
       </div>
     `;
     el.card.querySelector("#vocab-next-set")?.addEventListener("click", () => {
+      if (deckFilter === "review") {
+        currentIndex = 0;
+        sessionCompleted = false;
+        resetCardState();
+        renderCard();
+        return;
+      }
       rebuildDeck(true);
       renderCard();
     });
@@ -585,10 +666,24 @@ for (const btn of document.querySelectorAll("[data-mode]")) {
 for (const btn of document.querySelectorAll("[data-deck]")) {
   btn.addEventListener("click", () => {
     deckFilter = btn.dataset.deck;
+    reviewKey = "";
     rebuildDeck(true);
     renderCard();
   });
 }
+
+el.reviewSelect?.addEventListener("change", () => {
+  const value = el.reviewSelect.value;
+  if (!value) {
+    deckFilter = "today";
+    reviewKey = "";
+  } else {
+    deckFilter = "review";
+    reviewKey = value;
+  }
+  rebuildDeck(true);
+  renderCard();
+});
 
 for (const btn of document.querySelectorAll("[data-browse]")) {
   btn.addEventListener("click", () => {

@@ -355,6 +355,9 @@ h2 { letter-spacing: -.03em; }
 .vocab-tab.is-active { border-color: var(--primary); background: var(--primary); color: white; }
 .vocab-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .vocab-chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.vocab-review-picker { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+.vocab-review-picker label { color: var(--primary-dark); font-size: 12px; font-weight: 800; }
+.vocab-review-picker select { flex: 1; min-width: 220px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); font: inherit; font-size: 13px; }
 .vocab-chip { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--muted); font-size: 12px; font-weight: 700; }
 .vocab-chip.is-active { border-color: var(--primary); background: #f0efff; color: var(--primary-dark); }
 .vocab-progress-track { margin-bottom: 16px; }

@@ -39,6 +39,73 @@ export function examDaysRemaining(studentId, today = new Date()) {
   return Math.max(0, Math.ceil((target - current) / 86400000));
 }
 
+function addDays(dateString, days) {
+  const [y, m, d] = dateString.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+}
+
+function formatKoreanDate(dateString) {
+  const [y, m, d] = dateString.split("-").map(Number);
+  const weekday = ["일", "월", "화", "수", "목", "금", "토"][new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return `${m}월 ${d}일 (${weekday})`;
+}
+
+/**
+ * Extends a finished weekly schedule with review days up to the day before the exam.
+ * Sundays are skipped like the original schedule; original days are spread evenly.
+ */
+export function buildExtendedSchedule(dataset) {
+  const base = Array.isArray(dataset?.weeklySchedule) ? dataset.weeklySchedule : [];
+  if (!base.length) return [];
+  const examDate = DEFAULT_EXAM_DATES[dataset.studentId];
+  if (!examDate) return base;
+  const lastDate = base[base.length - 1].date;
+  const reviewDates = [];
+  for (let cursor = addDays(lastDate, 1); cursor < examDate; cursor = addDays(cursor, 1)) {
+    const [y, m, d] = cursor.split("-").map(Number);
+    if (new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 0) continue;
+    reviewDates.push(cursor);
+  }
+  if (!reviewDates.length) return base;
+
+  const originalDays = base.map((entry) => entry.day);
+  const lastReviewIndex = reviewDates.length - 1;
+  // Reserve the final review date for a full wrap-up when there is room.
+  const spreadCount = reviewDates.length >= 3 ? reviewDates.length - 1 : reviewDates.length;
+  const reviewEntries = reviewDates.map((date, index) => {
+    let reviewDays;
+    let title;
+    if (index < spreadCount) {
+      reviewDays = originalDays.filter((_, dayIndex) =>
+        Math.floor((dayIndex * spreadCount) / originalDays.length) === index);
+      title = `${reviewDays[0]}~${reviewDays[reviewDays.length - 1]}일차 복습`;
+      if (reviewDays.length === 1) title = `${reviewDays[0]}일차 복습`;
+    } else {
+      reviewDays = [...originalDays];
+      title = "시험 전 총정리";
+    }
+    return {
+      week: "review",
+      day: `review-${index + 1}`,
+      date,
+      isReview: true,
+      isFinal: index === lastReviewIndex && index >= spreadCount,
+      reviewDays,
+      label: `복습 ${index + 1}일차 · ${title} (${formatKoreanDate(date)})`,
+    };
+  });
+  return [...base, ...reviewEntries];
+}
+
+function pickEvenly(items, count) {
+  if (items.length <= count) return items;
+  const picked = [];
+  for (let i = 0; i < count; i += 1) {
+    picked.push(items[Math.floor((i * items.length) / count)]);
+  }
+  return picked;
+}
+
 export function resolveWeeklyScheduleEntry(schedule, dateString) {
   if (!Array.isArray(schedule) || !schedule.length) return null;
   const exact = schedule.find((entry) => entry.date === dateString);
@@ -56,25 +123,37 @@ export function createDailyPlan(dataset, dateString) {
   }
 
   if (Array.isArray(dataset.weeklySchedule) && dataset.weeklySchedule.length > 0) {
-    const entry = resolveWeeklyScheduleEntry(dataset.weeklySchedule, dateString);
+    const schedule = buildExtendedSchedule(dataset);
+    const entry = resolveWeeklyScheduleEntry(schedule, dateString);
     const baseMinutes = Math.floor(DAILY_MINUTES / availableSubjects.length);
     const extraMinutes = DAILY_MINUTES % availableSubjects.length;
     const tasks = [];
 
     for (let slot = 0; slot < availableSubjects.length; slot += 1) {
       const subject = availableSubjects[slot];
-      const dayQuestions = subject.questions.filter((q) => q.day === entry.day);
+      let dayQuestions;
+      if (entry.isReview) {
+        const pool = subject.questions.filter((q) => entry.reviewDays.includes(q.day));
+        dayQuestions = entry.isFinal ? pickEvenly(pool, 15) : pool;
+      } else {
+        dayQuestions = subject.questions.filter((q) => q.day === entry.day);
+      }
       if (!dayQuestions.length) continue;
       const minutes = baseMinutes + (slot < extraMinutes ? 1 : 0);
+      const reviewScope = entry.isReview
+        ? (entry.isFinal
+          ? "1~21일차 전체에서 고르게 뽑은 시험 전 총정리"
+          : `${entry.reviewDays.join("·")}일차 문제 다시 풀기`)
+        : "";
       tasks.push({
-        id: `${subject.id}-day-${entry.day}`,
+        id: entry.isReview ? `${subject.id}-${entry.day}` : `${subject.id}-day-${entry.day}`,
         subjectId: subject.id,
         subjectName: subject.name,
         minutes,
         day: entry.day,
         week: entry.week,
         dayLabel: entry.label,
-        scope: dayQuestions[0]?.scope || "",
+        scope: reviewScope || dayQuestions[0]?.scope || "",
         questions: dayQuestions,
       });
     }
