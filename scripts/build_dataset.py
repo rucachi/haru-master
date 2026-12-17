@@ -671,6 +671,88 @@ def parse_chahye_weekly_worksheets(weekly_dir: Path) -> tuple[list[dict[str, Any
     return subjects, weekly_schedule
 
 
+def parse_vocabulary(source_path: Path) -> dict[str, Any]:
+    """Parse word_full.md into 1,800 validated vocabulary + example entries."""
+    lines = source_path.read_text(encoding="utf-8").splitlines()
+    in_examples = False
+    words: dict[int, tuple[str, str]] = {}
+    examples: dict[int, tuple[str, str, str]] = {}
+    errors: list[str] = []
+
+    for line_no, raw_line in enumerate(lines, start=1):
+        line = raw_line.strip()
+        if line.startswith("## 예문과 해석"):
+            in_examples = True
+            continue
+        if not line.startswith("|"):
+            continue
+        parts = [part.strip() for part in line.strip("|").split("|")]
+        if not parts or not parts[0].isdigit():
+            continue
+        num = int(parts[0])
+        if not in_examples:
+            if len(parts) != 3:
+                errors.append(f"Line {line_no} (#{num}): expected 3 columns, got {len(parts)}")
+                continue
+            if num in words:
+                errors.append(f"Line {line_no} (#{num}): duplicate vocabulary number")
+                continue
+            word, meaning = parts[1], parts[2]
+            if not word or not meaning:
+                errors.append(f"Line {line_no} (#{num}): empty word or meaning")
+                continue
+            words[num] = (word, meaning)
+        else:
+            if len(parts) != 4:
+                errors.append(f"Line {line_no} (#{num}): expected 4 columns, got {len(parts)}")
+                continue
+            if num in examples:
+                errors.append(f"Line {line_no} (#{num}): duplicate example number")
+                continue
+            word, example, translation = parts[1], parts[2], parts[3]
+            if not word or not example or not translation:
+                errors.append(f"Line {line_no} (#{num}): empty example field")
+                continue
+            examples[num] = (word, example, translation)
+
+    for num in range(1, 1801):
+        if num not in words:
+            errors.append(f"#{num}: missing from vocabulary table")
+        if num not in examples:
+            errors.append(f"#{num}: missing from example table")
+        if num in words and num in examples and words[num][0] != examples[num][0]:
+            errors.append(
+                f"#{num}: word mismatch ('{words[num][0]}' vs '{examples[num][0]}')"
+            )
+
+    extra_words = sorted(set(words.keys()) - set(range(1, 1801)))
+    extra_examples = sorted(set(examples.keys()) - set(range(1, 1801)))
+    if extra_words:
+        errors.append(f"Unexpected vocabulary numbers outside 1..1800: {extra_words[:10]}")
+    if extra_examples:
+        errors.append(f"Unexpected example numbers outside 1..1800: {extra_examples[:10]}")
+
+    if errors:
+        raise ValueError("Vocabulary validation failed:\n" + "\n".join(errors[:30]))
+
+    entries = [
+        {
+            "id": f"word-{num:04d}",
+            "sourceNumber": num,
+            "word": words[num][0],
+            "meaning": words[num][1],
+            "example": examples[num][1],
+            "exampleTranslation": examples[num][2],
+        }
+        for num in range(1, 1801)
+    ]
+    return {
+        "source": source_path.name,
+        "count": len(entries),
+        "words": entries,
+    }
+
+
 def build() -> dict[str, int]:
     manifests = load_manifests()
     OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -748,6 +830,17 @@ def build() -> dict[str, int]:
         )
         counts[student_id] = sum(len(subject["questions"]) for subject in merged.values())
         print(f"{output_path.relative_to(ROOT)}: {counts[student_id]} questions")
+
+    vocab_source = ROOT / "word_full.md"
+    if vocab_source.exists():
+        vocab_dataset = parse_vocabulary(vocab_source)
+        vocab_output = OUTPUT / "vocabulary.json"
+        vocab_output.write_text(
+            json.dumps(vocab_dataset, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        counts["vocabulary"] = vocab_dataset["count"]
+        print(f"{vocab_output.relative_to(ROOT)}: {counts['vocabulary']} words")
     return counts
 
 

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>영어 단어 학습 | 하루마스터</title>
+  <link rel="stylesheet" href="css/common.css?v=20261217a">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">H</span> 하루마스터</a>
+    <nav class="topbar-links">
+      <a href="index.html">오늘의 학습</a>
+      <a href="practice.html">문제은행 풀기</a>
+      <a href="dashboard.html">아빠 대시보드</a>
+    </nav>
+  </header>
+
+  <main class="page-shell vocab-shell">
+    <section class="welcome-row">
+      <div>
+        <p class="eyebrow">ENGLISH VOCABULARY 1,800</p>
+        <h1>영어 단어 학습</h1>
+        <p class="muted">교육부 지정 중·고등 필수 어휘 1,800개와 예문을 학생별로 회상·복습해요.</p>
+      </div>
+      <div class="welcome-actions">
+        <a id="sync-state" class="sync-badge" href="account.html">기기 저장</a>
+      </div>
+    </section>
+
+    <section class="student-switcher" aria-label="학생 선택">
+      <button class="student-tab is-active" data-student="chahye" type="button">
+        <span class="avatar avatar-peach">차</span><span><strong>차혜</strong><small>개인별 단어 진도 · 복습</small></span>
+      </button>
+      <button class="student-tab" data-student="nakyeong" type="button">
+        <span class="avatar avatar-lavender">나</span><span><strong>나경</strong><small>개인별 단어 진도 · 복습</small></span>
+      </button>
+    </section>
+
+    <section class="vocab-summary-grid" aria-label="어휘 학습 요약">
+      <article class="card vocab-stat-card">
+        <span class="eyebrow">오늘 학습</span>
+        <strong id="vocab-stat-today">0 / 30</strong>
+        <span id="vocab-stat-range" class="muted">구간 #1 ~ #1800</span>
+      </article>
+      <article class="card vocab-stat-card">
+        <span class="eyebrow">오늘 복습 예정</span>
+        <strong id="vocab-stat-due">0개</strong>
+        <span class="muted">1·3·7·14일 간격 반복</span>
+      </article>
+      <article class="card vocab-stat-card">
+        <span class="eyebrow">모름 · 즐겨찾기</span>
+        <strong id="vocab-stat-marked">0 · 0</strong>
+        <span id="vocab-stat-total" class="muted">누적 0 / 1,800</span>
+      </article>
+    </section>
+
+    <section class="vocab-tabs" role="tablist" aria-label="어휘 메뉴">
+      <button class="vocab-tab is-active" data-tab="study" type="button" role="tab" aria-selected="true">카드 학습</button>
+      <button class="vocab-tab" data-tab="browse" type="button" role="tab" aria-selected="false">단어 검색</button>
+      <button class="vocab-tab" data-tab="settings" type="button" role="tab" aria-selected="false">범위 · 목표 설정</button>
+    </section>
+
+    <section id="vocab-panel-study" class="vocab-panel">
+      <div class="vocab-toolbar">
+        <div class="vocab-chip-group" aria-label="학습 모드">
+          <button class="vocab-chip is-active" data-mode="en-to-ko" type="button">영어 → 뜻</button>
+          <button class="vocab-chip" data-mode="ko-to-en" type="button">뜻 → 영어</button>
+          <button class="vocab-chip" data-mode="cloze" type="button">예문 빈칸</button>
+        </div>
+        <div class="vocab-chip-group" aria-label="학습 대상">
+          <button class="vocab-chip is-active" data-deck="today" type="button">오늘 학습</button>
+          <button class="vocab-chip" data-deck="due" type="button">복습 예정</button>
+          <button class="vocab-chip" data-deck="unknown" type="button">모름</button>
+          <button class="vocab-chip" data-deck="favorites" type="button">즐겨찾기</button>
+        </div>
+      </div>
+
+      <div class="progress-track vocab-progress-track"><span id="vocab-progress-bar"></span></div>
+
+      <article id="vocab-card" class="card vocab-card" aria-live="polite">
+        <div class="loading-card">단어 1,800개를 불러오고 있어요…</div>
+      </article>
+    </section>
+
+    <section id="vocab-panel-browse" class="vocab-panel" hidden>
+      <div class="card vocab-browse-box">
+        <div class="vocab-search-row">
+          <input id="vocab-search-input" class="vocab-search-input" type="search" placeholder="영어 단어, 뜻, 또는 원문 번호(1~1800) 검색">
+          <div class="vocab-chip-group" aria-label="검색 필터">
+            <button class="vocab-chip is-active" data-browse="all" type="button">전체</button>
+            <button class="vocab-chip" data-browse="range" type="button">학습 구간</button>
+            <button class="vocab-chip" data-browse="due" type="button">복습 예정</button>
+            <button class="vocab-chip" data-browse="unknown" type="button">모름</button>
+            <button class="vocab-chip" data-browse="favorites" type="button">즐겨찾기</button>
+          </div>
+        </div>
+        <p id="vocab-browse-count" class="muted vocab-browse-count">총 1,800개</p>
+        <div id="vocab-browse-list" class="vocab-browse-list"></div>
+      </div>
+    </section>
+
+    <section id="vocab-panel-settings" class="vocab-panel" hidden>
+      <form id="vocab-settings-form" class="card vocab-settings-card">
+        <h2>학생별 학습 범위 · 일일 목표</h2>
+        <p class="muted">원문 번호 구간(1~1800)과 하루 목표 단어 수를 학생별로 설정할 수 있어요.</p>
+        <div class="vocab-settings-grid">
+          <label class="vocab-field">시작 번호 (1~1800)
+            <input id="setting-range-start" type="number" min="1" max="1800" required>
+          </label>
+          <label class="vocab-field">끝 번호 (1~1800)
+            <input id="setting-range-end" type="number" min="1" max="1800" required>
+          </label>
+          <label class="vocab-field">하루 목표 단어 수
+            <select id="setting-daily-goal">
+              <option value="15">15개</option>
+              <option value="20">20개</option>
+              <option value="30">30개</option>
+              <option value="50">50개</option>
+              <option value="80">80개</option>
+              <option value="100">100개</option>
+            </select>
+          </label>
+        </div>
+        <div class="vocab-presets">
+          <span class="muted">빠른 구간 선택:</span>
+          <button class="vocab-chip" data-preset="1,300" type="button">1~300</button>
+          <button class="vocab-chip" data-preset="301,600" type="button">301~600</button>
+          <button class="vocab-chip" data-preset="601,1000" type="button">601~1000</button>
+          <button class="vocab-chip" data-preset="1001,1400" type="button">1001~1400</button>
+          <button class="vocab-chip" data-preset="1401,1800" type="button">1401~1800</button>
+          <button class="vocab-chip" data-preset="1,1800" type="button">전체 (1~1800)</button>
+        </div>
+        <div class="button-row" style="margin-top: 18px;">
+          <button class="button button-primary" type="submit">설정 저장</button>
+          <span id="vocab-settings-feedback" class="muted" style="align-self:center; font-size: 13px;"></span>
+        </div>
+      </form>
+    </section>
+
+    <p id="vocab-error" class="error-message" role="alert" hidden></p>
+  </main>
+
+  <script type="module" src="js/vocabulary.js?v=20261217a"></script>
+</body>
+</html>

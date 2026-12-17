@@ -100,5 +100,21 @@ class ManifestQuestionMappingTests(unittest.TestCase):
             self.assertNotIn("math", subject_ids)
 
 
+class VocabularyBuildTests(unittest.TestCase):
+    def test_parses_all_1800_words_and_examples_with_matching_numbers(self):
+        vocab = build_dataset.parse_vocabulary(ROOT / "word_full.md")
+        self.assertEqual(vocab["count"], 1800)
+        self.assertEqual(len(vocab["words"]), 1800)
+        self.assertEqual(vocab["words"][0]["id"], "word-0001")
+        self.assertEqual(vocab["words"][0]["word"], "abandon")
+        self.assertEqual(vocab["words"][-1]["id"], "word-1800")
+        self.assertEqual(vocab["words"][-1]["word"], "zone")
+        for index, entry in enumerate(vocab["words"], start=1):
+            self.assertEqual(entry["sourceNumber"], index)
+            self.assertTrue(entry["meaning"])
+            self.assertTrue(entry["example"])
+            self.assertTrue(entry["exampleTranslation"])
+
+
 if __name__ == "__main__":
     unittest.main()
