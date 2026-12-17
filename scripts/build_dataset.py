@@ -836,7 +836,7 @@ def build() -> dict[str, int]:
         vocab_dataset = parse_vocabulary(vocab_source)
         vocab_output = OUTPUT / "vocabulary.json"
         vocab_output.write_text(
-            json.dumps(vocab_dataset, ensure_ascii=False, indent=2) + "\n",
+            json.dumps(vocab_dataset, ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8",
         )
         counts["vocabulary"] = vocab_dataset["count"]

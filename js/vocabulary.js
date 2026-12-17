@@ -1,5 +1,5 @@
-import { loadVocabularyData } from "./data-service.js";
-import { speakEnglish, stopSpeaking } from "./english-tts.js";
+import { loadVocabularyData } from "./data-service.js?v=20261217c";
+import { speakEnglish, stopSpeaking } from "./english-tts.js?v=20261217c";
 import { watchFirebaseSession } from "./firebase-sync.js";
 import {
   addDaysToDateKey,
@@ -12,7 +12,7 @@ import {
   isWordDue,
   localDateString,
   maskWordInExample,
-} from "./vocabulary-engine.js";
+} from "./vocabulary-engine.js?v=20261217c";
 
 const VOCAB_STORAGE_KEY = "harumaster.vocab.v1";
 

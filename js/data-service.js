@@ -20,9 +20,7 @@ export async function loadStudentData(studentId) {
 }
 
 export async function loadVocabularyData() {
-  const response = await fetch("build/private-data/vocabulary.json", {
-    cache: "no-store",
-  });
+  const response = await fetch("build/private-data/vocabulary.json?v=20261217c");
   if (!response.ok) {
     if (response.status === 404) {
       throw new Error("영어 어휘 자료를 찾지 못했어요. 먼저 `python scripts/build_dataset.py`를 실행해 주세요.");
