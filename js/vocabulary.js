@@ -1,6 +1,7 @@
 import { loadVocabularyData } from "./data-service.js?v=20261217c";
 import { speakEnglish, stopSpeaking } from "./english-tts.js?v=20261217c";
 import { watchFirebaseSession } from "./firebase-sync.js";
+import { finishTaskSession, saveQuestionResult, startTask } from "./storage.js";
 import { createVocabScratchpad } from "./vocab-scratchpad.js?v=20261217d";
 import {
   addDaysToDateKey,
@@ -16,6 +17,7 @@ import {
 } from "./vocabulary-engine.js?v=20261217c";
 
 const VOCAB_STORAGE_KEY = "harumaster.vocab.v1";
+const VOCAB_TASK_ID = "vocab-daily";
 
 function readAllStudentStates() {
   try {
@@ -412,6 +414,20 @@ function gradeCurrent(word, knewIt) {
   studentState.dailyStudied[today] = list;
   saveStudentState(activeStudent, studentState);
 
+  try {
+    startTask(activeStudent, today, VOCAB_TASK_ID);
+    saveQuestionResult(
+      activeStudent,
+      today,
+      VOCAB_TASK_ID,
+      word.id,
+      knewIt ? "correct" : "wrong",
+      studentState.settings.dailyGoal || 30,
+    );
+  } catch (error) {
+    console.error("Could not sync vocabulary result to studyRecords.", error);
+  }
+
   if (currentIndex + 1 < deck.length) {
     currentIndex++;
     resetCardState();
@@ -531,6 +547,7 @@ function switchTab(nextTab) {
 }
 
 function switchStudent(nextStudent) {
+  finishTaskSession(activeStudent, todayKey(), VOCAB_TASK_ID);
   activeStudent = nextStudent;
   localStorage.setItem("harumaster.active-student", activeStudent);
   studentState = getStudentState(activeStudent);
@@ -541,6 +558,7 @@ function switchStudent(nextStudent) {
   renderCard();
   if (activeTab === "browse") renderBrowse();
   if (activeTab === "settings") renderSettingsForm();
+  startTask(activeStudent, todayKey(), VOCAB_TASK_ID);
 }
 
 for (const tab of document.querySelectorAll(".student-tab")) {
@@ -696,6 +714,7 @@ loadVocabularyData()
     rebuildDeck(true);
     renderCard();
     renderSettingsForm();
+    startTask(activeStudent, todayKey(), VOCAB_TASK_ID);
   })
   .catch((error) => {
     el.error.textContent = error.message;
@@ -703,3 +722,14 @@ loadVocabularyData()
     el.card.innerHTML = "";
     console.error("Could not load vocabulary dataset.", error);
   });
+
+window.addEventListener("pagehide", () => {
+  finishTaskSession(activeStudent, todayKey(), VOCAB_TASK_ID);
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    finishTaskSession(activeStudent, todayKey(), VOCAB_TASK_ID);
+  } else if (allWords.length) {
+    startTask(activeStudent, todayKey(), VOCAB_TASK_ID);
+  }
+});

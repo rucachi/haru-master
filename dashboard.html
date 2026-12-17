@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7fb">
   <title>아빠 대시보드 | 하루마스터</title>
-  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/common.css?v=20261217e">
 </head>
 <body>
   <header class="topbar">
@@ -14,31 +14,48 @@
   </header>
   <main class="page-shell">
     <section class="welcome-row">
-      <div><p class="eyebrow">FAMILY DASHBOARD</p><h1>아빠 대시보드</h1><p id="dashboard-date" class="muted">두 딸의 오늘 학습 현황을 확인해요.</p></div>
-      <a id="sync-state" class="sync-badge" href="account.html">이 기기에 저장됨</a>
+      <div>
+        <p class="eyebrow">FAMILY DASHBOARD</p>
+        <h1>아빠 대시보드</h1>
+        <p id="dashboard-date" class="muted">두 딸의 학습 현황을 확인해요.</p>
+      </div>
+      <div class="welcome-actions dashboard-actions">
+        <div class="dashboard-date-bar" aria-label="학습 날짜 선택">
+          <button id="dashboard-prev-day" class="button button-quiet button-sm" type="button" aria-label="이전 날짜">◀</button>
+          <input id="dashboard-date-input" type="date" aria-label="조회할 학습 날짜">
+          <button id="dashboard-next-day" class="button button-quiet button-sm" type="button" aria-label="다음 날짜">▶</button>
+          <button id="dashboard-today-btn" class="button button-quiet button-sm" type="button">오늘</button>
+        </div>
+        <a id="sync-state" class="sync-badge" href="account.html">이 기기에 저장됨</a>
+      </div>
     </section>
 
-    <section class="family-summary" aria-label="오늘 가족 학습 요약">
+    <section class="family-summary family-summary-4" aria-label="선택한 날짜 가족 학습 요약">
       <article class="card family-summary-card family-summary-featured">
-        <span class="eyebrow">오늘 함께 공부한 시간</span>
+        <span class="eyebrow">함께 공부한 시간</span>
         <strong id="family-study-time">0분</strong>
         <span>두 학생의 순수 학습 시간</span>
       </article>
       <article class="card family-summary-card">
         <span class="eyebrow">학습 블록 완료</span>
         <strong id="family-completion">0 / 0</strong>
-        <span>오늘 계획한 학습 항목</span>
+        <span>선택한 날짜의 계획 항목</span>
       </article>
       <article class="card family-summary-card">
-        <span class="eyebrow">오늘 기록 정답률</span>
+        <span class="eyebrow">기록 정답률</span>
         <strong id="family-accuracy">—</strong>
         <span id="family-answer-count">채점 기록이 아직 없어요</span>
+      </article>
+      <article class="card family-summary-card">
+        <span class="eyebrow">영어 단어 학습</span>
+        <strong id="family-vocab-count">0단어</strong>
+        <span id="family-vocab-detail">아직 단어 기록이 없어요</span>
       </article>
     </section>
 
     <section class="dashboard-section">
       <div class="section-heading">
-        <div><p class="eyebrow">TODAY</p><h2>오늘의 학습 현황</h2></div>
+        <div><p id="dashboard-section-eyebrow" class="eyebrow">SELECTED DATE</p><h2 id="dashboard-section-title">선택한 날짜의 학습 현황</h2></div>
         <span class="muted dashboard-section-note">목표 학습 시간은 학생별 90분이에요.</span>
       </div>
       <div id="dashboard-grid" class="dashboard-grid">
@@ -48,7 +65,7 @@
 
     <section class="card weekly-card">
       <div class="section-heading">
-        <div><p class="eyebrow">LAST 7 DAYS</p><h2>최근 7일 학습 시간</h2></div>
+        <div><p class="eyebrow">7-DAY TREND</p><h2 id="weekly-title">기준일 포함 최근 7일 학습 시간</h2></div>
         <div class="weekly-legend" aria-label="학생별 색상">
           <span><i class="legend-dot legend-peach"></i>차혜</span>
           <span><i class="legend-dot legend-lavender"></i>나경</span>
@@ -59,13 +76,13 @@
 
     <section class="card dashboard-note">
       <div class="card-heading">
-        <div><p class="eyebrow">RECENT ACTIVITY</p><h2>최근 풀이 기록</h2></div>
-        <span class="muted">최근 12개</span>
+        <div><p class="eyebrow">DAILY ACTIVITY</p><h2 id="recent-title">선택한 날짜의 풀이 · 단어 기록</h2></div>
+        <span id="recent-count" class="muted">0건</span>
       </div>
       <div id="recent-results" class="recent-results"></div>
     </section>
     <p id="dashboard-error" class="error-message" role="alert" hidden></p>
   </main>
-  <script type="module" src="js/dashboard.js"></script>
+  <script type="module" src="js/dashboard.js?v=20261217e"></script>
 </body>
 </html>

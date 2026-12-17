@@ -441,3 +441,17 @@ h2 { letter-spacing: -.03em; }
   .vocab-summary-grid, .vocab-settings-grid { grid-template-columns: 1fr; }
   .vocab-grade-row { grid-template-columns: 1fr; }
 }
+
+/* Dashboard date selector & 4-card summary */
+.dashboard-actions { flex-wrap: wrap; justify-content: flex-end; }
+.dashboard-date-bar { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+.dashboard-date-bar input[type="date"] { padding: 6px 8px; border: 0; color: var(--ink); background: transparent; font-size: 13px; font-weight: 700; outline: none; }
+.family-summary-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dashboard-vocab-row { background: #faf9ff; margin: 0 -10px; padding: 11px 10px; border-radius: 10px; }
+button.weekly-day { border: 0; background: transparent; padding: 4px 2px; border-radius: 10px; color: inherit; }
+button.weekly-day.is-selected { background: #f0efff; box-shadow: inset 0 0 0 1.5px var(--primary); }
+button.weekly-day.is-selected .weekly-day-label { color: var(--primary-dark); font-weight: 800; }
+
+@media (max-width: 800px) {
+  .family-summary-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
