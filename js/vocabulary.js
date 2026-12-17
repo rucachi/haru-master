@@ -1,6 +1,7 @@
 import { loadVocabularyData } from "./data-service.js?v=20261217c";
 import { speakEnglish, stopSpeaking } from "./english-tts.js?v=20261217c";
 import { watchFirebaseSession } from "./firebase-sync.js";
+import { createVocabScratchpad } from "./vocab-scratchpad.js?v=20261217d";
 import {
   addDaysToDateKey,
   applyReviewResult,
@@ -61,7 +62,18 @@ const el = {
   rangeEnd: document.querySelector("#setting-range-end"),
   dailyGoal: document.querySelector("#setting-daily-goal"),
   settingsFeedback: document.querySelector("#vocab-settings-feedback"),
+  padCanvas: document.querySelector("#vocab-scratchpad"),
+  padPenOnly: document.querySelector("#pad-pen-only"),
+  padEraser: document.querySelector("#pad-eraser"),
+  padGuides: document.querySelector("#pad-guides"),
+  padUndo: document.querySelector("#pad-undo"),
+  padClear: document.querySelector("#pad-clear"),
 };
+
+const scratchpad = el.padCanvas ? createVocabScratchpad(el.padCanvas) : null;
+let padPenOnly = false;
+let padEraserActive = false;
+let padGuidesVisible = true;
 
 let allWords = [];
 const urlStudent = new URLSearchParams(location.search).get("student");
@@ -103,12 +115,15 @@ function rebuildDeck(resetIndex = true) {
   resetCardState();
 }
 
-function resetCardState() {
+function resetCardState({ clearPad = true } = {}) {
   revealed = false;
   showClozeHint = false;
   spellingInput = "";
   spellingMatched = null;
   stopSpeaking();
+  if (clearPad) {
+    scratchpad?.clear();
+  }
 }
 
 function renderSummary() {
@@ -145,6 +160,15 @@ function escapeHtml(text) {
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+}
+
+function highlightWordInExampleHtml(example, word) {
+  const safeExample = escapeHtml(example);
+  const trimmed = String(word ?? "").trim();
+  if (!trimmed) return safeExample;
+  const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`\\b(${escaped}(?:s|es|ed|d|ing|er|est|ly)?)\\b`, "gi");
+  return safeExample.replace(pattern, '<mark class="vocab-word-mark">$1</mark>');
 }
 
 function renderCard() {
@@ -204,14 +228,27 @@ function renderCard() {
   if (mode === "en-to-ko") {
     promptHtml = `
       <div class="vocab-prompt-word">${escapeHtml(word.word)}</div>
-      <p class="muted vocab-prompt-guide">뜻을 떠올린 뒤 정답을 확인하고 자기 채점하세요.</p>
+      <div class="vocab-context-example">
+        <div class="vocab-context-head">
+          <span class="eyebrow" style="margin:0">예문으로 뜻 유추하기</span>
+          <button id="vocab-speak-example-prompt" class="button button-quiet button-sm" type="button">예문 듣기</button>
+        </div>
+        <p class="vocab-context-text">${highlightWordInExampleHtml(word.example, word.word)}</p>
+      </div>
+      <p class="muted vocab-prompt-guide">예문을 해석해 보며 뜻을 유추하고, 오른쪽 연습장에 직접 써본 뒤 정답을 확인하세요.</p>
     `;
   } else if (mode === "ko-to-en") {
     promptHtml = `
       <div class="vocab-prompt-meaning">${escapeHtml(word.meaning)}</div>
+      <div class="vocab-context-example">
+        <div class="vocab-context-head">
+          <span class="eyebrow" style="margin:0">문맥 예문 (빈칸)</span>
+        </div>
+        <p class="vocab-context-text">${escapeHtml(maskedExample)}</p>
+      </div>
       <div class="vocab-input-wrap">
         <input id="vocab-spelling-input" class="vocab-spelling-input" type="text" autocomplete="off" spellcheck="false"
-          placeholder="영어 철자 입력 (대소문자·공백 자동 정규화, 선택)" value="${escapeHtml(spellingInput)}" ${revealed ? "disabled" : ""}>
+          placeholder="직접 필기하거나 키보드로 영어 철자 입력 (선택)" value="${escapeHtml(spellingInput)}" ${revealed ? "disabled" : ""}>
       </div>
     `;
   } else {
@@ -318,6 +355,11 @@ function renderCard() {
     }
   });
   el.card.querySelector("#vocab-speak-example")?.addEventListener("click", () => {
+    if (!speakEnglish(word.example)) {
+      alert("이 브라우저에서는 영어 음성 재생을 지원하지 않아요.");
+    }
+  });
+  el.card.querySelector("#vocab-speak-example-prompt")?.addEventListener("click", () => {
     if (!speakEnglish(word.example)) {
       alert("이 브라우저에서는 영어 음성 재생을 지원하지 않아요.");
     }
@@ -614,6 +656,37 @@ window.addEventListener("harumaster:sync-state", (event) => {
     badge.title = event.detail.message;
   }
 });
+
+if (scratchpad) {
+  for (const dot of document.querySelectorAll("[data-pad-color]")) {
+    dot.addEventListener("click", () => {
+      padEraserActive = false;
+      scratchpad.setColor(dot.dataset.padColor);
+      el.padEraser?.classList.remove("is-marked-unknown");
+      for (const item of document.querySelectorAll("[data-pad-color]")) {
+        item.classList.toggle("is-active", item === dot);
+      }
+    });
+  }
+  el.padPenOnly?.addEventListener("click", () => {
+    padPenOnly = !padPenOnly;
+    scratchpad.setPenOnly(padPenOnly);
+    el.padPenOnly.classList.toggle("is-active", padPenOnly);
+    el.padPenOnly.textContent = padPenOnly ? "S펜 전용: 켜짐" : "S펜 전용: 꺼짐";
+  });
+  el.padEraser?.addEventListener("click", () => {
+    padEraserActive = !padEraserActive;
+    scratchpad.setTool(padEraserActive ? "eraser" : "pen");
+    el.padEraser.classList.toggle("is-marked-unknown", padEraserActive);
+  });
+  el.padGuides?.addEventListener("click", () => {
+    padGuidesVisible = !padGuidesVisible;
+    scratchpad.setShowGuideLines(padGuidesVisible);
+    el.padGuides.classList.toggle("is-marked-fav", padGuidesVisible);
+  });
+  el.padUndo?.addEventListener("click", () => scratchpad.undo());
+  el.padClear?.addEventListener("click", () => scratchpad.clear());
+}
 
 watchFirebaseSession(() => {}, { requireAuth: true });
 

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7fb">
   <title>영어 단어 학습 | 하루마스터</title>
-  <link rel="stylesheet" href="css/common.css?v=20261217c">
+  <link rel="stylesheet" href="css/common.css?v=20261217d">
 </head>
 <body>
   <header class="topbar">
@@ -79,9 +79,38 @@
 
       <div class="progress-track vocab-progress-track"><span id="vocab-progress-bar"></span></div>
 
-      <article id="vocab-card" class="card vocab-card" aria-live="polite">
-        <div class="loading-card">단어 1,800개를 불러오고 있어요…</div>
-      </article>
+      <div class="vocab-study-layout">
+        <article id="vocab-card" class="card vocab-card" aria-live="polite">
+          <div class="loading-card">단어 1,800개를 불러오고 있어요…</div>
+        </article>
+
+        <aside class="card vocab-pad-card" aria-label="태블릿 손글씨 연습장">
+          <div class="vocab-pad-header">
+            <div>
+              <p class="eyebrow">WRITING PAD</p>
+              <h2>손글씨 연습장</h2>
+            </div>
+            <button id="pad-pen-only" class="vocab-chip" type="button" title="손바닥 터치를 무시하고 S펜만 인식">S펜 전용: 꺼짐</button>
+          </div>
+          <div class="vocab-pad-toolbar">
+            <div class="vocab-pad-colors" aria-label="펜 색상">
+              <button class="pad-color-dot is-active" data-pad-color="#20233a" style="background:#20233a" type="button" aria-label="검정 펜"></button>
+              <button class="pad-color-dot" data-pad-color="#2b4cc2" style="background:#2b4cc2" type="button" aria-label="파랑 펜"></button>
+              <button class="pad-color-dot" data-pad-color="#6258e8" style="background:#6258e8" type="button" aria-label="보라 펜"></button>
+            </div>
+            <div class="vocab-pad-actions">
+              <button id="pad-eraser" class="button button-quiet button-sm" type="button">지우개</button>
+              <button id="pad-guides" class="button button-quiet button-sm is-marked-fav" type="button">영어선</button>
+              <button id="pad-undo" class="button button-quiet button-sm" type="button">되돌리기</button>
+              <button id="pad-clear" class="button button-quiet button-sm" type="button">지우기</button>
+            </div>
+          </div>
+          <div class="vocab-pad-canvas-wrap">
+            <canvas id="vocab-scratchpad" class="vocab-pad-canvas"></canvas>
+          </div>
+          <p class="muted vocab-pad-tip">단어를 직접 써보거나 예문 해석을 메모한 뒤 정답을 확인해 보세요.</p>
+        </aside>
+      </div>
     </section>
 
     <section id="vocab-panel-browse" class="vocab-panel" hidden>
@@ -142,6 +171,6 @@
     <p id="vocab-error" class="error-message" role="alert" hidden></p>
   </main>
 
-  <script type="module" src="js/vocabulary.js?v=20261217c"></script>
+  <script type="module" src="js/vocabulary.js?v=20261217d"></script>
 </body>
 </html>
