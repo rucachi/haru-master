@@ -1,11 +1,11 @@
 import { loadStudentData } from "./data-service.js";
-import { buildExtendedSchedule, createDailyPlan, DEFAULT_EXAM_DATES, examDaysRemaining } from "./daily-plan.js?v=20261218a";
+import { buildExtendedSchedule, createDailyPlan, DEFAULT_EXAM_DATES, examDaysRemaining } from "./daily-plan.js?v=20261218b";
 import { watchFirebaseSession } from "./firebase-sync.js";
 import { getAllTaskRecords, getElapsedSeconds } from "./storage.js";
 
 const studentLabels = {
-  chahye: { name: "李⑦삙", exam: "以묓븰援?1?숇뀈 湲곕쭚怨좎궗" },
-  nakyeong: { name: "?섍꼍", exam: "怨좊벑?숆탳 吏꾨떒?됯?" },
+  chahye: { name: "차혜", exam: "중학교 1학년 기말고사" },
+  nakyeong: { name: "나경", exam: "고등학교 진단평가" },
 };
 
 const elements = {
@@ -43,20 +43,20 @@ function renderProgress(plan) {
   const elapsed = records.reduce((sum, record) => sum + getElapsedSeconds(record), 0);
   const minutes = Math.min(90, Math.floor(elapsed / 60));
   const percent = Math.min(100, Math.round((minutes / 90) * 100));
-  elements.progressLabel.textContent = `${minutes} / 90遺?;
+  elements.progressLabel.textContent = `${minutes} / 90분`;
   elements.progressBar.style.width = `${percent}%`;
   elements.progressCaption.textContent = completed
-    ? `${completed}媛??숈뒿 釉붾줉???꾨즺?덉뼱??`
-    : "?숈뒿吏瑜??쒖옉?섎㈃ 吏꾪뻾 ?곹솴???ш린???쒖떆?쇱슂.";
+    ? `${completed}개 학습 블록을 완료했어요.`
+    : "학습지를 시작하면 진행 상황이 여기에 표시돼요.";
 }
 
 function renderTasks(dataset, plan) {
   elements.list.replaceChildren();
-  const dayPrefix = plan.scheduleEntry ? `${plan.scheduleEntry.label} 쨌 ` : "";
-  elements.total.textContent = `${dayPrefix}${plan.tasks.length}媛??숈뒿 釉붾줉 쨌 ${plan.tasks.reduce((n, task) => n + task.questions.length, 0)}臾명빆`;
+  const dayPrefix = plan.scheduleEntry ? `${plan.scheduleEntry.label} · ` : "";
+  elements.total.textContent = `${dayPrefix}${plan.tasks.length}개 학습 블록 · ${plan.tasks.reduce((n, task) => n + task.questions.length, 0)}문항`;
 
   if (!plan.tasks.length) {
-    elements.list.innerHTML = '<div class="card empty-state">?꾩쭅 ?숈뒿??臾명빆???놁뼱??</div>';
+    elements.list.innerHTML = '<div class="card empty-state">아직 학습할 문항이 없어요.</div>';
     return;
   }
 
@@ -68,16 +68,16 @@ function renderTasks(dataset, plan) {
     card.className = "card worksheet-card";
     const time = document.createElement("div");
     time.className = "task-time";
-    time.innerHTML = `<strong>${task.minutes}</strong><small>遺?/small>`;
+    time.innerHTML = `<strong>${task.minutes}</strong><small>분</small>`;
 
     const info = document.createElement("div");
     info.className = "task-info";
     const title = document.createElement("h3");
-    title.textContent = `${index + 1}. ${task.subjectName} ?숈뒿`;
+    title.textContent = `${index + 1}. ${task.subjectName} 학습`;
     const description = document.createElement("p");
     description.textContent = task.scope
-      ? `踰붿쐞: ${task.scope}`
-      : `${task.questions.length}臾명빆???怨?諛붾줈 梨꾩젏쨌湲곕줉?????덉뼱??`;
+      ? `범위: ${task.scope}`
+      : `${task.questions.length}문항을 풀고 바로 채점·기록할 수 있어요.`;
     const badges = document.createElement("div");
     badges.className = "task-badges";
     const subjectBadge = document.createElement("span");
@@ -85,7 +85,7 @@ function renderTasks(dataset, plan) {
     subjectBadge.textContent = task.subjectName;
     const countBadge = document.createElement("span");
     countBadge.className = "tag";
-    countBadge.textContent = `${task.questions.length}臾명빆`;
+    countBadge.textContent = `${task.questions.length}문항`;
     badges.append(subjectBadge, countBadge);
     info.append(title, description, badges);
 
@@ -94,13 +94,13 @@ function renderTasks(dataset, plan) {
     if (record && record.completed) {
       const done = document.createElement("span");
       done.className = "done-label";
-      done.textContent = "?꾨즺";
+      done.textContent = "완료";
       status.append(done);
     }
     const start = document.createElement("a");
     start.className = "button button-primary";
     start.href = `study.html?student=${encodeURIComponent(activeStudent)}&date=${encodeURIComponent(plan.date)}&task=${index}`;
-    start.textContent = record && record.completed ? "?ㅼ떆 蹂닿린" : "?숈뒿 ?쒖옉";
+    start.textContent = record && record.completed ? "다시 보기" : "학습 시작";
     status.append(start);
     card.append(time, info, status);
     elements.list.append(card);
@@ -118,9 +118,9 @@ function syncWeeklySelector(dataset, plan) {
   elements.weeklyDayWrap.hidden = false;
   elements.weeklyDaySelect.replaceChildren();
   const studyGroup = document.createElement("optgroup");
-  studyGroup.label = "吏꾨룄 ?숈뒿";
+  studyGroup.label = "진도 학습";
   const reviewGroup = document.createElement("optgroup");
-  reviewGroup.label = "湲곕쭚怨좎궗 ?鍮?蹂듭뒿";
+  reviewGroup.label = "기말고사 대비 복습";
   for (const entry of schedule) {
     const option = document.createElement("option");
     option.value = entry.date;
@@ -156,17 +156,17 @@ function renderVocabCard(date) {
   const unknownCount = progressValues.filter((p) => p?.isUnknown).length;
 
   elements.vocabPill.textContent = dueCount > 0
-    ? `?ㅻ뒛 ${studiedToday} / ${dailyGoal}媛?쨌 蹂듭뒿 ?덉젙 ${dueCount}媛?
-    : `?ㅻ뒛 ${studiedToday} / ${dailyGoal}媛?쨌 1,800?⑥뼱`;
+    ? `오늘 ${studiedToday} / ${dailyGoal}개 · 복습 예정 ${dueCount}개`
+    : `오늘 ${studiedToday} / ${dailyGoal}개 · 1,800단어`;
   elements.vocabDesc.textContent =
-    `${studentLabels[activeStudent].name} ?숈뒿 援ш컙 #${rangeStart}~#${rangeEnd} 쨌 ?곸뼱?믩쑜, ?삘넂?곸뼱, ?덈Ц 鍮덉뭏 ?뚯긽怨?1쨌3쨌7쨌14??蹂듭뒿`;
+    `${studentLabels[activeStudent].name} 학습 구간 #${rangeStart}~#${rangeEnd} · 영어→뜻, 뜻→영어, 예문 빈칸 회상과 1·3·7·14일 복습`;
 
   elements.vocabBadges.replaceChildren();
   const labels = [
-    `援ш컙 #${rangeStart}~#${rangeEnd}`,
-    `?ㅻ뒛 ${studiedToday} / ${dailyGoal}媛?,
-    ...(dueCount > 0 ? [`蹂듭뒿 ?덉젙 ${dueCount}媛?] : []),
-    ...(unknownCount > 0 ? [`紐⑤쫫 ${unknownCount}媛?] : []),
+    `구간 #${rangeStart}~#${rangeEnd}`,
+    `오늘 ${studiedToday} / ${dailyGoal}개`,
+    ...(dueCount > 0 ? [`복습 예정 ${dueCount}개`] : []),
+    ...(unknownCount > 0 ? [`모름 ${unknownCount}개`] : []),
   ];
   for (const label of labels) {
     const tag = document.createElement("span");
@@ -181,10 +181,10 @@ async function render() {
   const date = elements.date.value || localDateString();
   renderVocabCard(date);
   const profile = studentLabels[activeStudent];
-  elements.examTitle.textContent = `${profile.name} 쨌 ${profile.exam}`;
+  elements.examTitle.textContent = `${profile.name} · ${profile.exam}`;
   const days = examDaysRemaining(activeStudent, new Date(`${date}T00:00:00`));
-  elements.examDate.textContent = `${new Date(`${DEFAULT_EXAM_DATES[activeStudent]}T00:00:00`).toLocaleDateString("ko-KR")} 紐⑺몴 쨌 D-${days}`;
-  elements.list.innerHTML = '<div class="card loading-card">?ㅻ뒛???숈뒿吏瑜?以鍮꾪븯怨??덉뼱?붴?/div>';
+  elements.examDate.textContent = `${new Date(`${DEFAULT_EXAM_DATES[activeStudent]}T00:00:00`).toLocaleDateString("ko-KR")} 목표 · D-${days}`;
+  elements.list.innerHTML = '<div class="card loading-card">오늘의 학습지를 준비하고 있어요…</div>';
 
   try {
     activeDataset = await loadStudentData(activeStudent);
@@ -196,7 +196,7 @@ async function render() {
     elements.list.replaceChildren();
     elements.error.textContent = error.message;
     elements.error.hidden = false;
-    elements.total.textContent = "?먮즺 ?놁쓬";
+    elements.total.textContent = "자료 없음";
     console.error("Could not render the daily worksheet.", error);
   }
 }

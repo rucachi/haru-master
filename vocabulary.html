@@ -1,19 +1,19 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7fb">
-  <title>?곸뼱 ?⑥뼱 ?숈뒿 | ?섎（留덉뒪??/title>
+  <title>영어 단어 학습 | 하루마스터</title>
   <link rel="stylesheet" href="css/common.css?v=20261217d">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html"><span class="brand-mark">H</span> ?섎（留덉뒪??/a>
+    <a class="brand" href="index.html"><span class="brand-mark">H</span> 하루마스터</a>
     <nav class="topbar-links">
-      <a href="index.html">?ㅻ뒛???숈뒿</a>
-      <a href="practice.html">臾몄젣????湲?/a>
-      <a href="dashboard.html">?꾨튌 ??쒕낫??/a>
+      <a href="index.html">오늘의 학습</a>
+      <a href="practice.html">문제은행 풀기</a>
+      <a href="dashboard.html">아빠 대시보드</a>
     </nav>
   </header>
 
@@ -21,65 +21,65 @@
     <section class="welcome-row">
       <div>
         <p class="eyebrow">ENGLISH VOCABULARY 1,800</p>
-        <h1>?곸뼱 ?⑥뼱 ?숈뒿</h1>
-        <p class="muted">援먯쑁遺 吏??以뫢룰퀬???꾩닔 ?댄쐶 1,800媛쒖? ?덈Ц???숈깮蹂꾨줈 ?뚯긽쨌蹂듭뒿?댁슂.</p>
+        <h1>영어 단어 학습</h1>
+        <p class="muted">교육부 지정 중·고등 필수 어휘 1,800개와 예문을 학생별로 회상·복습해요.</p>
       </div>
       <div class="welcome-actions">
-        <a id="sync-state" class="sync-badge" href="account.html">湲곌린 ???/a>
+        <a id="sync-state" class="sync-badge" href="account.html">기기 저장</a>
       </div>
     </section>
 
-    <section class="student-switcher" aria-label="?숈깮 ?좏깮">
+    <section class="student-switcher" aria-label="학생 선택">
       <button class="student-tab is-active" data-student="chahye" type="button">
-        <span class="avatar avatar-peach">李?/span><span><strong>李⑦삙</strong><small>媛쒖씤蹂??⑥뼱 吏꾨룄 쨌 蹂듭뒿</small></span>
+        <span class="avatar avatar-peach">차</span><span><strong>차혜</strong><small>개인별 단어 진도 · 복습</small></span>
       </button>
       <button class="student-tab" data-student="nakyeong" type="button">
-        <span class="avatar avatar-lavender">??/span><span><strong>?섍꼍</strong><small>媛쒖씤蹂??⑥뼱 吏꾨룄 쨌 蹂듭뒿</small></span>
+        <span class="avatar avatar-lavender">나</span><span><strong>나경</strong><small>개인별 단어 진도 · 복습</small></span>
       </button>
     </section>
 
-    <section class="vocab-summary-grid" aria-label="?댄쐶 ?숈뒿 ?붿빟">
+    <section class="vocab-summary-grid" aria-label="어휘 학습 요약">
       <article class="card vocab-stat-card">
-        <span class="eyebrow">?ㅻ뒛 ?숈뒿</span>
+        <span class="eyebrow">오늘 학습</span>
         <strong id="vocab-stat-today">0 / 30</strong>
-        <span id="vocab-stat-range" class="muted">援ш컙 #1 ~ #1800</span>
+        <span id="vocab-stat-range" class="muted">구간 #1 ~ #1800</span>
       </article>
       <article class="card vocab-stat-card">
-        <span class="eyebrow">?ㅻ뒛 蹂듭뒿 ?덉젙</span>
-        <strong id="vocab-stat-due">0媛?/strong>
-        <span class="muted">1쨌3쨌7쨌14??媛꾧꺽 諛섎났</span>
+        <span class="eyebrow">오늘 복습 예정</span>
+        <strong id="vocab-stat-due">0개</strong>
+        <span class="muted">1·3·7·14일 간격 반복</span>
       </article>
       <article class="card vocab-stat-card">
-        <span class="eyebrow">紐⑤쫫 쨌 利먭꺼李얘린</span>
-        <strong id="vocab-stat-marked">0 쨌 0</strong>
-        <span id="vocab-stat-total" class="muted">?꾩쟻 0 / 1,800</span>
+        <span class="eyebrow">모름 · 즐겨찾기</span>
+        <strong id="vocab-stat-marked">0 · 0</strong>
+        <span id="vocab-stat-total" class="muted">누적 0 / 1,800</span>
       </article>
     </section>
 
-    <section class="vocab-tabs" role="tablist" aria-label="?댄쐶 硫붾돱">
-      <button class="vocab-tab is-active" data-tab="study" type="button" role="tab" aria-selected="true">移대뱶 ?숈뒿</button>
-      <button class="vocab-tab" data-tab="browse" type="button" role="tab" aria-selected="false">?⑥뼱 寃??/button>
-      <button class="vocab-tab" data-tab="settings" type="button" role="tab" aria-selected="false">踰붿쐞 쨌 紐⑺몴 ?ㅼ젙</button>
+    <section class="vocab-tabs" role="tablist" aria-label="어휘 메뉴">
+      <button class="vocab-tab is-active" data-tab="study" type="button" role="tab" aria-selected="true">카드 학습</button>
+      <button class="vocab-tab" data-tab="browse" type="button" role="tab" aria-selected="false">단어 검색</button>
+      <button class="vocab-tab" data-tab="settings" type="button" role="tab" aria-selected="false">범위 · 목표 설정</button>
     </section>
 
     <section id="vocab-panel-study" class="vocab-panel">
       <div class="vocab-toolbar">
-        <div class="vocab-chip-group" aria-label="?숈뒿 紐⑤뱶">
-          <button class="vocab-chip is-active" data-mode="en-to-ko" type="button">?곸뼱 ????/button>
-          <button class="vocab-chip" data-mode="ko-to-en" type="button">?????곸뼱</button>
-          <button class="vocab-chip" data-mode="cloze" type="button">?덈Ц 鍮덉뭏</button>
+        <div class="vocab-chip-group" aria-label="학습 모드">
+          <button class="vocab-chip is-active" data-mode="en-to-ko" type="button">영어 → 뜻</button>
+          <button class="vocab-chip" data-mode="ko-to-en" type="button">뜻 → 영어</button>
+          <button class="vocab-chip" data-mode="cloze" type="button">예문 빈칸</button>
         </div>
-        <div class="vocab-chip-group" aria-label="?숈뒿 ???>
-          <button class="vocab-chip is-active" data-deck="today" type="button">?ㅻ뒛 ?숈뒿</button>
-          <button class="vocab-chip" data-deck="due" type="button">蹂듭뒿 ?덉젙</button>
-          <button class="vocab-chip" data-deck="unknown" type="button">紐⑤쫫</button>
-          <button class="vocab-chip" data-deck="favorites" type="button">利먭꺼李얘린</button>
+        <div class="vocab-chip-group" aria-label="학습 대상">
+          <button class="vocab-chip is-active" data-deck="today" type="button">오늘 학습</button>
+          <button class="vocab-chip" data-deck="due" type="button">복습 예정</button>
+          <button class="vocab-chip" data-deck="unknown" type="button">모름</button>
+          <button class="vocab-chip" data-deck="favorites" type="button">즐겨찾기</button>
         </div>
       </div>
       <div class="vocab-review-picker">
-        <label for="vocab-review-select">蹂듭뒿 ?쒖젏 ?좏깮</label>
+        <label for="vocab-review-select">복습 시점 선택</label>
         <select id="vocab-review-select">
-          <option value="">???⑥썝 ?먮뒗 ?좎쭨瑜?怨⑤씪 ?ㅼ떆 蹂듭뒿 ??/option>
+          <option value="">— 단원 또는 날짜를 골라 다시 복습 —</option>
         </select>
       </div>
 
@@ -87,34 +87,34 @@
 
       <div class="vocab-study-layout">
         <article id="vocab-card" class="card vocab-card" aria-live="polite">
-          <div class="loading-card">?⑥뼱 1,800媛쒕? 遺덈윭?ㅺ퀬 ?덉뼱?붴?/div>
+          <div class="loading-card">단어 1,800개를 불러오고 있어요…</div>
         </article>
 
-        <aside class="card vocab-pad-card" aria-label="?쒕툝由??먭????곗뒿??>
+        <aside class="card vocab-pad-card" aria-label="태블릿 손글씨 연습장">
           <div class="vocab-pad-header">
             <div>
               <p class="eyebrow">WRITING PAD</p>
-              <h2>?먭????곗뒿??/h2>
+              <h2>손글씨 연습장</h2>
             </div>
-            <button id="pad-pen-only" class="vocab-chip" type="button" title="?먮컮???곗튂瑜?臾댁떆?섍퀬 S?쒕쭔 ?몄떇">S???꾩슜: 爰쇱쭚</button>
+            <button id="pad-pen-only" class="vocab-chip" type="button" title="손바닥 터치를 무시하고 S펜만 인식">S펜 전용: 꺼짐</button>
           </div>
           <div class="vocab-pad-toolbar">
-            <div class="vocab-pad-colors" aria-label="???됱긽">
-              <button class="pad-color-dot is-active" data-pad-color="#20233a" style="background:#20233a" type="button" aria-label="寃????></button>
-              <button class="pad-color-dot" data-pad-color="#2b4cc2" style="background:#2b4cc2" type="button" aria-label="?뚮옉 ??></button>
-              <button class="pad-color-dot" data-pad-color="#6258e8" style="background:#6258e8" type="button" aria-label="蹂대씪 ??></button>
+            <div class="vocab-pad-colors" aria-label="펜 색상">
+              <button class="pad-color-dot is-active" data-pad-color="#20233a" style="background:#20233a" type="button" aria-label="검정 펜"></button>
+              <button class="pad-color-dot" data-pad-color="#2b4cc2" style="background:#2b4cc2" type="button" aria-label="파랑 펜"></button>
+              <button class="pad-color-dot" data-pad-color="#6258e8" style="background:#6258e8" type="button" aria-label="보라 펜"></button>
             </div>
             <div class="vocab-pad-actions">
-              <button id="pad-eraser" class="button button-quiet button-sm" type="button">吏?곌컻</button>
-              <button id="pad-guides" class="button button-quiet button-sm is-marked-fav" type="button">?곸뼱??/button>
-              <button id="pad-undo" class="button button-quiet button-sm" type="button">?섎룎由ш린</button>
-              <button id="pad-clear" class="button button-quiet button-sm" type="button">吏?곌린</button>
+              <button id="pad-eraser" class="button button-quiet button-sm" type="button">지우개</button>
+              <button id="pad-guides" class="button button-quiet button-sm is-marked-fav" type="button">영어선</button>
+              <button id="pad-undo" class="button button-quiet button-sm" type="button">되돌리기</button>
+              <button id="pad-clear" class="button button-quiet button-sm" type="button">지우기</button>
             </div>
           </div>
           <div class="vocab-pad-canvas-wrap">
             <canvas id="vocab-scratchpad" class="vocab-pad-canvas"></canvas>
           </div>
-          <p class="muted vocab-pad-tip">?⑥뼱瑜?吏곸젒 ?⑤낫嫄곕굹 ?덈Ц ?댁꽍??硫붾え?????뺣떟???뺤씤??蹂댁꽭??</p>
+          <p class="muted vocab-pad-tip">단어를 직접 써보거나 예문 해석을 메모한 뒤 정답을 확인해 보세요.</p>
         </aside>
       </div>
     </section>
@@ -122,52 +122,53 @@
     <section id="vocab-panel-browse" class="vocab-panel" hidden>
       <div class="card vocab-browse-box">
         <div class="vocab-search-row">
-          <input id="vocab-search-input" class="vocab-search-input" type="search" placeholder="?곸뼱 ?⑥뼱, ?? ?먮뒗 ?먮Ц 踰덊샇(1~1800) 寃??>
-          <div class="vocab-chip-group" aria-label="寃???꾪꽣">
-            <button class="vocab-chip is-active" data-browse="all" type="button">?꾩껜</button>
-            <button class="vocab-chip" data-browse="range" type="button">?숈뒿 援ш컙</button>
-            <button class="vocab-chip" data-browse="due" type="button">蹂듭뒿 ?덉젙</button>
-            <button class="vocab-chip" data-browse="unknown" type="button">紐⑤쫫</button>
-            <button class="vocab-chip" data-browse="favorites" type="button">利먭꺼李얘린</button>
+          <input id="vocab-search-input" class="vocab-search-input" type="search" placeholder="영어 단어, 뜻, 또는 원문 번호(1~1800) 검색">
+          <div class="vocab-chip-group" aria-label="검색 필터">
+            <button class="vocab-chip is-active" data-browse="all" type="button">전체</button>
+            <button class="vocab-chip" data-browse="range" type="button">학습 구간</button>
+            <button class="vocab-chip" data-browse="due" type="button">복습 예정</button>
+            <button class="vocab-chip" data-browse="unknown" type="button">모름</button>
+            <button class="vocab-chip" data-browse="favorites" type="button">즐겨찾기</button>
           </div>
         </div>
-        <p id="vocab-browse-count" class="muted vocab-browse-count">珥?1,800媛?/p>
+        <p id="vocab-browse-count" class="muted vocab-browse-count">총 1,800개</p>
         <div id="vocab-browse-list" class="vocab-browse-list"></div>
       </div>
     </section>
 
     <section id="vocab-panel-settings" class="vocab-panel" hidden>
       <form id="vocab-settings-form" class="card vocab-settings-card">
-        <h2>?숈깮蹂??숈뒿 踰붿쐞 쨌 ?쇱씪 紐⑺몴</h2>
-        <p class="muted">?먮Ц 踰덊샇 援ш컙(1~1800)怨??섎（ 紐⑺몴 ?⑥뼱 ?섎? ?숈깮蹂꾨줈 ?ㅼ젙?????덉뼱??</p>
+        <h2>학생별 학습 범위 · 일일 목표</h2>
+        <p class="muted">원문 번호 구간(1~1800)과 하루 목표 단어 수를 학생별로 설정할 수 있어요.</p>
         <div class="vocab-settings-grid">
-          <label class="vocab-field">?쒖옉 踰덊샇 (1~1800)
+          <label class="vocab-field">시작 번호 (1~1800)
             <input id="setting-range-start" type="number" min="1" max="1800" required>
           </label>
-          <label class="vocab-field">??踰덊샇 (1~1800)
+          <label class="vocab-field">끝 번호 (1~1800)
             <input id="setting-range-end" type="number" min="1" max="1800" required>
           </label>
-          <label class="vocab-field">?섎（ 紐⑺몴 ?⑥뼱 ??            <select id="setting-daily-goal">
-              <option value="15">15媛?/option>
-              <option value="20">20媛?/option>
-              <option value="30">30媛?/option>
-              <option value="50">50媛?/option>
-              <option value="80">80媛?/option>
-              <option value="100">100媛?/option>
+          <label class="vocab-field">하루 목표 단어 수
+            <select id="setting-daily-goal">
+              <option value="15">15개</option>
+              <option value="20">20개</option>
+              <option value="30">30개</option>
+              <option value="50">50개</option>
+              <option value="80">80개</option>
+              <option value="100">100개</option>
             </select>
           </label>
         </div>
         <div class="vocab-presets">
-          <span class="muted">鍮좊Ⅸ 援ш컙 ?좏깮:</span>
+          <span class="muted">빠른 구간 선택:</span>
           <button class="vocab-chip" data-preset="1,300" type="button">1~300</button>
           <button class="vocab-chip" data-preset="301,600" type="button">301~600</button>
           <button class="vocab-chip" data-preset="601,1000" type="button">601~1000</button>
           <button class="vocab-chip" data-preset="1001,1400" type="button">1001~1400</button>
           <button class="vocab-chip" data-preset="1401,1800" type="button">1401~1800</button>
-          <button class="vocab-chip" data-preset="1,1800" type="button">?꾩껜 (1~1800)</button>
+          <button class="vocab-chip" data-preset="1,1800" type="button">전체 (1~1800)</button>
         </div>
         <div class="button-row" style="margin-top: 18px;">
-          <button class="button button-primary" type="submit">?ㅼ젙 ???/button>
+          <button class="button button-primary" type="submit">설정 저장</button>
           <span id="vocab-settings-feedback" class="muted" style="align-self:center; font-size: 13px;"></span>
         </div>
       </form>
@@ -176,6 +177,6 @@
     <p id="vocab-error" class="error-message" role="alert" hidden></p>
   </main>
 
-  <script type="module" src="js/vocabulary.js?v=20261218a"></script>
+  <script type="module" src="js/vocabulary.js?v=20261218b"></script>
 </body>
 </html>

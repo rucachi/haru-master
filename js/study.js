@@ -1,5 +1,5 @@
 import { loadStudentData } from "./data-service.js";
-import { createDailyPlan } from "./daily-plan.js?v=20261218a";
+import { createDailyPlan } from "./daily-plan.js?v=20261218b";
 import { watchFirebaseSession } from "./firebase-sync.js";
 import { loadKatex, renderMathText, renderSharedStimuli } from "./math-renderer.js?v=20261129d";
 import { preparePracticeQuestions } from "./practice-question.js";
@@ -35,7 +35,7 @@ const elements = {
   stimuli: document.querySelector("#study-stimuli"),
   syncState: document.querySelector("#sync-state"),
 };
-const choiceLabels = ["??, "??, "??, "??, "??];
+const choiceLabels = ["①", "②", "③", "④", "⑤"];
 let task;
 let currentIndex = 0;
 let dataset;
@@ -63,9 +63,9 @@ function formatAnswerText(prepared) {
   const label = choiceLabels[idx];
   const optionText = prepared.options[idx];
   if (!optionText || optionText === label) {
-    return `?뺣떟: ${label}`;
+    return `정답: ${label}`;
   }
-  return `?뺣떟: ${label} ${optionText}`;
+  return `정답: ${label} ${optionText}`;
 }
 
 function renderQuestion() {
@@ -76,12 +76,12 @@ function renderQuestion() {
   selectedAnswer = typeof savedEntry?.selectedAnswer === "number" ? savedEntry.selectedAnswer : null;
   const gradeable = isGradeable(prepared);
 
-  document.querySelector("#study-meta").textContent = `${dataset.studentName} 쨌 ${task.subjectName}${task.dayLabel ? ` 쨌 ${task.dayLabel}` : " 쨌 ?ㅻ뒛???숈뒿"}`;
-  document.querySelector("#study-title").textContent = `${task.subjectName} ?숈뒿`;
+  document.querySelector("#study-meta").textContent = `${dataset.studentName} · ${task.subjectName}${task.dayLabel ? ` · ${task.dayLabel}` : " · 오늘의 학습"}`;
+  document.querySelector("#study-title").textContent = `${task.subjectName} 학습`;
   document.querySelector("#question-position").textContent = `${currentIndex + 1} / ${task.questions.length}`;
-  document.querySelector("#question-number").textContent = `${question.number}踰?;
+  document.querySelector("#question-number").textContent = `${question.number}번`;
   document.querySelector("#question-page").textContent = question.page
-    ? `援먯옱 ${question.page}履?
+    ? `교재 ${question.page}쪽`
     : (question.scope || "");
   renderSharedStimuli(elements.stimuli, prepared.stimuli, katex);
   const mathErrors = renderMathText(elements.title, question.title, katex)
@@ -89,7 +89,7 @@ function renderQuestion() {
   const mathErrorMessage = document.querySelector("#math-render-error");
   mathErrorMessage.hidden = mathErrors === 0;
   if (mathErrors) {
-    mathErrorMessage.textContent = "?쇰? ?섏떇???쒖떆?섏? 紐삵빐 ?먮Ц ?쒓린瑜??④퍡 ?쒖떆?⑸땲?? ??臾명빆??寃?좏빐 二쇱꽭??";
+    mathErrorMessage.textContent = "일부 수식을 표시하지 못해 원문 표기를 함께 표시합니다. 이 문항을 검토해 주세요.";
   }
 
   renderOptions(prepared, result);
@@ -103,17 +103,17 @@ function renderQuestion() {
   elements.explanation.replaceChildren();
   elements.explanation.hidden = true;
   elements.toggleExplanation.hidden = true;
-  elements.toggleExplanation.textContent = "??닿낵??蹂닿린";
+  elements.toggleExplanation.textContent = "풀이과정 보기";
   elements.selfCheck.hidden = true;
   elements.submit.hidden = prepared.options.length > 0;
   elements.submit.disabled = false;
   const hasSourceFeedback = prepared.answerIndex !== null || prepared.hasAnswerSection;
-  elements.submit.textContent = hasSourceFeedback ? "?뺣떟쨌??닿낵??蹂닿린" : "?듭븞 ?뺤씤";
+  elements.submit.textContent = hasSourceFeedback ? "정답·풀이과정 보기" : "답안 확인";
   elements.instruction.textContent = gradeable
-    ? "蹂닿린?먯꽌 ?뺣떟???대┃?섎㈃ 諛붾줈 梨꾩젏?섍퀬 湲곕줉?쇱슂."
+    ? "보기에서 정답을 클릭하면 바로 채점되고 기록돼요."
     : (prepared.options.length
-      ? "蹂닿린瑜??좏깮????援먯옱?먯꽌 ?뺣떟???뺤씤?섍퀬 留욎쓬/?由쇱쓣 湲곕줉??二쇱꽭??"
-      : "臾몄젣瑜??????듭븞???뺤씤?섍퀬 寃곌낵瑜?湲곕줉??二쇱꽭??");
+      ? "보기를 선택한 뒤 교재에서 정답을 확인하고 맞음/틀림을 기록해 주세요."
+      : "문제를 푼 뒤 답안을 확인하고 결과를 기록해 주세요.");
   elements.skip.hidden = false;
 
   const imageContainer = document.querySelector("#question-images");
@@ -127,7 +127,7 @@ function renderQuestion() {
   for (const imagePath of directImages) {
     const image = document.createElement("img");
     image.src = imagePath;
-    image.alt = `${question.number}踰?臾몄젣 ?대?吏`;
+    image.alt = `${question.number}번 문제 이미지`;
     image.loading = "lazy";
     image.addEventListener("error", () => image.remove(), { once: true });
     imageContainer.append(image);
@@ -136,12 +136,12 @@ function renderQuestion() {
     const details = document.createElement("details");
     details.className = "source-image-toggle";
     const summary = document.createElement("summary");
-    summary.textContent = "援먯옱 ?먮낯 ?대?吏 蹂닿린";
+    summary.textContent = "교재 원본 이미지 보기";
     details.append(summary);
     for (const imagePath of toggleImages) {
       const image = document.createElement("img");
       image.src = imagePath;
-      image.alt = `${question.number}踰?援먯옱 ?먮낯 ?대?吏`;
+      image.alt = `${question.number}번 교재 원본 이미지`;
       image.loading = "lazy";
       image.addEventListener("error", () => image.remove(), { once: true });
       details.append(image);
@@ -196,11 +196,11 @@ function updateProgress() {
     .filter((entry) => entry.result === "correct" || entry.result === "wrong" || entry.result === "skipped").length;
   const percent = Math.round((answered / task.questions.length) * 100);
   document.querySelector("#task-progress").style.width = `${percent}%`;
-  document.querySelector("#task-progress-text").textContent = `${answered} / ${task.questions.length}臾명빆 湲곕줉`;
+  document.querySelector("#task-progress-text").textContent = `${answered} / ${task.questions.length}문항 기록`;
   const seconds = getElapsedSeconds(record);
   const minutes = Math.floor(seconds / 60);
   const remainder = seconds % 60;
-  document.querySelector("#task-timer").textContent = `${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")} 寃쎄낵`;
+  document.querySelector("#task-timer").textContent = `${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")} 경과`;
 }
 
 function saveResult(result) {
@@ -227,25 +227,25 @@ function showAnswerFeedback(prepared, result = null, alreadyRecorded = false) {
   if (result) {
     elements.feedback.classList.add(result === "correct" ? "is-correct" : "is-incorrect");
     elements.feedbackTitle.textContent = alreadyRecorded
-      ? `湲곕줉??寃곌낵: ${result === "correct" ? "?뺣떟?댁뿉??" : "?ㅻ떟?댁뿉??"}`
-      : (result === "correct" ? "?뺣떟?낅땲??" : "?ㅻ떟?낅땲??");
+      ? `기록된 결과: ${result === "correct" ? "정답이에요." : "오답이에요."}`
+      : (result === "correct" ? "정답입니다!" : "오답입니다.");
   } else {
     elements.feedback.classList.add("needs-self-check");
     elements.feedbackTitle.textContent = selectedAnswer !== null
-      ? `?좏깮???? ${choiceLabels[selectedAnswer]} 쨌 ?뺣떟???뺤씤??二쇱꽭??`
-      : "?뺣떟怨???닿낵?뺤쓣 ?뺤씤??二쇱꽭??";
+      ? `선택한 답: ${choiceLabels[selectedAnswer]} · 정답을 확인해 주세요.`
+      : "정답과 풀이과정을 확인해 주세요.";
   }
 
   if (answerIndex !== null && answerIndex >= 0) {
     renderMathText(elements.feedbackAnswer, formatAnswerText(prepared), katex);
   } else if (prepared.answerText) {
-    renderMathText(elements.feedbackAnswer, `紐⑤쾾 ?뺣떟: ${prepared.answerText}`, katex);
+    renderMathText(elements.feedbackAnswer, `모범 정답: ${prepared.answerText}`, katex);
   } else if (prepared.hasAnswerSection) {
-    renderMathText(elements.feedbackAnswer, "?먮Ц ?뺣떟? ?덉쑝???좏깮吏? ?곌껐?????놁뒿?덈떎.", katex);
+    renderMathText(elements.feedbackAnswer, "원문 정답은 있으나 선택지와 연결할 수 없습니다.", katex);
   } else {
     renderMathText(
       elements.feedbackAnswer,
-      "??臾명빆? ?뺣떟 ?먮즺媛 ?놁뼱 援먯옱?먯꽌 ?뺤씤????留욎쓬/?由쇱쓣 湲곕줉??二쇱꽭??",
+      "이 문항은 정답 자료가 없어 교재에서 확인한 뒤 맞음/틀림을 기록해 주세요.",
       katex,
     );
   }
@@ -255,7 +255,7 @@ function showAnswerFeedback(prepared, result = null, alreadyRecorded = false) {
     renderMathText(elements.explanation, prepared.explanation, katex);
     elements.toggleExplanation.hidden = false;
     elements.explanation.hidden = true;
-    elements.toggleExplanation.textContent = "??닿낵??蹂닿린";
+    elements.toggleExplanation.textContent = "풀이과정 보기";
   } else {
     elements.explanation.replaceChildren();
     elements.explanation.hidden = true;
@@ -292,7 +292,7 @@ function submitAnswer() {
 elements.toggleExplanation.addEventListener("click", () => {
   const isHidden = elements.explanation.hidden;
   elements.explanation.hidden = !isHidden;
-  elements.toggleExplanation.textContent = isHidden ? "??닿낵???④린湲? : "??닿낵??蹂닿린";
+  elements.toggleExplanation.textContent = isHidden ? "풀이과정 숨기기" : "풀이과정 보기";
 });
 document.querySelector("#study-submit").addEventListener("click", submitAnswer);
 document.querySelector("#mark-correct").addEventListener("click", () => recordResult("correct"));
@@ -322,9 +322,9 @@ async function initialize() {
     dataset = await loadStudentData(studentId);
     const plan = createDailyPlan(dataset, date);
     task = plan.tasks[taskIndex];
-    if (!task) throw new Error("?좏깮???숈뒿 ??ぉ??李얠? 紐삵뻽?댁슂. ?ㅻ뒛 ?숈뒿吏濡??뚯븘媛 ?ㅼ떆 ?쒖옉??二쇱꽭??");
+    if (!task) throw new Error("선택한 학습 항목을 찾지 못했어요. 오늘 학습지로 돌아가 다시 시작해 주세요.");
     const subject = dataset.subjects.find((item) => item.id === task.subjectId);
-    if (!subject) throw new Error("?숈뒿 怨쇰ぉ ?먮즺瑜?李얠? 紐삵뻽?댁슂. ?ㅻ뒛 ?숈뒿吏濡??뚯븘媛 ?ㅼ떆 ?쒖옉??二쇱꽭??");
+    if (!subject) throw new Error("학습 과목 자료를 찾지 못했어요. 오늘 학습지로 돌아가 다시 시작해 주세요.");
     preparedQuestions = preparePracticeQuestions(subject.questions, task.questions);
     startTask(studentId, date, task.id);
     renderQuestion();

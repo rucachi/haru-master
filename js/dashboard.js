@@ -1,12 +1,12 @@
 import { loadStudentData, loadVocabularyData } from "./data-service.js?v=20261217c";
-import { createDailyPlan, examDaysRemaining } from "./daily-plan.js?v=20261218a";
+import { createDailyPlan, examDaysRemaining } from "./daily-plan.js?v=20261218b";
 import { watchFirebaseSession } from "./firebase-sync.js";
 import { getAllTaskRecords, getElapsedSeconds } from "./storage.js";
 
 const VOCAB_TASK_ID = "vocab-daily";
 const students = [
-  { id: "chahye", name: "李⑦삙", exam: "以묓븰援?1?숇뀈 湲곕쭚怨좎궗", tone: "peach" },
-  { id: "nakyeong", name: "?섍꼍", exam: "怨좊벑?숆탳 吏꾨떒?됯?", tone: "lavender" },
+  { id: "chahye", name: "차혜", exam: "중학교 1학년 기말고사", tone: "peach" },
+  { id: "nakyeong", name: "나경", exam: "고등학교 진단평가", tone: "lavender" },
 ];
 
 const dashboardDate = document.querySelector("#dashboard-date");
@@ -83,7 +83,7 @@ function renderStudent(dataset, records, targetDate) {
   const results = taskRecords.flatMap(getTaskResults);
   const checked = results.filter((item) => item.result === "correct" || item.result === "wrong");
   const correct = checked.filter((item) => item.result === "correct").length;
-  const accuracy = checked.length ? `${Math.round((correct / checked.length) * 100)}%` : "??;
+  const accuracy = checked.length ? `${Math.round((correct / checked.length) * 100)}%` : "—";
   const minutes = Math.floor(seconds / 60);
   const goal = plan.totalMinutes || 90;
 
@@ -94,7 +94,7 @@ function renderStudent(dataset, records, targetDate) {
   const vocabSeconds = vocabRecord ? getElapsedSeconds(vocabRecord) : 0;
   const vocabMinutes = Math.floor(vocabSeconds / 60);
   const vocabWordCount = Math.max(vocabChecked.length, readLocalVocabCount(dataset.studentId, targetDate));
-  const vocabAccuracy = vocabChecked.length ? `${Math.round((vocabCorrect / vocabChecked.length) * 100)}%` : "??;
+  const vocabAccuracy = vocabChecked.length ? `${Math.round((vocabCorrect / vocabChecked.length) * 100)}%` : "—";
 
   const card = createElement(
     "article",
@@ -104,34 +104,34 @@ function renderStudent(dataset, records, targetDate) {
   const identity = createElement("div");
   const title = createElement("h3", "", dataset.studentName);
   const student = students.find((item) => item.id === dataset.studentId);
-  const subtitle = createElement("p", "dashboard-subtitle", student?.exam || "?숈뒿 ?꾪솴");
+  const subtitle = createElement("p", "dashboard-subtitle", student?.exam || "학습 현황");
   identity.append(title, subtitle);
   const daysLeft = examDaysRemaining(dataset.studentId, dateAtNoon(targetDate));
   const examBadge = createElement("span", "exam-countdown", `D-${daysLeft}`);
-  examBadge.setAttribute("aria-label", `?쒗뿕源뚯? ${daysLeft}??);
+  examBadge.setAttribute("aria-label", `시험까지 ${daysLeft}일`);
   heading.append(identity, examBadge);
 
   const stats = createElement("div", "dashboard-stats");
   stats.append(
-    createStat("?숈뒿 ?쒓컙", `${minutes}遺?),
-    createStat("?꾨즺 釉붾줉", `${completed} / ${plan.tasks.length}`),
-    createStat("湲곕줉 ?뺣떟瑜?, accuracy),
+    createStat("학습 시간", `${minutes}분`),
+    createStat("완료 블록", `${completed} / ${plan.tasks.length}`),
+    createStat("기록 정답률", accuracy),
   );
 
   const progress = createElement("div", "progress-track dashboard-progress");
   progress.setAttribute("role", "progressbar");
-  progress.setAttribute("aria-label", `${dataset.studentName} 紐⑺몴 ?숈뒿 ?쒓컙`);
+  progress.setAttribute("aria-label", `${dataset.studentName} 목표 학습 시간`);
   progress.setAttribute("aria-valuemin", "0");
   progress.setAttribute("aria-valuemax", String(goal));
   progress.setAttribute("aria-valuenow", String(Math.min(goal, minutes)));
   const fill = createElement("span");
   fill.style.width = `${Math.min(100, Math.floor((minutes / goal) * 100))}%`;
   progress.append(fill);
-  const caption = createElement("p", "dashboard-goal-caption", `紐⑺몴 ${goal}遺?쨌 ${minutes}遺??숈뒿 쨌 ?곸뼱 ?⑥뼱 ${vocabWordCount}媛?);
+  const caption = createElement("p", "dashboard-goal-caption", `목표 ${goal}분 · ${minutes}분 학습 · 영어 단어 ${vocabWordCount}개`);
 
   const taskList = createElement("div", "dashboard-task-list");
   if (!plan.tasks.length) {
-    taskList.append(createElement("p", "empty-state", "?좏깮???좎쭨??怨꾪쉷???숈뒿 ??ぉ???놁뼱??"));
+    taskList.append(createElement("p", "empty-state", "선택한 날짜에 계획된 학습 항목이 없어요."));
   }
   for (const [index, task] of plan.tasks.entries()) {
     const record = recordsByTask.get(task.id);
@@ -144,15 +144,15 @@ function renderStudent(dataset, records, targetDate) {
     const info = createElement("div", "dashboard-task-info");
     info.append(
       createElement("strong", "", task.subjectName),
-      createElement("span", "", `${task.minutes}遺?紐⑺몴 쨌 ${Math.floor(taskSeconds / 60)}遺??숈뒿 쨌 ${answered}/${task.questions.length}臾명빆 湲곕줉`),
+      createElement("span", "", `${task.minutes}분 목표 · ${Math.floor(taskSeconds / 60)}분 학습 · ${answered}/${task.questions.length}문항 기록`),
     );
     const state = record?.completed
-      ? "?꾨즺"
-      : (taskSeconds || answered ? "吏꾪뻾 以? : "?湲?);
+      ? "완료"
+      : (taskSeconds || answered ? "진행 중" : "대기");
     const status = createElement("span", `dashboard-task-status${record?.completed ? " is-done" : ""}`, state);
-    const link = createElement("a", "task-open-link", record?.completed ? "?ㅼ떆 蹂닿린" : "?닿린");
+    const link = createElement("a", "task-open-link", record?.completed ? "다시 보기" : "열기");
     link.href = `study.html?student=${encodeURIComponent(dataset.studentId)}&date=${encodeURIComponent(targetDate)}&task=${index}`;
-    link.setAttribute("aria-label", `${task.subjectName} ${record?.completed ? "?ㅼ떆 蹂닿린" : "?숈뒿 ?닿린"}`);
+    link.setAttribute("aria-label", `${task.subjectName} ${record?.completed ? "다시 보기" : "학습 열기"}`);
     row.append(info, status, link);
     taskList.append(row);
   }
@@ -161,19 +161,19 @@ function renderStudent(dataset, records, targetDate) {
   const vocabRow = createElement("div", "dashboard-task-row dashboard-vocab-row");
   const vocabInfo = createElement("div", "dashboard-task-info");
   const vocabSummaryText = vocabWordCount
-    ? `${vocabMinutes}遺??숈뒿 쨌 ${vocabWordCount}?⑥뼱 ?숈뒿 쨌 ?뺣떟瑜?${vocabAccuracy}`
-    : "?꾩쭅 ?숈뒿???⑥뼱媛 ?놁뼱??;
+    ? `${vocabMinutes}분 학습 · ${vocabWordCount}단어 학습 · 정답률 ${vocabAccuracy}`
+    : "아직 학습한 단어가 없어요";
   vocabInfo.append(
-    createElement("strong", "", "?곸뼱 ?⑥뼱 ?숈뒿"),
+    createElement("strong", "", "영어 단어 학습"),
     createElement("span", "", vocabSummaryText),
   );
   const vocabState = vocabRecord?.completed
-    ? "?꾨즺"
-    : (vocabWordCount || vocabSeconds ? "吏꾪뻾 以? : "?湲?);
+    ? "완료"
+    : (vocabWordCount || vocabSeconds ? "진행 중" : "대기");
   const vocabStatus = createElement("span", `dashboard-task-status${vocabRecord?.completed ? " is-done" : ""}`, vocabState);
-  const vocabLink = createElement("a", "task-open-link", "?닿린");
+  const vocabLink = createElement("a", "task-open-link", "열기");
   vocabLink.href = `vocabulary.html?student=${encodeURIComponent(dataset.studentId)}`;
-  vocabLink.setAttribute("aria-label", `${dataset.studentName} ?곸뼱 ?⑥뼱 ?숈뒿 ?닿린`);
+  vocabLink.setAttribute("aria-label", `${dataset.studentName} 영어 단어 학습 열기`);
   vocabRow.append(vocabInfo, vocabStatus, vocabLink);
   taskList.append(vocabRow);
 
@@ -215,26 +215,26 @@ function renderFamilySummary(studentResults) {
     vocabMinutes: 0,
   });
 
-  document.querySelector("#family-study-time").textContent = `${totals.minutes}遺?;
+  document.querySelector("#family-study-time").textContent = `${totals.minutes}분`;
   document.querySelector("#family-completion").textContent = `${totals.completed} / ${totals.taskCount}`;
   document.querySelector("#family-accuracy").textContent = totals.checked
     ? `${Math.round((totals.correct / totals.checked) * 100)}%`
-    : "??;
+    : "—";
   document.querySelector("#family-answer-count").textContent = totals.checked
-    ? `${totals.checked}嫄?梨꾩젏 湲곕줉`
-    : "梨꾩젏 湲곕줉???꾩쭅 ?놁뼱??;
+    ? `${totals.checked}건 채점 기록`
+    : "채점 기록이 아직 없어요";
 
   const vocabCountEl = document.querySelector("#family-vocab-count");
   const vocabDetailEl = document.querySelector("#family-vocab-detail");
   if (vocabCountEl && vocabDetailEl) {
-    vocabCountEl.textContent = `${totals.vocabWords}?⑥뼱`;
+    vocabCountEl.textContent = `${totals.vocabWords}단어`;
     if (totals.vocabChecked) {
       const pct = Math.round((totals.vocabCorrect / totals.vocabChecked) * 100);
-      vocabDetailEl.textContent = `?뚭퀬 ?덉쓬 ${pct}% 쨌 ${totals.vocabMinutes}遺??숈뒿`;
+      vocabDetailEl.textContent = `알고 있음 ${pct}% · ${totals.vocabMinutes}분 학습`;
     } else if (totals.vocabWords) {
-      vocabDetailEl.textContent = `${totals.vocabMinutes}遺??숈뒿`;
+      vocabDetailEl.textContent = `${totals.vocabMinutes}분 학습`;
     } else {
-      vocabDetailEl.textContent = "?꾩쭅 ?⑥뼱 湲곕줉???놁뼱??;
+      vocabDetailEl.textContent = "아직 단어 기록이 없어요";
     }
   }
 }
@@ -254,15 +254,15 @@ function renderWeeklyStudy(records, targetDate) {
     const column = createElement("button", `weekly-day${dayString === targetDate ? " is-selected" : ""}`);
     column.type = "button";
     column.setAttribute("role", "listitem");
-    column.title = `${dayString} 湲곕줉 蹂닿린`;
+    column.title = `${dayString} 기록 보기`;
     column.addEventListener("click", () => setSelectedDate(dayString));
     const bars = createElement("div", "weekly-bars");
     for (const [index, student] of students.entries()) {
       const minutes = minutesByStudent[index];
       const bar = createElement("span", `weekly-bar weekly-bar-${student.tone}`);
       bar.style.height = `${Math.min(100, Math.max(minutes ? 5 : 0, Math.round((minutes / 90) * 100)))}%`;
-      bar.title = `${student.name} 쨌 ${minutes}遺?;
-      bar.setAttribute("aria-label", `${student.name} ${minutes}遺?);
+      bar.title = `${student.name} · ${minutes}분`;
+      bar.setAttribute("aria-label", `${student.name} ${minutes}분`);
       bars.append(bar);
     }
     const label = createElement("span", "weekly-day-label", new Intl.DateTimeFormat("ko-KR", {
@@ -285,7 +285,7 @@ function formatRecentDate(updatedAt, fallbackDate) {
   }).format(value);
 }
 
-const choiceLabels = ["??, "??, "??, "??, "??];
+const choiceLabels = ["①", "②", "③", "④", "⑤"];
 
 function isActiveSubjectRecord(record) {
   const taskId = String(record?.taskId || "");
@@ -310,12 +310,12 @@ function renderDateResults(records, datasets, targetDate) {
     .slice(0, 30);
 
   if (recentCount) {
-    recentCount.textContent = `${dayResults.length}嫄?;
+    recentCount.textContent = `${dayResults.length}건`;
   }
   recent.replaceChildren();
   if (!dayResults.length) {
     const formatted = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric" }).format(dateAtNoon(targetDate));
-    recent.append(createElement("div", "empty-state", `${formatted}?먮뒗 梨꾩젏쨌?⑥뼱 湲곕줉???놁뼱??`));
+    recent.append(createElement("div", "empty-state", `${formatted}에는 채점·단어 기록이 없어요.`));
     return;
   }
   for (const item of dayResults) {
@@ -327,24 +327,24 @@ function renderDateResults(records, datasets, targetDate) {
     if (isVocab) {
       const wordEntry = vocabById.get(item.questionId);
       const wordText = wordEntry ? `${wordEntry.word} (${wordEntry.meaning})` : item.questionId;
-      titleText = `${studentNames.get(item.studentId) || "?숈깮"} 쨌 ${wordText}`;
-      subjectName = "?곸뼱 ?⑥뼱";
+      titleText = `${studentNames.get(item.studentId) || "학생"} · ${wordText}`;
+      subjectName = "영어 단어";
     } else {
       const picked = typeof item.selectedAnswer === "number" && choiceLabels[item.selectedAnswer]
-        ? ` 쨌 ?좏깮 ${choiceLabels[item.selectedAnswer]}`
+        ? ` · 선택 ${choiceLabels[item.selectedAnswer]}`
         : "";
-      titleText = `${studentNames.get(item.studentId) || "?숈깮"} 쨌 ${item.questionId}${picked}`;
+      titleText = `${studentNames.get(item.studentId) || "학생"} · ${item.questionId}${picked}`;
       const dataset = datasets.find((itemDataset) => itemDataset.studentId === item.studentId);
       subjectName = dataset?.subjects.find((subject) =>
         item.taskId.startsWith(`${subject.id}-`) || item.taskId.startsWith(`practice-${subject.id}-`),
-      )?.name || "臾명빆";
+      )?.name || "문항";
     }
     const title = createElement("span", "", titleText);
-    const detail = createElement("small", "", `${subjectName} 쨌 ${formatRecentDate(item.updatedAt, item.date)}`);
+    const detail = createElement("small", "", `${subjectName} · ${formatRecentDate(item.updatedAt, item.date)}`);
     label.append(title, detail);
     const statusLabel = isVocab
-      ? (item.result === "correct" ? "?뚭퀬 ?덉쓬" : "紐⑤쫫")
-      : (item.result === "correct" ? "留욎쓬" : "?由?);
+      ? (item.result === "correct" ? "알고 있음" : "모름")
+      : (item.result === "correct" ? "맞음" : "틀림");
     const status = createElement("strong", item.result === "correct" ? "result-correct" : "result-wrong", statusLabel);
     row.append(label, status);
     recent.append(row);
@@ -360,15 +360,15 @@ function renderDashboard() {
   const isToday = selectedDate === todayString;
   const formattedFull = new Intl.DateTimeFormat("ko-KR", { dateStyle: "full" }).format(dateAtNoon(selectedDate));
   const formattedShort = new Intl.DateTimeFormat("ko-KR", { month: "numeric", day: "numeric" }).format(dateAtNoon(selectedDate));
-  dashboardDate.textContent = isToday ? `${formattedFull} (?ㅻ뒛)` : formattedFull;
+  dashboardDate.textContent = isToday ? `${formattedFull} (오늘)` : formattedFull;
   if (sectionTitle) {
-    sectionTitle.textContent = isToday ? "?ㅻ뒛???숈뒿 ?꾪솴" : `${formattedShort} ?숈뒿 ?꾪솴`;
+    sectionTitle.textContent = isToday ? "오늘의 학습 현황" : `${formattedShort} 학습 현황`;
   }
   if (weeklyTitle) {
-    weeklyTitle.textContent = isToday ? "理쒓렐 7???숈뒿 ?쒓컙" : `${formattedShort} 湲곗? 理쒓렐 7???숈뒿 ?쒓컙`;
+    weeklyTitle.textContent = isToday ? "최근 7일 학습 시간" : `${formattedShort} 기준 최근 7일 학습 시간`;
   }
   if (recentTitle) {
-    recentTitle.textContent = isToday ? "?ㅻ뒛 ???쨌 ?⑥뼱 湲곕줉" : `${formattedShort} ???쨌 ?⑥뼱 湲곕줉`;
+    recentTitle.textContent = isToday ? "오늘 풀이 · 단어 기록" : `${formattedShort} 풀이 · 단어 기록`;
   }
   if (dateInput) dateInput.value = selectedDate;
   if (todayBtn) todayBtn.disabled = isToday;
@@ -413,7 +413,7 @@ prevDayBtn?.addEventListener("click", () => setSelectedDate(shiftDate(selectedDa
 nextDayBtn?.addEventListener("click", () => setSelectedDate(shiftDate(selectedDate, 1)));
 todayBtn?.addEventListener("click", () => setSelectedDate(todayString));
 
-document.querySelector("#sync-state").textContent = "?곌껐 ?뺤씤 以묅?;
+document.querySelector("#sync-state").textContent = "연결 확인 중…";
 window.addEventListener("harumaster:sync-state", (event) => {
   document.querySelector("#sync-state").textContent = event.detail.message;
 });
