@@ -183,3 +183,86 @@ export function filterBrowseWords(words, progressMap, {
     );
   });
 }
+
+function shuffleWithRng(items, rng = Math.random) {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+export function buildQuizQuestions(targetWords, allWords, {
+  mode = "en-to-ko",
+  count = 20,
+  order = "random",
+  choiceCount = 4,
+  rng = Math.random,
+} = {}) {
+  const targets = Array.isArray(targetWords) ? targetWords : [];
+  const pool = Array.isArray(allWords) && allWords.length ? allWords : targets;
+  if (!targets.length) return [];
+
+  const ordered = order === "sequential" ? [...targets] : shuffleWithRng(targets, rng);
+  const limit = count === "all"
+    ? ordered.length
+    : Math.max(1, Math.min(ordered.length, Number(count) || 20));
+  const selected = ordered.slice(0, limit);
+
+  return selected.map((target) => {
+    const itemMode = mode === "mixed"
+      ? (rng() < 0.5 ? "en-to-ko" : "ko-to-en")
+      : (mode === "ko-to-en" ? "ko-to-en" : "en-to-ko");
+
+    const targetWordNorm = normalizeSpelling(target.word);
+    const targetMeaningNorm = String(target.meaning ?? "").trim().toLowerCase();
+    const usedWords = new Set([targetWordNorm]);
+    const usedMeanings = new Set([targetMeaningNorm]);
+    const distractors = [];
+
+    const maxAttempts = Math.min(pool.length * 3, 200);
+    for (let attempt = 0; attempt < maxAttempts && distractors.length < choiceCount - 1; attempt += 1) {
+      const candidate = pool[Math.floor(rng() * pool.length)];
+      if (!candidate || candidate.id === target.id) continue;
+      const wNorm = normalizeSpelling(candidate.word);
+      const mNorm = String(candidate.meaning ?? "").trim().toLowerCase();
+      if (!wNorm || !mNorm) continue;
+      if (usedWords.has(wNorm) || usedMeanings.has(mNorm)) continue;
+      usedWords.add(wNorm);
+      usedMeanings.add(mNorm);
+      distractors.push(candidate);
+    }
+
+    if (distractors.length < choiceCount - 1) {
+      for (const candidate of pool) {
+        if (distractors.length >= choiceCount - 1) break;
+        if (!candidate || candidate.id === target.id) continue;
+        const wNorm = normalizeSpelling(candidate.word);
+        const mNorm = String(candidate.meaning ?? "").trim().toLowerCase();
+        if (!wNorm || !mNorm || usedWords.has(wNorm) || usedMeanings.has(mNorm)) continue;
+        usedWords.add(wNorm);
+        usedMeanings.add(mNorm);
+        distractors.push(candidate);
+      }
+    }
+
+    const rawChoices = shuffleWithRng([target, ...distractors], rng);
+    const choices = rawChoices.map((item) => ({
+      wordId: item.id,
+      text: itemMode === "en-to-ko" ? item.meaning : item.word,
+      word: item.word,
+      meaning: item.meaning,
+      isCorrect: item.id === target.id,
+    }));
+    const answerIndex = choices.findIndex((c) => c.isCorrect);
+
+    return {
+      word: target,
+      mode: itemMode,
+      prompt: itemMode === "en-to-ko" ? target.word : target.meaning,
+      choices,
+      answerIndex,
+    };
+  });
+}

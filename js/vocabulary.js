@@ -6,6 +6,7 @@ import { createVocabScratchpad } from "./vocab-scratchpad.js?v=20261217d";
 import {
   addDaysToDateKey,
   applyReviewResult,
+  buildQuizQuestions,
   buildStudyDeck,
   clampVocabSettings,
   DEFAULT_VOCAB_SETTINGS,
@@ -14,7 +15,7 @@ import {
   isWordDue,
   localDateString,
   maskWordInExample,
-} from "./vocabulary-engine.js?v=20261217c";
+} from "./vocabulary-engine.js?v=20261226a";
 
 const VOCAB_STORAGE_KEY = "harumaster.vocab.v1";
 const VOCAB_TASK_ID = "vocab-daily";
@@ -54,8 +55,24 @@ const el = {
   progressBar: document.querySelector("#vocab-progress-bar"),
   card: document.querySelector("#vocab-card"),
   panelStudy: document.querySelector("#vocab-panel-study"),
+  panelQuiz: document.querySelector("#vocab-panel-quiz"),
   panelBrowse: document.querySelector("#vocab-panel-browse"),
   panelSettings: document.querySelector("#vocab-panel-settings"),
+  quizSetup: document.querySelector("#vocab-quiz-setup"),
+  quizActive: document.querySelector("#vocab-quiz-active"),
+  quizResult: document.querySelector("#vocab-quiz-result"),
+  quizPoolBadge: document.querySelector("#quiz-pool-badge"),
+  quizMode: document.querySelector("#quiz-mode"),
+  quizScope: document.querySelector("#quiz-scope"),
+  quizCount: document.querySelector("#quiz-count"),
+  quizOrder: document.querySelector("#quiz-order"),
+  quizSetupNote: document.querySelector("#quiz-setup-note"),
+  quizStartBtn: document.querySelector("#quiz-start-btn"),
+  quizAbortBtn: document.querySelector("#quiz-abort-btn"),
+  quizPosition: document.querySelector("#quiz-position"),
+  quizLiveScore: document.querySelector("#quiz-live-score"),
+  quizProgressBar: document.querySelector("#quiz-progress-bar"),
+  quizCard: document.querySelector("#vocab-quiz-card"),
   searchInput: document.querySelector("#vocab-search-input"),
   browseCount: document.querySelector("#vocab-browse-count"),
   browseList: document.querySelector("#vocab-browse-list"),
@@ -74,8 +91,11 @@ const el = {
 };
 
 const REVIEW_UNIT_SIZE = 30;
+const QUIZ_LABELS = ["①", "②", "③", "④"];
 let reviewKey = "";
 let reviewOptionsSignature = "";
+let quizScopeSignature = "";
+let quizState = null;
 
 function formatDateLabel(dateKey) {
   const [y, m, d] = dateKey.split("-").map(Number);
@@ -621,10 +641,376 @@ function switchTab(nextTab) {
     tab.setAttribute("aria-selected", String(isActive));
   }
   el.panelStudy.hidden = activeTab !== "study";
+  if (el.panelQuiz) el.panelQuiz.hidden = activeTab !== "quiz";
   el.panelBrowse.hidden = activeTab !== "browse";
   el.panelSettings.hidden = activeTab !== "settings";
+  if (activeTab === "quiz") {
+    syncQuizScopeOptions();
+    if (!quizState) showQuizView("setup");
+  }
   if (activeTab === "browse") renderBrowse();
   if (activeTab === "settings") renderSettingsForm();
+}
+
+function showQuizView(view) {
+  if (!el.quizSetup || !el.quizActive || !el.quizResult) return;
+  el.quizSetup.hidden = view !== "setup";
+  el.quizActive.hidden = view !== "active";
+  el.quizResult.hidden = view !== "result";
+}
+
+function getQuizScopeWords(scopeKey) {
+  const { settings, progress, dailyStudied } = studentState;
+  if (scopeKey === "all") return allWords;
+  if (scopeKey === "range") {
+    return allWords.filter((w) => w.sourceNumber >= settings.rangeStart && w.sourceNumber <= settings.rangeEnd);
+  }
+  if (scopeKey === "unknown") {
+    return allWords.filter((w) => Boolean(progress[w.id]?.isUnknown));
+  }
+  if (scopeKey === "favorites") {
+    return allWords.filter((w) => Boolean(progress[w.id]?.isFavorite));
+  }
+  if (scopeKey === "studied") {
+    return allWords.filter((w) => Boolean(progress[w.id]?.lastStudiedDate));
+  }
+  if (scopeKey.startsWith("date:")) {
+    const ids = new Set(dailyStudied[scopeKey.slice(5)] || []);
+    return allWords.filter((w) => ids.has(w.id));
+  }
+  if (scopeKey.startsWith("unit:")) {
+    const unit = Number(scopeKey.slice(5));
+    const start = (unit - 1) * REVIEW_UNIT_SIZE + 1;
+    const end = unit * REVIEW_UNIT_SIZE;
+    return allWords.filter((w) => w.sourceNumber >= start && w.sourceNumber <= end);
+  }
+  return allWords;
+}
+
+function updateQuizScopeSummary() {
+  if (!el.quizScope || !el.quizPoolBadge || !el.quizStartBtn) return;
+  const words = getQuizScopeWords(el.quizScope.value || "all");
+  el.quizPoolBadge.textContent = `출제 가능 ${words.length.toLocaleString("ko-KR")}단어`;
+  el.quizStartBtn.disabled = words.length === 0;
+  if (el.quizSetupNote) {
+    el.quizSetupNote.textContent = words.length === 0
+      ? "선택한 범위에 해당하는 단어가 없어요. 다른 범위를 골라 주세요."
+      : "틀린 단어는 자동으로 모름 표시되며 시험 후 오답만 다시 풀 수 있어요.";
+  }
+}
+
+function syncQuizScopeOptions() {
+  if (!el.quizScope || !allWords.length) return;
+  const { settings, progress, dailyStudied } = studentState;
+  const dates = Object.keys(dailyStudied || {})
+    .filter((d) => Array.isArray(dailyStudied[d]) && dailyStudied[d].length)
+    .sort()
+    .reverse();
+  const unknownCount = allWords.filter((w) => progress[w.id]?.isUnknown).length;
+  const favCount = allWords.filter((w) => progress[w.id]?.isFavorite).length;
+  const studiedCount = allWords.filter((w) => progress[w.id]?.lastStudiedDate).length;
+  const rangeCount = allWords.filter((w) => w.sourceNumber >= settings.rangeStart && w.sourceNumber <= settings.rangeEnd).length;
+
+  const signature = [
+    activeStudent,
+    settings.rangeStart,
+    settings.rangeEnd,
+    unknownCount,
+    favCount,
+    studiedCount,
+    dates.map((d) => `${d}:${dailyStudied[d].length}`).join(","),
+  ].join("|");
+
+  if (signature !== quizScopeSignature) {
+    quizScopeSignature = signature;
+    const prevValue = el.quizScope.value || "all";
+    el.quizScope.replaceChildren();
+
+    const basicGroup = document.createElement("optgroup");
+    basicGroup.label = "기본 범위";
+    const basicOptions = [
+      ["all", `전체 ${allWords.length.toLocaleString("ko-KR")}단어`],
+      ["range", `설정한 학습 구간 (#${settings.rangeStart}~#${settings.rangeEnd}, ${rangeCount}단어)`],
+      ["studied", `지금까지 학습한 단어 (${studiedCount}단어)`],
+      ["unknown", `모름 표시 단어 (${unknownCount}단어)`],
+      ["favorites", `즐겨찾기 단어 (${favCount}단어)`],
+    ];
+    for (const [val, text] of basicOptions) {
+      const opt = document.createElement("option");
+      opt.value = val;
+      opt.textContent = text;
+      basicGroup.append(opt);
+    }
+    el.quizScope.append(basicGroup);
+
+    if (dates.length) {
+      const dateGroup = document.createElement("optgroup");
+      dateGroup.label = "학습한 날짜별";
+      for (const d of dates) {
+        const opt = document.createElement("option");
+        opt.value = `date:${d}`;
+        opt.textContent = `${formatDateLabel(d)} · ${dailyStudied[d].length}단어`;
+        dateGroup.append(opt);
+      }
+      el.quizScope.append(dateGroup);
+    }
+
+    const unitGroup = document.createElement("optgroup");
+    unitGroup.label = `단원별 (${REVIEW_UNIT_SIZE}단어씩)`;
+    const maxNumber = allWords.reduce((max, w) => Math.max(max, w.sourceNumber), 0);
+    const unitCount = Math.ceil(maxNumber / REVIEW_UNIT_SIZE);
+    for (let unit = 1; unit <= unitCount; unit += 1) {
+      const start = (unit - 1) * REVIEW_UNIT_SIZE + 1;
+      const end = Math.min(unit * REVIEW_UNIT_SIZE, maxNumber);
+      const opt = document.createElement("option");
+      opt.value = `unit:${unit}`;
+      opt.textContent = `${unit}단원 · #${start}~#${end}`;
+      unitGroup.append(opt);
+    }
+    el.quizScope.append(unitGroup);
+
+    const hasPrev = [...el.quizScope.options].some((o) => o.value === prevValue);
+    el.quizScope.value = hasPrev ? prevValue : "all";
+  }
+  updateQuizScopeSummary();
+}
+
+function startQuiz(customWords = null) {
+  const mode = el.quizMode?.value || "en-to-ko";
+  const count = customWords ? "all" : (el.quizCount?.value || "20");
+  const order = el.quizOrder?.value || "random";
+  const scopeWords = customWords || getQuizScopeWords(el.quizScope?.value || "all");
+  if (!scopeWords.length) return;
+
+  const questions = buildQuizQuestions(scopeWords, allWords, {
+    mode,
+    count,
+    order,
+    choiceCount: 4,
+  });
+  if (!questions.length) return;
+
+  quizState = {
+    questions,
+    index: 0,
+    correctCount: 0,
+    answered: false,
+    pickedIndex: null,
+    wrongs: [],
+    mode,
+  };
+  showQuizView("active");
+  renderQuizQuestion();
+}
+
+function recordQuizAnswer(word, isCorrect) {
+  const today = todayKey();
+  const updated = applyReviewResult(studentState.progress[word.id], {
+    knewIt: isCorrect,
+    todayDate: today,
+  });
+  studentState.progress[word.id] = updated;
+
+  const list = Array.isArray(studentState.dailyStudied[today]) ? [...studentState.dailyStudied[today]] : [];
+  if (!list.includes(word.id)) {
+    list.push(word.id);
+  }
+  studentState.dailyStudied[today] = list;
+  saveStudentState(activeStudent, studentState);
+
+  try {
+    startTask(activeStudent, today, VOCAB_TASK_ID);
+    saveQuestionResult(
+      activeStudent,
+      today,
+      VOCAB_TASK_ID,
+      word.id,
+      isCorrect ? "correct" : "wrong",
+      studentState.settings.dailyGoal || 30,
+    );
+  } catch (error) {
+    console.error("Could not sync vocabulary quiz result.", error);
+  }
+  renderSummary();
+}
+
+function renderQuizQuestion() {
+  if (!quizState || !el.quizCard) return;
+  const q = quizState.questions[quizState.index];
+  const total = quizState.questions.length;
+  const percent = Math.round(((quizState.index + (quizState.answered ? 1 : 0)) / total) * 100);
+
+  el.quizPosition.textContent = `${quizState.index + 1} / ${total}`;
+  el.quizLiveScore.textContent = `정답 ${quizState.correctCount}`;
+  el.quizProgressBar.style.width = `${percent}%`;
+
+  const isEnToKo = q.mode === "en-to-ko";
+  const promptMarkup = isEnToKo
+    ? `
+      <span class="pill">#${q.word.sourceNumber} · 영어 → 한글 뜻</span>
+      <div class="vocab-quiz-prompt-en">${escapeHtml(q.prompt)}</div>
+      <button id="quiz-speak-word" class="button button-quiet button-sm" type="button">발음 듣기</button>
+    `
+    : `
+      <span class="pill">#${q.word.sourceNumber} · 한글 뜻 → 영어</span>
+      <div class="vocab-quiz-prompt-ko">${escapeHtml(q.prompt)}</div>
+    `;
+
+  const choicesMarkup = q.choices.map((choice, idx) => {
+    let cls = "vocab-quiz-choice";
+    if (quizState.answered) {
+      if (idx === q.answerIndex) cls += " is-correct";
+      else if (idx === quizState.pickedIndex) cls += " is-wrong";
+    }
+    return `
+      <button class="${cls}" type="button" data-quiz-choice="${idx}" ${quizState.answered ? "disabled" : ""}>
+        <span class="vocab-quiz-choice-num">${QUIZ_LABELS[idx] || idx + 1}</span>
+        <span>${escapeHtml(choice.text)}</span>
+      </button>
+    `;
+  }).join("");
+
+  let feedbackMarkup = "";
+  if (quizState.answered) {
+    const isCorrect = quizState.pickedIndex === q.answerIndex;
+    const isLast = quizState.index + 1 >= total;
+    feedbackMarkup = `
+      <div class="vocab-quiz-feedback ${isCorrect ? "is-correct" : "is-wrong"}">
+        <div class="vocab-quiz-feedback-head">
+          <strong>${isCorrect ? "정답입니다!" : `오답입니다 · 정답: ${QUIZ_LABELS[q.answerIndex]} ${escapeHtml(q.choices[q.answerIndex].text)}`}</strong>
+          <button id="quiz-speak-answer" class="button button-quiet button-sm" type="button">단어 듣기</button>
+        </div>
+        <div class="vocab-example-block">
+          <div class="vocab-example-row">
+            <div>
+              <p class="vocab-example-en">${highlightWordInExampleHtml(q.word.example, q.word.word)}</p>
+              <p class="vocab-example-ko">${escapeHtml(q.word.exampleTranslation)}</p>
+            </div>
+            <button id="quiz-speak-example" class="button button-quiet button-sm" type="button">예문 듣기</button>
+          </div>
+        </div>
+      </div>
+      <div class="vocab-quiz-next-row">
+        <button id="quiz-next-btn" class="button button-primary" type="button">${isLast ? "시험 결과 보기" : "다음 문제 →"}</button>
+      </div>
+    `;
+  }
+
+  el.quizCard.innerHTML = `
+    <div class="vocab-quiz-prompt-box">${promptMarkup}</div>
+    <div class="vocab-quiz-choices">${choicesMarkup}</div>
+    ${feedbackMarkup}
+  `;
+
+  el.quizCard.querySelector("#quiz-speak-word")?.addEventListener("click", () => {
+    speakEnglish(q.word.word);
+  });
+  el.quizCard.querySelector("#quiz-speak-answer")?.addEventListener("click", () => {
+    speakEnglish(q.word.word);
+  });
+  el.quizCard.querySelector("#quiz-speak-example")?.addEventListener("click", () => {
+    speakEnglish(q.word.example);
+  });
+  for (const btn of el.quizCard.querySelectorAll("[data-quiz-choice]")) {
+    btn.addEventListener("click", () => handleQuizChoice(Number(btn.dataset.quizChoice)));
+  }
+  el.quizCard.querySelector("#quiz-next-btn")?.addEventListener("click", advanceQuiz);
+}
+
+function handleQuizChoice(choiceIndex) {
+  if (!quizState || quizState.answered) return;
+  const q = quizState.questions[quizState.index];
+  if (choiceIndex < 0 || choiceIndex >= q.choices.length) return;
+
+  quizState.answered = true;
+  quizState.pickedIndex = choiceIndex;
+  const isCorrect = choiceIndex === q.answerIndex;
+  if (isCorrect) {
+    quizState.correctCount += 1;
+  } else {
+    quizState.wrongs.push({
+      word: q.word,
+      pickedText: q.choices[choiceIndex].text,
+      correctText: q.choices[q.answerIndex].text,
+    });
+  }
+  recordQuizAnswer(q.word, isCorrect);
+  renderQuizQuestion();
+}
+
+function advanceQuiz() {
+  if (!quizState) return;
+  stopSpeaking();
+  if (quizState.index + 1 >= quizState.questions.length) {
+    renderQuizResult();
+    return;
+  }
+  quizState.index += 1;
+  quizState.answered = false;
+  quizState.pickedIndex = null;
+  renderQuizQuestion();
+}
+
+function renderQuizResult() {
+  if (!quizState || !el.quizResult) return;
+  const total = quizState.questions.length;
+  const correct = quizState.correctCount;
+  const wrongCount = quizState.wrongs.length;
+  const accuracy = total ? Math.round((correct / total) * 100) : 0;
+
+  const wrongListMarkup = wrongCount
+    ? `
+      <div>
+        <h3 style="margin: 0 0 10px; font-size: 16px;">틀린 단어 복습 (${wrongCount}개)</h3>
+        <div class="vocab-quiz-wrong-list">
+          ${quizState.wrongs.map((item) => `
+            <div class="vocab-quiz-wrong-item">
+              <div class="vocab-quiz-wrong-word">
+                <strong>#${item.word.sourceNumber} ${escapeHtml(item.word.word)} · ${escapeHtml(item.word.meaning)}</strong>
+                <span class="vocab-quiz-wrong-picked">내가 고른 답: ${escapeHtml(item.pickedText)}</span>
+              </div>
+              <button class="button button-quiet button-sm" type="button" data-quiz-speak="${escapeHtml(item.word.word)}">발음 듣기</button>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `
+    : '<p class="muted" style="text-align:center; margin:0;">틀린 단어가 없어요. 완벽합니다!</p>';
+
+  el.quizResult.innerHTML = `
+    <div class="vocab-quiz-score-banner">
+      <p class="eyebrow">TEST COMPLETE</p>
+      <h2>${correct} / ${total}점 (${accuracy}%)</h2>
+      <p class="muted">정답 ${correct}개 · 오답 ${wrongCount}개</p>
+    </div>
+    <div class="practice-result-breakdown">
+      <div class="practice-result-stat"><strong>${total}</strong><span>출제 문항</span></div>
+      <div class="practice-result-stat"><strong>${correct}</strong><span>정답</span></div>
+      <div class="practice-result-stat"><strong>${accuracy}%</strong><span>정답률</span></div>
+    </div>
+    ${wrongListMarkup}
+    <div class="button-row" style="justify-content:center;">
+      ${wrongCount ? '<button id="quiz-retry-wrong" class="button button-primary" type="button">틀린 단어만 다시 시험</button>' : ""}
+      <button id="quiz-retry-same" class="button ${wrongCount ? "button-quiet" : "button-primary"}" type="button">같은 설정으로 다시 시험</button>
+      <button id="quiz-to-setup" class="button button-quiet" type="button">시험 설정으로</button>
+    </div>
+  `;
+
+  for (const btn of el.quizResult.querySelectorAll("[data-quiz-speak]")) {
+    btn.addEventListener("click", () => speakEnglish(btn.dataset.quizSpeak));
+  }
+  el.quizResult.querySelector("#quiz-retry-wrong")?.addEventListener("click", () => {
+    const wrongWords = quizState.wrongs.map((item) => item.word);
+    startQuiz(wrongWords);
+  });
+  el.quizResult.querySelector("#quiz-retry-same")?.addEventListener("click", () => startQuiz());
+  el.quizResult.querySelector("#quiz-to-setup")?.addEventListener("click", () => {
+    quizState = null;
+    syncQuizScopeOptions();
+    showQuizView("setup");
+  });
+
+  showQuizView("result");
 }
 
 function switchStudent(nextStudent) {
@@ -637,6 +1023,11 @@ function switchStudent(nextStudent) {
   }
   rebuildDeck(true);
   renderCard();
+  quizState = null;
+  if (activeTab === "quiz") {
+    syncQuizScopeOptions();
+    showQuizView("setup");
+  }
   if (activeTab === "browse") renderBrowse();
   if (activeTab === "settings") renderSettingsForm();
   startTask(activeStudent, todayKey(), VOCAB_TASK_ID);
@@ -683,6 +1074,29 @@ el.reviewSelect?.addEventListener("change", () => {
   }
   rebuildDeck(true);
   renderCard();
+});
+
+el.quizScope?.addEventListener("change", updateQuizScopeSummary);
+el.quizStartBtn?.addEventListener("click", () => startQuiz());
+el.quizAbortBtn?.addEventListener("click", () => {
+  if (quizState && !window.confirm("진행 중인 시험을 그만두고 설정 화면으로 돌아갈까요?")) {
+    return;
+  }
+  stopSpeaking();
+  quizState = null;
+  syncQuizScopeOptions();
+  showQuizView("setup");
+});
+
+window.addEventListener("keydown", (event) => {
+  if (activeTab !== "quiz" || !quizState || el.quizActive?.hidden) return;
+  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
+  if (!quizState.answered && ["1", "2", "3", "4"].includes(event.key)) {
+    handleQuizChoice(Number(event.key) - 1);
+  } else if (quizState.answered && (event.key === "Enter" || event.key === " ")) {
+    event.preventDefault();
+    advanceQuiz();
+  }
 });
 
 for (const btn of document.querySelectorAll("[data-browse]")) {
@@ -809,6 +1223,11 @@ loadVocabularyData()
     rebuildDeck(true);
     renderCard();
     renderSettingsForm();
+    syncQuizScopeOptions();
+    const initialTab = new URLSearchParams(location.search).get("tab");
+    if (initialTab === "quiz" || initialTab === "browse" || initialTab === "settings") {
+      switchTab(initialTab);
+    }
     startTask(activeStudent, todayKey(), VOCAB_TASK_ID);
   })
   .catch((error) => {

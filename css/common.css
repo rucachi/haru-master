@@ -435,13 +435,50 @@ h2 { letter-spacing: -.03em; }
 .vocab-field input, .vocab-field select { min-height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 11px; color: var(--ink); background: white; font: inherit; }
 .vocab-presets { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
 
+/* Vocabulary 4-choice quiz */
+.vocab-quiz-setup { padding: clamp(20px, 3.5vw, 28px); }
+.vocab-quiz-setup h2 { margin: 0; font-size: 22px; }
+.vocab-quiz-options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.vocab-quiz-start-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--line); }
+.vocab-quiz-start-row .muted { font-size: 12px; }
+.vocab-quiz-topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.vocab-quiz-meta { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
+.vocab-quiz-card { padding: clamp(20px, 3.5vw, 32px); display: grid; gap: 20px; }
+.vocab-quiz-prompt-box { text-align: center; display: grid; gap: 10px; justify-items: center; padding: 8px 0; }
+.vocab-quiz-prompt-en { font-size: clamp(30px, 5vw, 44px); font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.vocab-quiz-prompt-ko { font-size: clamp(24px, 4vw, 34px); font-weight: 800; color: var(--ink); }
+.vocab-quiz-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.vocab-quiz-choice { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: white; color: var(--ink); text-align: left; font-size: 16px; font-weight: 700; transition: .15s ease; }
+.vocab-quiz-choice:hover:not(:disabled) { border-color: var(--primary); background: #f8f7ff; transform: translateY(-1px); }
+.vocab-quiz-choice:disabled { cursor: default; }
+.vocab-quiz-choice-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex: 0 0 28px; border-radius: 999px; background: #f2f2f8; color: var(--muted); font-size: 13px; font-weight: 800; }
+.vocab-quiz-choice.is-correct { border-color: #2f9e69; background: var(--mint); color: var(--mint-ink); }
+.vocab-quiz-choice.is-correct .vocab-quiz-choice-num { background: #2f9e69; color: white; }
+.vocab-quiz-choice.is-wrong { border-color: #d65151; background: var(--rose); color: var(--rose-ink); }
+.vocab-quiz-choice.is-wrong .vocab-quiz-choice-num { background: #d65151; color: white; }
+.vocab-quiz-feedback { display: grid; gap: 10px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: #f8f8fc; }
+.vocab-quiz-feedback.is-correct { border-color: #b7e4cc; background: #f1fbf6; }
+.vocab-quiz-feedback.is-wrong { border-color: #f3c4c4; background: #fff5f5; }
+.vocab-quiz-feedback-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.vocab-quiz-feedback-head strong { font-size: 16px; }
+.vocab-quiz-next-row { display: flex; justify-content: flex-end; }
+.vocab-quiz-result { padding: clamp(22px, 4vw, 34px); display: grid; gap: 20px; }
+.vocab-quiz-score-banner { text-align: center; display: grid; gap: 6px; }
+.vocab-quiz-score-banner h2 { margin: 0; font-size: 26px; }
+.vocab-quiz-wrong-list { display: grid; gap: 8px; }
+.vocab-quiz-wrong-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fafafe; }
+.vocab-quiz-wrong-word { display: grid; gap: 3px; }
+.vocab-quiz-wrong-word strong { font-size: 16px; }
+.vocab-quiz-wrong-word span { font-size: 13px; color: var(--muted); }
+.vocab-quiz-wrong-picked { font-size: 12px; color: var(--rose-ink); font-weight: 700; }
+
 @media (max-width: 860px) {
   .vocab-study-layout { grid-template-columns: 1fr; }
   .vocab-pad-card { position: static; }
   .vocab-pad-canvas { height: 280px; }
 }
 @media (max-width: 700px) {
-  .vocab-summary-grid, .vocab-settings-grid { grid-template-columns: 1fr; }
+  .vocab-summary-grid, .vocab-settings-grid, .vocab-quiz-options-grid, .vocab-quiz-choices { grid-template-columns: 1fr; }
   .vocab-grade-row { grid-template-columns: 1fr; }
 }
 

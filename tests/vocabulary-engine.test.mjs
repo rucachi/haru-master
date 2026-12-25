@@ -9,6 +9,7 @@ async function loadSourceModule(path) {
 
 const {
   applyReviewResult,
+  buildQuizQuestions,
   buildStudyDeck,
   filterBrowseWords,
   isSpellingMatch,
@@ -89,4 +90,50 @@ test("filters browse words by number, word, or Korean meaning", () => {
     filterBrowseWords(words, {}, { query: "버리" }).map((w) => w.id),
     ["word-0001"],
   );
+});
+
+test("builds 4-choice quiz questions for en-to-ko and ko-to-en without duplicate meanings", () => {
+  const words = [
+    { id: "w1", sourceNumber: 1, word: "big", meaning: "큰" },
+    { id: "w2", sourceNumber: 2, word: "large", meaning: "큰" },
+    { id: "w3", sourceNumber: 3, word: "small", meaning: "작은" },
+    { id: "w4", sourceNumber: 4, word: "fast", meaning: "빠른" },
+    { id: "w5", sourceNumber: 5, word: "slow", meaning: "느린" },
+  ];
+
+  const enToKo = buildQuizQuestions([words[0]], words, { mode: "en-to-ko", count: 1, order: "sequential" });
+  assert.equal(enToKo.length, 1);
+  assert.equal(enToKo[0].prompt, "big");
+  assert.equal(enToKo[0].choices.length, 4);
+  assert.equal(enToKo[0].choices[enToKo[0].answerIndex].text, "큰");
+  assert.equal(new Set(enToKo[0].choices.map((c) => c.text)).size, 4);
+
+  const koToEn = buildQuizQuestions([words[0]], words, { mode: "ko-to-en", count: 1, order: "sequential" });
+  assert.equal(koToEn.length, 1);
+  assert.equal(koToEn[0].prompt, "큰");
+  assert.equal(koToEn[0].choices.length, 4);
+  assert.equal(koToEn[0].choices[koToEn[0].answerIndex].text, "big");
+  // Must not include synonym "large" (same meaning "큰") as a wrong option
+  assert.equal(koToEn[0].choices.some((c) => c.word === "large"), false);
+});
+
+test("builds valid 4-choice quiz questions across all 1,800 vocabulary words", async () => {
+  const raw = await readFile(new URL("../build/private-data/vocabulary.json", import.meta.url), "utf8");
+  const dataset = JSON.parse(raw);
+  assert.equal(dataset.words.length, 1800);
+
+  for (const mode of ["en-to-ko", "ko-to-en", "mixed"]) {
+    const questions = buildQuizQuestions(dataset.words, dataset.words, {
+      mode,
+      count: "all",
+      order: "sequential",
+    });
+    assert.equal(questions.length, 1800);
+    for (const q of questions) {
+      assert.equal(q.choices.length, 4);
+      assert.ok(q.answerIndex >= 0 && q.answerIndex < 4);
+      assert.equal(q.choices[q.answerIndex].isCorrect, true);
+      assert.equal(new Set(q.choices.map((c) => c.text.trim().toLowerCase())).size, 4);
+    }
+  }
 });
